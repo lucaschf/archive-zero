@@ -1,0 +1,126 @@
+extends SceneTree
+## Builds one SpriteFrames resource per character from the packed sheets.
+##
+## Reads every assets/sprites/characters/<char>/*/<sheet>.anims.json written by
+## tools/pack_all.py and writes assets/sprites/characters/<char>/<char>_frames.tres.
+##
+## Run (after `godot --headless --path . --import` so the sheet PNGs are imported):
+##   godot --headless --path . --script res://tools/build_spriteframes.gd            # every character
+##   godot --headless --path . --script res://tools/build_spriteframes.gd -- kaia    # one character
+##
+## Pivot. The AnimatedSprite2D using these frames must have centered = false. Each
+## animation stores, in the resource metadata "anim_info", the offset that puts the
+## feet pivot of its first frame on the node origin, plus the cell width (needed to
+## mirror the offset when flip_h is on). Animations with "pivot": "hands" also get a
+## per-frame shift (AtlasTexture.margin) so the hands stay at the same height
+## across frames instead of the feet.
+##
+## Output is deterministic: sub-resource ids are derived from sheet + frame index and
+## the resource UID is kept between runs.
+
+const CHAR_ROOT: String = "res://assets/sprites/characters"
+## Sheets that are not body animations (dialogue portraits) are left out.
+const EXCLUDED_SUFFIXES: PackedStringArray = ["_portraits"]
+const HAND_ALPHA: int = 128
+
+
+func _init() -> void:
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	var chars: PackedStringArray = args if not args.is_empty() else _list_dirs(CHAR_ROOT)
+	var failed: int = 0
+	for character: String in chars:
+		if not _build(character):
+			failed += 1
+	quit(1 if failed else 0)
+
+
+func _build(character: String) -> bool:
+	var char_dir: String = CHAR_ROOT.path_join(character)
+	var frames := SpriteFrames.new()
+	frames.remove_animation(&"default")
+	var info: Dictionary = {}
+	var redo: PackedStringArray = []
+
+	for sheet_dir: String in _list_dirs(char_dir):
+		var skip: bool = false
+		for suffix: String in EXCLUDED_SUFFIXES:
+			if sheet_dir.ends_with(suffix):
+				skip = true
+		if skip:
+			continue
+		var json_path: String = char_dir.path_join(sheet_dir).path_join(sheet_dir + ".anims.json")
+		if not FileAccess.file_exists(json_path):
+			continue
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(json_path))
+		var sheet_path: String = char_dir.path_join(sheet_dir).path_join(str(data["sheet"]))
+		var texture: Texture2D = load(sheet_path)
+		if texture == null:
+			push_error("cannot load %s (run --import first)" % sheet_path)
+			return false
+		var image: Image = Image.load_from_file(ProjectSettings.globalize_path(sheet_path))
+		var cell := Vector2(float(data["frame_size"][0]), float(data["frame_size"][1]))
+		var pivot := Vector2(float(data["pivot"]["x"]), float(data["pivot"]["y"]))
+		if str(data.get("status", "ok")) != "ok":
+			redo.append(sheet_dir)
+
+		for anim: Dictionary in data["animations"]:
+			var anim_name := StringName(anim["name"])
+			var indexes: Array = anim["frames"]
+			var hands: bool = str(anim.get("pivot", "feet")) == "hands"
+			var shifts: Array[float] = []
+			shifts.resize(indexes.size())
+			shifts.fill(0.0)
+			if hands:
+				var top0: int = _top_row(image, int(indexes[0]), cell)
+				for i: int in indexes.size():
+					shifts[i] = float(top0 - _top_row(image, int(indexes[i]), cell))
+			var min_shift: float = shifts.min()
+			var span: float = float(shifts.max()) - min_shift
+
+			frames.add_animation(anim_name)
+			frames.set_animation_speed(anim_name, float(anim.get("fps", 10)))
+			frames.set_animation_loop(anim_name, bool(anim.get("loop", false)))
+			for i: int in indexes.size():
+				var idx: int = int(indexes[i])
+				var atlas := AtlasTexture.new()
+				atlas.atlas = texture
+				atlas.region = Rect2(Vector2(idx * cell.x, 0.0), cell)
+				if span > 0.0:
+					atlas.margin = Rect2(0.0, shifts[i] - min_shift, 0.0, span)
+				atlas.resource_scene_unique_id = "%s_%s_%02d" % [anim_name, sheet_dir.trim_prefix(character + "_"), i]
+				frames.add_frame(anim_name, atlas)
+			info[anim_name] = {
+				"offset": Vector2(-pivot.x, -pivot.y + min_shift),
+				"width": cell.x,
+				"pivot": "hands" if hands else "feet",
+			}
+
+	frames.set_meta(&"anim_info", info)
+	frames.set_meta(&"redo_sheets", redo)
+	var out_path: String = char_dir.path_join(character + "_frames.tres")
+	var old_uid: int = ResourceLoader.get_resource_uid(out_path) if FileAccess.file_exists(out_path) else ResourceUID.INVALID_ID
+	var err: Error = ResourceSaver.save(frames, out_path)
+	if err != OK:
+		push_error("save failed %s: %s" % [out_path, error_string(err)])
+		return false
+	if old_uid != ResourceUID.INVALID_ID:
+		ResourceSaver.set_uid(out_path, old_uid)
+	print("%s: %d animations -> %s%s" % [character, frames.get_animation_names().size(), out_path,
+		("  redo: " + ", ".join(redo)) if not redo.is_empty() else ""])
+	return true
+
+
+## First row (cell-local y) that has a solid pixel: the raised hands on ladder/ledge frames.
+func _top_row(image: Image, index: int, cell: Vector2) -> int:
+	var x0: int = int(index * cell.x)
+	for y: int in int(cell.y):
+		for x: int in range(x0, x0 + int(cell.x)):
+			if image.get_pixel(x, y).a8 >= HAND_ALPHA:
+				return y
+	return 0
+
+
+func _list_dirs(path: String) -> PackedStringArray:
+	var dirs: PackedStringArray = DirAccess.get_directories_at(path)
+	dirs.sort()
+	return dirs

@@ -62,7 +62,7 @@ Naming: `snake_case` for files and folders, `PascalCase` for node names and `cla
 1. Lucas drops a Gemini image into `art/source/characters/<char>/` with an English name (`<char>_<action>.png`).
 2. Add or update its entry in `art/manifest.json` (expected frame count, animations with frame indexes, fps, loop, pivot, status).
 3. Run `python tools/pack_all.py` (or `--only <sheet>`). It keys out the green, crops each figure by its own mask, scales by head size so the character matches across sheets, aligns feet on a shared baseline, and writes the sheet + `.anims.json`. Any WARNING must be looked at: open the `_preview.png` and the `.gif`.
-4. The Godot importer turns every `.anims.json` into one `SpriteFrames` resource per character (`assets/sprites/characters/<char>/<char>_frames.tres`). Animations with `"pivot": "hands"` get an offset so the hands, not the feet, stay fixed.
+4. The Godot importer (`tools/build_spriteframes.gd`) turns every `.anims.json` into one `SpriteFrames` resource per character (`assets/sprites/characters/<char>/<char>_frames.tres`). Animations with `"pivot": "hands"` get an offset so the hands, not the feet, stay fixed.
 5. Sheets with `"status": "redo"` are used as placeholders and listed in the session report.
 
 ## Art requests (when something must be regenerated)
@@ -80,6 +80,21 @@ Rules: one animation per image, at most 8 frames, wide gaps between figures, alw
 - After code changes: run Godot headless (`godot --headless --path . --import` then the test/capture scene) and fix every error and warning.
 - For anything visual: render captures with the capture tool into `captures/` and look at them yourself before reporting. Compare against the previews in `assets/sprites/...`.
 - Commit at each working milestone with a clear English message. Never commit `captures/` or pipeline debug output.
+
+### Commands (Windows)
+
+Godot 4.8 lives at `C:\Tools\Godot\Godot_v4.8-stable_win64_console.exe` (`$G` below); Python at `.venv\Scripts\python`.
+
+```
+.venv/Scripts/python tools/pack_all.py                                   # sheets + .anims.json
+$G --headless --path . --import                                          # import assets / translations
+$G --headless --path . --script res://tools/build_spriteframes.gd        # <char>_frames.tres (deterministic)
+$G --headless --path . --script res://tools/test_kaia.gd                 # state machine test, exit 1 on failure
+$G --path . --script res://tools/capture.gd --position -4000,0 --resolution 1920x1080   # captures + metrics
+$G --headless --path . --script res://tools/setup_input_map.gd           # rewrite input actions in project.godot
+```
+
+The capture tool cannot run with `--headless` (the dummy renderer draws nothing), so it opens an off-screen window instead.
 
 ## Game rules already decided
 
