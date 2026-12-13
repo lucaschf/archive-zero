@@ -1,0 +1,62 @@
+{
+  "name": "kaia_hurt_death",
+  "source": "kaia_hurt_death.png",
+  "frame_size": [
+    231,
+    251
+  ],
+  "frame_count": 6,
+  "pivot": {
+    "x": 124,
+    "y": 243,
+    "note": "y is the feet baseline"
+  },
+  "scale_from_source": 0.35304,
+  "fps": 10,
+  "facing": "right",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 231,
+      "h": 251
+    },
+    {
+      "index": 1,
+      "x": 231,
+      "y": 0,
+      "w": 231,
+      "h": 251
+    },
+    {
+      "index": 2,
+      "x": 462,
+      "y": 0,
+      "w": 231,
+      "h": 251
+    },
+    {
+      "index": 3,
+      "x": 693,
+      "y": 0,
+      "w": 231,
+      "h": 251
+    },
+    {
+      "index": 4,
+      "x": 924,
+      "y": 0,
+      "w": 231,
+      "h": 251
+    },
+    {
+      "index": 5,
+      "x": 1155,
+      "y": 0,
+      "w": 231,
+      "h": 251
+    }
+  ],
+  "warnings": []
+}

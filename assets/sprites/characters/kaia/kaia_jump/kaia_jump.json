@@ -1,0 +1,55 @@
+{
+  "name": "kaia_jump",
+  "source": "kaia_jump.png",
+  "frame_size": [
+    168,
+    271
+  ],
+  "frame_count": 5,
+  "pivot": {
+    "x": 86,
+    "y": 263,
+    "note": "y is the feet baseline"
+  },
+  "scale_from_source": 0.25986,
+  "fps": 10,
+  "facing": "right",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 168,
+      "h": 271
+    },
+    {
+      "index": 1,
+      "x": 168,
+      "y": 0,
+      "w": 168,
+      "h": 271
+    },
+    {
+      "index": 2,
+      "x": 336,
+      "y": 0,
+      "w": 168,
+      "h": 271
+    },
+    {
+      "index": 3,
+      "x": 504,
+      "y": 0,
+      "w": 168,
+      "h": 271
+    },
+    {
+      "index": 4,
+      "x": 672,
+      "y": 0,
+      "w": 168,
+      "h": 271
+    }
+  ],
+  "warnings": []
+}

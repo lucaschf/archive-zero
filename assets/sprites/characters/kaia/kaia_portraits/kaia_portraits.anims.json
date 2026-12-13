@@ -1,0 +1,48 @@
+{
+  "character": "kaia",
+  "sheet": "kaia_portraits_sheet.png",
+  "frame_size": [
+    243,
+    272
+  ],
+  "pivot": {
+    "x": 122,
+    "y": 264,
+    "note": "y is the feet baseline"
+  },
+  "status": "ok",
+  "animations": [
+    {
+      "name": "portrait_neutral",
+      "frames": [
+        0
+      ],
+      "fps": 1,
+      "loop": false
+    },
+    {
+      "name": "portrait_tense",
+      "frames": [
+        1
+      ],
+      "fps": 1,
+      "loop": false
+    },
+    {
+      "name": "portrait_angry",
+      "frames": [
+        2
+      ],
+      "fps": 1,
+      "loop": false
+    },
+    {
+      "name": "portrait_shocked",
+      "frames": [
+        3
+      ],
+      "fps": 1,
+      "loop": false
+    }
+  ]
+}

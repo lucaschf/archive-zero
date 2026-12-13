@@ -1,0 +1,62 @@
+{
+  "name": "kaia_melee",
+  "source": "kaia_melee.png",
+  "frame_size": [
+    197,
+    257
+  ],
+  "frame_count": 6,
+  "pivot": {
+    "x": 88,
+    "y": 249,
+    "note": "y is the feet baseline"
+  },
+  "scale_from_source": 0.3157,
+  "fps": 10,
+  "facing": "right",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 197,
+      "h": 257
+    },
+    {
+      "index": 1,
+      "x": 197,
+      "y": 0,
+      "w": 197,
+      "h": 257
+    },
+    {
+      "index": 2,
+      "x": 394,
+      "y": 0,
+      "w": 197,
+      "h": 257
+    },
+    {
+      "index": 3,
+      "x": 591,
+      "y": 0,
+      "w": 197,
+      "h": 257
+    },
+    {
+      "index": 4,
+      "x": 788,
+      "y": 0,
+      "w": 197,
+      "h": 257
+    },
+    {
+      "index": 5,
+      "x": 985,
+      "y": 0,
+      "w": 197,
+      "h": 257
+    }
+  ],
+  "warnings": []
+}

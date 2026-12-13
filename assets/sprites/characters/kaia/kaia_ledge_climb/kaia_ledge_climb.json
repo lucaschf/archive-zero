@@ -1,0 +1,48 @@
+{
+  "name": "kaia_ledge_climb",
+  "source": "kaia_ledge_climb.png",
+  "frame_size": [
+    130,
+    296
+  ],
+  "frame_count": 4,
+  "pivot": {
+    "x": 60,
+    "y": 288,
+    "note": "y is the feet baseline"
+  },
+  "scale_from_source": 0.21441,
+  "fps": 10,
+  "facing": "right",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 130,
+      "h": 296
+    },
+    {
+      "index": 1,
+      "x": 130,
+      "y": 0,
+      "w": 130,
+      "h": 296
+    },
+    {
+      "index": 2,
+      "x": 260,
+      "y": 0,
+      "w": 130,
+      "h": 296
+    },
+    {
+      "index": 3,
+      "x": 390,
+      "y": 0,
+      "w": 130,
+      "h": 296
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,36 @@
+{
+  "character": "kaia",
+  "sheet": "kaia_ledge_climb_sheet.png",
+  "frame_size": [
+    130,
+    296
+  ],
+  "pivot": {
+    "x": 60,
+    "y": 288,
+    "note": "y is the feet baseline"
+  },
+  "status": "redo",
+  "animations": [
+    {
+      "name": "ledge_hang",
+      "frames": [
+        0
+      ],
+      "fps": 1,
+      "loop": true,
+      "pivot": "hands"
+    },
+    {
+      "name": "ledge_climb",
+      "frames": [
+        1,
+        2,
+        3
+      ],
+      "fps": 10,
+      "loop": false,
+      "pivot": "hands"
+    }
+  ]
+}

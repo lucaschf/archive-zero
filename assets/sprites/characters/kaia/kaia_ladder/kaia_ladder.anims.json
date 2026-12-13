@@ -1,0 +1,28 @@
+{
+  "character": "kaia",
+  "sheet": "kaia_ladder_sheet.png",
+  "frame_size": [
+    136,
+    323
+  ],
+  "pivot": {
+    "x": 70,
+    "y": 315,
+    "note": "y is the feet baseline"
+  },
+  "status": "ok",
+  "animations": [
+    {
+      "name": "ladder_climb",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 8,
+      "loop": true,
+      "pivot": "hands"
+    }
+  ]
+}

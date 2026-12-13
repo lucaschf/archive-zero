@@ -1,0 +1,37 @@
+{
+  "character": "kaia",
+  "sheet": "kaia_sneak_sheet.png",
+  "frame_size": [
+    150,
+    237
+  ],
+  "pivot": {
+    "x": 70,
+    "y": 229,
+    "note": "y is the feet baseline"
+  },
+  "status": "ok",
+  "animations": [
+    {
+      "name": "crouch_idle",
+      "frames": [
+        0
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    {
+      "name": "crouch_walk",
+      "frames": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "fps": 10,
+      "loop": true
+    }
+  ]
+}

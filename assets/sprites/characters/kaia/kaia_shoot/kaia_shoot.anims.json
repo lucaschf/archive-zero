@@ -1,0 +1,36 @@
+{
+  "character": "kaia",
+  "sheet": "kaia_shoot_sheet.png",
+  "frame_size": [
+    195,
+    249
+  ],
+  "pivot": {
+    "x": 77,
+    "y": 241,
+    "note": "y is the feet baseline"
+  },
+  "status": "ok",
+  "animations": [
+    {
+      "name": "shoot_stand",
+      "frames": [
+        0,
+        1,
+        2
+      ],
+      "fps": 14,
+      "loop": false
+    },
+    {
+      "name": "shoot_crouch",
+      "frames": [
+        3,
+        4,
+        5
+      ],
+      "fps": 14,
+      "loop": false
+    }
+  ]
+}

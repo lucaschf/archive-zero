@@ -1,0 +1,27 @@
+{
+  "character": "kaia",
+  "sheet": "kaia_takedown_sheet.png",
+  "frame_size": [
+    160,
+    262
+  ],
+  "pivot": {
+    "x": 77,
+    "y": 254,
+    "note": "y is the feet baseline"
+  },
+  "status": "ok",
+  "animations": [
+    {
+      "name": "takedown",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 10,
+      "loop": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "character": "kaia",
+  "sheet": "kaia_wall_cover_sheet.png",
+  "frame_size": [
+    139,
+    275
+  ],
+  "pivot": {
+    "x": 66,
+    "y": 267,
+    "note": "y is the feet baseline"
+  },
+  "status": "ok",
+  "animations": [
+    {
+      "name": "wall_enter",
+      "frames": [
+        0
+      ],
+      "fps": 10,
+      "loop": false
+    },
+    {
+      "name": "wall_hold",
+      "frames": [
+        1
+      ],
+      "fps": 1,
+      "loop": true
+    }
+  ]
+}

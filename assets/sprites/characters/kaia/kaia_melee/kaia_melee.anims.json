@@ -1,0 +1,36 @@
+{
+  "character": "kaia",
+  "sheet": "kaia_melee_sheet.png",
+  "frame_size": [
+    197,
+    257
+  ],
+  "pivot": {
+    "x": 88,
+    "y": 249,
+    "note": "y is the feet baseline"
+  },
+  "status": "ok",
+  "animations": [
+    {
+      "name": "punch",
+      "frames": [
+        0,
+        1,
+        2
+      ],
+      "fps": 14,
+      "loop": false
+    },
+    {
+      "name": "kick",
+      "frames": [
+        3,
+        4,
+        5
+      ],
+      "fps": 12,
+      "loop": false
+    }
+  ]
+}

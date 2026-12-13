@@ -1,0 +1,34 @@
+{
+  "name": "kaia_wall_cover",
+  "source": "kaia_wall_cover.png",
+  "frame_size": [
+    139,
+    275
+  ],
+  "frame_count": 2,
+  "pivot": {
+    "x": 66,
+    "y": 267,
+    "note": "y is the feet baseline"
+  },
+  "scale_from_source": 0.19561,
+  "fps": 10,
+  "facing": "right",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 139,
+      "h": 275
+    },
+    {
+      "index": 1,
+      "x": 139,
+      "y": 0,
+      "w": 139,
+      "h": 275
+    }
+  ],
+  "warnings": []
+}

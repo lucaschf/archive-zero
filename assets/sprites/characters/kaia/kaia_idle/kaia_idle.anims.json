@@ -1,0 +1,27 @@
+{
+  "character": "kaia",
+  "sheet": "kaia_idle_sheet.png",
+  "frame_size": [
+    112,
+    271
+  ],
+  "pivot": {
+    "x": 63,
+    "y": 263,
+    "note": "y is the feet baseline"
+  },
+  "status": "redo",
+  "animations": [
+    {
+      "name": "idle",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  ]
+}

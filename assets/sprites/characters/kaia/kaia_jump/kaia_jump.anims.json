@@ -1,0 +1,43 @@
+{
+  "character": "kaia",
+  "sheet": "kaia_jump_sheet.png",
+  "frame_size": [
+    168,
+    271
+  ],
+  "pivot": {
+    "x": 86,
+    "y": 263,
+    "note": "y is the feet baseline"
+  },
+  "status": "ok",
+  "animations": [
+    {
+      "name": "jump_takeoff",
+      "frames": [
+        4,
+        0
+      ],
+      "fps": 14,
+      "loop": false
+    },
+    {
+      "name": "jump_air",
+      "frames": [
+        1,
+        2,
+        3
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    {
+      "name": "land",
+      "frames": [
+        4
+      ],
+      "fps": 10,
+      "loop": false
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "name": "kaia_portraits",
+  "source": "kaia_portraits.png",
+  "frame_size": [
+    243,
+    272
+  ],
+  "frame_count": 4,
+  "pivot": {
+    "x": 122,
+    "y": 264,
+    "note": "y is the feet baseline"
+  },
+  "scale_from_source": 0.37318,
+  "fps": 10,
+  "facing": "right",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 243,
+      "h": 272
+    },
+    {
+      "index": 1,
+      "x": 243,
+      "y": 0,
+      "w": 243,
+      "h": 272
+    },
+    {
+      "index": 2,
+      "x": 486,
+      "y": 0,
+      "w": 243,
+      "h": 272
+    },
+    {
+      "index": 3,
+      "x": 729,
+      "y": 0,
+      "w": 243,
+      "h": 272
+    }
+  ],
+  "warnings": []
+}
