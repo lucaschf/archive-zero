@@ -1,0 +1,19 @@
+keys,en,pt_BR
+GAME_TITLE,Archive Zero,Arquivo Zero
+MENU_NEW_GAME,New Game,Novo Jogo
+MENU_CONTINUE,Continue,Continuar
+MENU_SETTINGS,Settings,Configurações
+MENU_QUIT,Quit,Sair
+SETTINGS_LANGUAGE,Language,Idioma
+LANG_EN,English,English
+LANG_PT_BR,Português (Brasil),Português (Brasil)
+HUD_AMMO,Ammo,Munição
+HUD_ALERT,ALERT,ALERTA
+PROMPT_INTERACT,Press {key} to interact,Pressione {key} para interagir
+PROMPT_TAKEDOWN,Press {key} for takedown,Pressione {key} para derrubar
+ACT1_TITLE,Act I — The Ruins of Halden,Ato I — As Ruínas de Halden
+ACT2_TITLE,Act II — The Tunnels,Ato II — Os Túneis
+ACT3_TITLE,Act III — Concord Facilities,Ato III — Instalações da Concordata
+ACT4_TITLE,Act IV — Archive Zero,Ato IV — Arquivo Zero
+DLG_ECHO_FIRST_CONTACT_01,"If you can hear this... there are still people in Halden.","Se você está ouvindo isso... ainda tem gente em Halden."
+DLG_KAIA_FIRST_CONTACT_01,"Who is this? Halden was evacuated six years ago.","Quem está falando? Halden foi evacuada há seis anos."

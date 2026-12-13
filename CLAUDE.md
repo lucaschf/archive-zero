@@ -1,0 +1,88 @@
+# Archive Zero (Arquivo Zero)
+
+2D side-scrolling action/stealth game. Protagonist Kaia Voss infiltrates the ruined city of Halden to reach Archive Zero and expose the Concord. Full design: `docs/game_plan.md`.
+
+## Working with Lucas
+
+- Talk to Lucas in **Brazilian Portuguese**, short and direct. He does not want step-by-step narration, only results, blockers and decisions he needs to make.
+- Work autonomously. Only stop for: a destructive or irreversible action, a design decision not covered in `docs/game_plan.md`, or something only he can do (install software, log in, generate art in Gemini).
+- He generates all art in Gemini. Never generate or paint sprites yourself; if art is missing or broken, write the exact Gemini prompt for him (see "Art requests").
+
+## Language rules
+
+| What | Language |
+| --- | --- |
+| Code, identifiers, file and folder names, asset names, node names, signals | English |
+| Comments, docstrings, commit messages, PR descriptions, `CLAUDE.md`, `docs/` | English |
+| Player-facing text | **Never hard-coded.** Translation keys in `locale/strings.csv`, columns `en` and `pt_BR` |
+| Conversation with Lucas | Portuguese |
+
+Every new player-facing string gets a key (UPPER_SNAKE_CASE, prefixed by area: `MENU_`, `HUD_`, `DLG_<SPEAKER>_<SCENE>_<NN>`, `LOG_`, `ACTn_`) with both `en` and `pt_BR` filled in. English is the source text; Portuguese is a natural translation, not literal.
+
+## Glossary (use these names everywhere)
+
+| Concept | English (code + en) | Portuguese (pt_BR) |
+| --- | --- | --- |
+| Game | Archive Zero | Arquivo Zero |
+| Protagonist | Kaia Voss | Kaia Voss |
+| Regime | the Concord | a Concordata |
+| Region | the Iron Belt | a Faixa de Ferro |
+| Ruined city | Halden | Halden |
+| Secret archive | Archive Zero | Arquivo Zero |
+| Radio contact | Echo | Eco |
+| The disaster | the Collapse | o Colapso |
+| Bosses | Hauler, Swarm, Enforcer, Warden | Carregador, Enxame, Executor, Guardião |
+
+## Tech stack
+
+- **Godot 4.x**, 2D, GDScript with static typing (`var speed: float = 200.0`, typed function signatures).
+- Base resolution **1920×1080**, stretch mode `canvas_items`, aspect `expand`. Kaia standing = 256 px.
+- Localization: Godot CSV import of `locale/strings.csv` (`en`, `pt_BR`), language switch in Settings, saved in `user://settings.cfg`. Default locale = OS locale if `pt*`, else `en`.
+- Python 3.11+ for the art pipeline (`requirements.txt`).
+
+## Repository layout
+
+```
+art/
+  manifest.json            # every Gemini sheet -> named animations, pivots, status
+  source/characters/<char>/ # untouched Gemini images (never edit, never commit derived files here)
+assets/                    # generated + imported game assets (res://assets)
+  sprites/characters/<char>/<sheet>/<sheet>_sheet.png + <sheet>.anims.json
+locale/strings.csv
+scenes/                    # .tscn (player/, enemies/, levels/, ui/)
+scripts/                   # .gd mirrored by feature
+tools/                     # sprite_pack.py, pack_all.py, Godot import tools, capture tools
+docs/game_plan.md
+```
+
+Naming: `snake_case` for files and folders, `PascalCase` for node names and `class_name`, `snake_case` for functions and variables, `UPPER_SNAKE_CASE` for constants and translation keys.
+
+## Art pipeline
+
+1. Lucas drops a Gemini image into `art/source/characters/<char>/` with an English name (`<char>_<action>.png`).
+2. Add or update its entry in `art/manifest.json` (expected frame count, animations with frame indexes, fps, loop, pivot, status).
+3. Run `python tools/pack_all.py` (or `--only <sheet>`). It keys out the green, crops each figure by its own mask, scales by head size so the character matches across sheets, aligns feet on a shared baseline, and writes the sheet + `.anims.json`. Any WARNING must be looked at: open the `_preview.png` and the `.gif`.
+4. The Godot importer turns every `.anims.json` into one `SpriteFrames` resource per character (`assets/sprites/characters/<char>/<char>_frames.tres`). Animations with `"pivot": "hands"` get an offset so the hands, not the feet, stay fixed.
+5. Sheets with `"status": "redo"` are used as placeholders and listed in the session report.
+
+## Art requests (when something must be regenerated)
+
+Write the prompt in English for Lucas to paste into Gemini. Every prompt ends with this block, unchanged:
+
+```
+STYLE LOCK: 2D side-scrolling action game sprite, hand-drawn cel-shaded comic art matching the attached reference exactly, realistic adult proportions (about 7.5 heads tall), clean dark brown outlines of uniform weight, 3-tone cel shading, light from top-left. Strict side view facing RIGHT, orthographic, no perspective. Background: solid flat pure green #00FF00, completely uniform, no texture, no gradient, no floor, no cast shadow, no glow or halo around the outline. No text, no labels, no grid lines, no frame numbers. Crisp edges.
+```
+
+Rules: one animation per image, at most 8 frames, wide gaps between figures, always facing right (mirroring happens in game), no green on any character, attach the character's model sheet. Common Gemini errors to check: mechanical arm switching sides (Kaia's mechanical arm is her LEFT), holster disappearing, front leg swapping between frames, scarf length changing, props/walls drawn when told not to.
+
+## Verification loop (do this, don't ask Lucas to check)
+
+- After code changes: run Godot headless (`godot --headless --path . --import` then the test/capture scene) and fix every error and warning.
+- For anything visual: render captures with the capture tool into `captures/` and look at them yourself before reporting. Compare against the previews in `assets/sprites/...`.
+- Commit at each working milestone with a clear English message. Never commit `captures/` or pipeline debug output.
+
+## Game rules already decided
+
+- Ammo-limited pistol; unlimited melee with the mechanical arm.
+- Hybrid stealth: if a soldier sees Kaia he enters combat and, unless taken down within ~5 s, raises the alarm and calls reinforcements. Breaking line of sight -> enemy searches, then returns to patrol. Silent takedown from behind.
+- Story delivered through radio dialogue with portraits, terminals/logs, wall graffiti, and 6 still illustrations between acts. No new animations just for story.

@@ -1,0 +1,13 @@
+# Godot
+.godot/
+*.import.tmp
+export/
+# Python
+__pycache__/
+.venv/
+# Pipeline debug output (sheets and *.anims.json ARE committed)
+assets/sprites/**/frames/
+assets/sprites/**/*_preview.png
+assets/sprites/**/*.gif
+# Captures for visual review
+captures/

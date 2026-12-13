@@ -1,0 +1,50 @@
+# Archive Zero — Game Plan
+
+Working title: **Archive Zero** (pt_BR: *Arquivo Zero*). 2D side-scrolling action/stealth, hand-drawn cel-shaded HD art, Godot 4.
+
+## Story
+
+Kaia Voss returns to Halden to prove the Concord destroyed its own city, and finds out she helped do it.
+
+- **Official story.** Six years ago Halden fell in "the Collapse". The Concord says it was a chain failure in the factories and that everyone was evacuated in time. The city was sealed and became a forbidden zone.
+- **Kaia.** Former Concord field engineer. Lost her left arm in the Collapse (now mechanical) and has no memory of the weeks before it. Lives on the edge of the Iron Belt repairing cargo mechs.
+- **Inciting incident.** An old radio picks up a transmission from inside Halden. A voice, Echo, says there are still people there and that the truth about the Collapse is in Archive Zero, beneath the city.
+- **The truth.** The Collapse was a test. The Concord sealed Halden to train its pacification mechs on a real population; only the elite were evacuated.
+- **The twist.** In Archive Zero, Kaia finds the sealing order with her own signature. She designed the mechs' control protocol and her memory was wiped afterwards. Echo is a survivor who recognized her name and brought her in on purpose: only Kaia's credentials open the Archive's core.
+- **Ending.** Kaia uses her own credentials to broadcast Archive Zero across the Iron Belt, after defeating the Warden, the boss mech built from her design. Final scene: screens across the Iron Belt showing the files; Kaia walking out over Halden at dawn.
+- **Theme.** Truth and responsibility. Kaia is not only the Concord's victim, she is part of what it did. Revenge turns into reparation.
+
+## Acts
+
+| Act | Area | Palette | Main mechanic | Story beat | Boss |
+| --- | --- | --- | --- | --- | --- |
+| I | Ruins of Halden: surface, collapsed buildings, orange sky, dark city skyline | grey concrete, rust, sunset orange | platforming, melee, learning to hide | Echo's first contact; signs people were still here when the city was sealed | **Hauler**, reprogrammed cargo mech |
+| II | Tunnels: metro and service galleries | dark, petrol green, flashlight, red emergency light | stealth: shadows, crouch, drones with vision cones | survivors' graffiti and diaries; Kaia's arm serial appears in a log | **Swarm**, drone nest |
+| III | Concord facilities: outpost and mech factory | white, light grey, institutional red, screen cyan | infiltration: lasers, cameras, keycard doors, alarms | the production line of pacification mechs, built from her design | **Enforcer**, exosuit soldier |
+| IV | Archive Zero: server core beneath the city | black, cold blue, archive gold | mixed combat and stealth, terminal puzzles | the sealing order with Kaia's signature; who Echo is | **Warden**, boss mech from her project |
+
+Each act: 3 short levels + boss (12 levels + 4 bosses). First playable prototype = Act I only.
+
+## Storytelling (static art, no extra animation)
+
+1. Radio dialogue box with portraits (4 expressions per character). Echo's portrait is static noise until Act IV.
+2. Terminals and paper logs found in levels (most of the lore).
+3. Survivor graffiti as wall decals in the tunnels.
+4. Six still illustrations with captions: opening, end of each act, ending.
+5. Short in-level staging with existing animations.
+
+## Sprite batches
+
+**Batch 1 (Act I):** Kaia full set (done, idle and ledge climb need a redo) · Concord soldier: model sheet, idle, patrol, suspicious, alert, search, shoot, hurt/death, knocked down · Hauler boss · Ruins tiles (pure side view) · Ruins parallax (sky, far city, mid ruins, separate images) · props (crate, barrel, terminal, paper log, hiding spots) · items and FX (ammo, medkit, keycard, muzzle flash, impact, dust) · opening illustration.
+
+Later batches, one per act: drones, tunnel tiles and Swarm (II); elite soldier, cameras, lasers, keycard doors, factory tiles and Enforcer (III); Archive tiles, core terminals, Echo, Warden, final illustrations (IV).
+
+## Decisions
+
+| Topic | Decision |
+| --- | --- |
+| Engine | Godot 4, 2D |
+| Resolution | 1920×1080 base, `canvas_items`, Kaia 256 px tall |
+| Weapon | limited-ammo pistol, unlimited mechanical-arm melee |
+| Stealth | hybrid with alarm (see CLAUDE.md) |
+| Languages | English (source) and Brazilian Portuguese |

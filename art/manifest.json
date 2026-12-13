@@ -1,0 +1,59 @@
+{
+  "_doc": "One entry per Gemini sheet. 'animations' maps frame indexes of the packed sheet to named game animations. 'pivot' is 'feet' unless the animation hangs from the hands. 'status': ok | redo (regenerate in Gemini before shipping).",
+  "defaults": { "height": 256, "scale_by": "head", "anchor": "torso", "fps": 10 },
+  "characters": {
+    "kaia": {
+      "source_dir": "art/source/characters/kaia",
+      "output_dir": "assets/sprites/characters/kaia",
+      "sheets": [
+        { "source": "kaia_idle.png", "expected": 4, "anchor": "feet", "status": "redo",
+          "notes": "frame 3 is side profile, others 3/4: regenerate as pure side profile",
+          "animations": [ { "name": "idle", "frames": [0, 1, 2, 3], "fps": 6, "loop": true } ] },
+        { "source": "kaia_run.png", "expected": 8, "status": "ok",
+          "animations": [ { "name": "run", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 12, "loop": true } ] },
+        { "source": "kaia_jump.png", "expected": 5, "status": "ok",
+          "notes": "no anticipation crouch was drawn; frame 4 (landing) is reused as takeoff",
+          "animations": [
+            { "name": "jump_takeoff", "frames": [4, 0], "fps": 14, "loop": false },
+            { "name": "jump_air", "frames": [1, 2, 3], "fps": 8, "loop": false },
+            { "name": "land", "frames": [4], "fps": 10, "loop": false } ] },
+        { "source": "kaia_melee.png", "expected": 6, "status": "ok",
+          "animations": [
+            { "name": "punch", "frames": [0, 1, 2], "fps": 14, "loop": false },
+            { "name": "kick", "frames": [3, 4, 5], "fps": 12, "loop": false } ] },
+        { "source": "kaia_shoot.png", "expected": 6, "status": "ok",
+          "animations": [
+            { "name": "shoot_stand", "frames": [0, 1, 2], "fps": 14, "loop": false },
+            { "name": "shoot_crouch", "frames": [3, 4, 5], "fps": 14, "loop": false } ] },
+        { "source": "kaia_sneak.png", "expected": 7, "status": "ok",
+          "animations": [
+            { "name": "crouch_idle", "frames": [0], "fps": 1, "loop": true },
+            { "name": "crouch_walk", "frames": [1, 2, 3, 4, 5, 6], "fps": 10, "loop": true } ] },
+        { "source": "kaia_wall_cover.png", "expected": 2, "anchor": "feet", "status": "ok",
+          "notes": "frame 1 faces the camera: used as cover against a background wall",
+          "animations": [
+            { "name": "wall_enter", "frames": [0], "fps": 10, "loop": false },
+            { "name": "wall_hold", "frames": [1], "fps": 1, "loop": true } ] },
+        { "source": "kaia_ladder.png", "expected": 4, "anchor": "feet", "status": "ok",
+          "animations": [ { "name": "ladder_climb", "frames": [0, 1, 2, 3], "fps": 8, "loop": true, "pivot": "hands" } ] },
+        { "source": "kaia_ledge_climb.png", "expected": 4, "status": "redo",
+          "notes": "stray ledge lines near the hands and under the knee in frame 3",
+          "animations": [
+            { "name": "ledge_hang", "frames": [0], "fps": 1, "loop": true, "pivot": "hands" },
+            { "name": "ledge_climb", "frames": [1, 2, 3], "fps": 10, "loop": false, "pivot": "hands" } ] },
+        { "source": "kaia_hurt_death.png", "expected": 6, "status": "ok",
+          "animations": [
+            { "name": "hurt", "frames": [0, 1], "fps": 12, "loop": false },
+            { "name": "death", "frames": [2, 3, 4, 5], "fps": 8, "loop": false } ] },
+        { "source": "kaia_takedown.png", "expected": 4, "status": "ok",
+          "animations": [ { "name": "takedown", "frames": [0, 1, 2, 3], "fps": 10, "loop": false } ] },
+        { "source": "kaia_portraits.png", "expected": 4, "scale_by": "max", "anchor": "bbox", "status": "ok",
+          "animations": [
+            { "name": "portrait_neutral", "frames": [0], "fps": 1, "loop": false },
+            { "name": "portrait_tense", "frames": [1], "fps": 1, "loop": false },
+            { "name": "portrait_angry", "frames": [2], "fps": 1, "loop": false },
+            { "name": "portrait_shocked", "frames": [3], "fps": 1, "loop": false } ] }
+      ]
+    }
+  }
+}
