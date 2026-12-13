@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_sky.png" id="1_sky"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_far_city.png" id="2_far"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_mid_ruins.png" id="3_mid"]
+
+[node name="RuinsBackground" type="Node2D"]
+z_index = -10
+
+[node name="Sky" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.05, 0.02)
+repeat_size = Vector2(1915, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="Sky"]
+position = Vector2(0, -160)
+texture = ExtResource("1_sky")
+centered = false
+
+[node name="FarCity" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.15, 0.06)
+repeat_size = Vector2(1436, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="FarCity"]
+modulate = Color(0.8, 0.62, 0.7, 1)
+position = Vector2(0, 361)
+texture = ExtResource("2_far")
+centered = false
+
+[node name="MidRuins" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.35, 0.15)
+repeat_size = Vector2(1317, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="MidRuins"]
+modulate = Color(0.88, 0.74, 0.7, 1)
+position = Vector2(0, 375)
+texture = ExtResource("3_mid")
+centered = false

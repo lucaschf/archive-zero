@@ -525,5 +525,84 @@
         }
       ]
     }
+  },
+  "environments": {
+    "ruins": {
+      "source_dir": "art/source/environments/ruins",
+      "output_dir": "assets/environments/ruins",
+      "assets": [
+        {
+          "name": "ruins_tiles",
+          "type": "tiles",
+          "source": "ruins_tiles.jpg",
+          "tile_size": 128,
+          "columns": 4,
+          "tiles": [
+            {
+              "name": "ground_top",
+              "kind": "opaque",
+              "seamless": "x"
+            },
+            {
+              "name": "ground_fill",
+              "kind": "opaque",
+              "seamless": "xy"
+            },
+            {
+              "name": "wall",
+              "kind": "opaque",
+              "seamless": "xy"
+            },
+            {
+              "name": "wall_broken",
+              "kind": "opaque",
+              "seamless": "xy"
+            },
+            {
+              "name": "slab_left",
+              "kind": "platform",
+              "align": "right"
+            },
+            {
+              "name": "slab_mid",
+              "kind": "platform",
+              "seamless": "x"
+            },
+            {
+              "name": "slab_right",
+              "kind": "platform",
+              "align": "left"
+            },
+            {
+              "name": "girder",
+              "kind": "platform",
+              "seamless": "x"
+            }
+          ]
+        },
+        {
+          "name": "ruins_sky",
+          "type": "layer",
+          "source": "ruins_sky.jpg",
+          "opaque": true,
+          "scale": 0.8,
+          "scroll": 0.05
+        },
+        {
+          "name": "ruins_far_city",
+          "type": "layer",
+          "source": "ruins_far_city.jpg",
+          "scale": 0.6,
+          "scroll": 0.15
+        },
+        {
+          "name": "ruins_mid_ruins",
+          "type": "layer",
+          "source": "ruins_mid_ruins.jpg",
+          "scale": 0.55,
+          "scroll": 0.35
+        }
+      ]
+    }
   }
 }

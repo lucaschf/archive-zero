@@ -1,0 +1,124 @@
+{
+  "environment": "ruins",
+  "assets": {
+    "ruins_tiles": {
+      "type": "tiles",
+      "file": "ruins_tiles.png",
+      "tile_size": 128,
+      "columns": 4,
+      "rows": 2,
+      "tiles": [
+        {
+          "name": "ground_top",
+          "cell": [
+            0,
+            0
+          ],
+          "kind": "opaque",
+          "seam_x": 8.6,
+          "seam_y": 71.2
+        },
+        {
+          "name": "ground_fill",
+          "cell": [
+            1,
+            0
+          ],
+          "kind": "opaque",
+          "seam_x": 12.5,
+          "seam_y": 14.1
+        },
+        {
+          "name": "wall",
+          "cell": [
+            2,
+            0
+          ],
+          "kind": "opaque",
+          "seam_x": 6.5,
+          "seam_y": 5.1
+        },
+        {
+          "name": "wall_broken",
+          "cell": [
+            3,
+            0
+          ],
+          "kind": "opaque",
+          "seam_x": 7.4,
+          "seam_y": 5.8
+        },
+        {
+          "name": "slab_left",
+          "cell": [
+            0,
+            1
+          ],
+          "kind": "platform",
+          "seam_x": 65.2,
+          "seam_y": 3.2
+        },
+        {
+          "name": "slab_mid",
+          "cell": [
+            1,
+            1
+          ],
+          "kind": "platform",
+          "seam_x": 4.0,
+          "seam_y": 59.1
+        },
+        {
+          "name": "slab_right",
+          "cell": [
+            2,
+            1
+          ],
+          "kind": "platform",
+          "seam_x": 69.2,
+          "seam_y": 4.9
+        },
+        {
+          "name": "girder",
+          "cell": [
+            3,
+            1
+          ],
+          "kind": "platform",
+          "seam_x": 10.4,
+          "seam_y": 31.0
+        }
+      ]
+    },
+    "ruins_sky": {
+      "type": "layer",
+      "file": "ruins_sky.png",
+      "size": [
+        1915,
+        1224
+      ],
+      "scroll": 0.05,
+      "seam_x": 1.0
+    },
+    "ruins_far_city": {
+      "type": "layer",
+      "file": "ruins_far_city.png",
+      "size": [
+        1436,
+        429
+      ],
+      "scroll": 0.15,
+      "seam_x": 0.4
+    },
+    "ruins_mid_ruins": {
+      "type": "layer",
+      "file": "ruins_mid_ruins.png",
+      "size": [
+        1317,
+        530
+      ],
+      "scroll": 0.35,
+      "seam_x": 7.1
+    }
+  }
+}

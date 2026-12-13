@@ -63,7 +63,8 @@ Naming: `snake_case` for files and folders, `PascalCase` for node names and `cla
 2. Add or update its entry in `art/manifest.json` (expected frame count, animations with frame indexes, fps, loop, pivot, status).
 3. Run `python tools/pack_all.py` (or `--only <sheet>`). It keys out the green, crops each figure by its own mask, scales by head size so the character matches across sheets, aligns feet on a shared baseline, and writes the sheet + `.anims.json`. Any WARNING must be looked at: open the `_preview.png` and the `.gif`.
 4. The Godot importer (`tools/build_spriteframes.gd`) turns every `.anims.json` into one `SpriteFrames` resource per character (`assets/sprites/characters/<char>/<char>_frames.tres`). Animations with `"pivot": "hands"` get an offset so the hands, not the feet, stay fixed. `"pivot": "source"` keeps each frame at the height Gemini drew it (climbs), and an optional `"y_adjust"` list (px, negative = up) fixes frames Gemini placed at the wrong height.
-5. Sheets with `"status": "redo"` are used as placeholders and listed in the session report.
+5. Environments (`art/source/environments/<env>/`, manifest `"environments"`): `tools/env_pack.py` slices tile sheets into a 128 px atlas (seamless where asked) and turns parallax images into keyed, horizontally seamless layers; `tools/build_tileset.gd` builds the TileSet (opaque tiles = full collision, platform tiles = one-way strip on top).
+6. Sheets with `"status": "redo"` are used as placeholders and listed in the session report.
 
 ## Art requests (when something must be regenerated)
 
@@ -89,6 +90,9 @@ Godot 4.8 lives at `C:\Tools\Godot\Godot_v4.8-stable_win64_console.exe` (`$G` be
 .venv/Scripts/python tools/pack_all.py                                   # sheets + .anims.json
 $G --headless --path . --import                                          # import assets / translations
 $G --headless --path . --script res://tools/build_spriteframes.gd        # <char>_frames.tres (deterministic)
+.venv/Scripts/python tools/env_pack.py                                   # environment tiles + parallax layers (manifest "environments")
+$G --headless --path . --script res://tools/build_tileset.gd             # <env>_tileset.tres with collision (deterministic)
+$G --headless --path . --export-release "Windows Desktop" build/windows/ArchiveZero.exe   # Windows build (templates in %APPDATA%\Godot\export_templates)
 $G --headless --path . --script res://tools/test_kaia.gd                 # state machine test, exit 1 on failure
 $G --headless --path . --script res://tools/test_soldier.gd              # soldier AI test (patrol, alarm, takedown...)
 $G --path . --script res://tools/capture.gd --position -4000,0 --resolution 1920x1080   # captures + metrics
