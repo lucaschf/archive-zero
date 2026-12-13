@@ -1,0 +1,27 @@
+{
+  "character": "concord_soldier",
+  "sheet": "concord_soldier_suspicious_sheet.png",
+  "frame_size": [
+    166,
+    280
+  ],
+  "pivot": {
+    "x": 63,
+    "y": 272,
+    "note": "y is the feet baseline"
+  },
+  "status": "ok",
+  "animations": [
+    {
+      "name": "suspicious",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 8,
+      "loop": false
+    }
+  ]
+}

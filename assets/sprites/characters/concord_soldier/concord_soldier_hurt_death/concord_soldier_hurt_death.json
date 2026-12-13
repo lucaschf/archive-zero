@@ -1,0 +1,62 @@
+{
+  "name": "concord_soldier_hurt_death",
+  "source": "concord_soldier_hurt_death.jpg",
+  "frame_size": [
+    273,
+    280
+  ],
+  "frame_count": 6,
+  "pivot": {
+    "x": 139,
+    "y": 272,
+    "note": "y is the feet baseline"
+  },
+  "scale_from_source": 0.43421,
+  "fps": 10,
+  "facing": "right",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 273,
+      "h": 280
+    },
+    {
+      "index": 1,
+      "x": 273,
+      "y": 0,
+      "w": 273,
+      "h": 280
+    },
+    {
+      "index": 2,
+      "x": 546,
+      "y": 0,
+      "w": 273,
+      "h": 280
+    },
+    {
+      "index": 3,
+      "x": 819,
+      "y": 0,
+      "w": 273,
+      "h": 280
+    },
+    {
+      "index": 4,
+      "x": 1092,
+      "y": 0,
+      "w": 273,
+      "h": 280
+    },
+    {
+      "index": 5,
+      "x": 1365,
+      "y": 0,
+      "w": 273,
+      "h": 280
+    }
+  ],
+  "warnings": []
+}

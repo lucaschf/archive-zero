@@ -1,0 +1,26 @@
+{
+  "character": "concord_soldier",
+  "sheet": "concord_soldier_alert_sheet.png",
+  "frame_size": [
+    190,
+    280
+  ],
+  "pivot": {
+    "x": 74,
+    "y": 272,
+    "note": "y is the feet baseline"
+  },
+  "status": "ok",
+  "animations": [
+    {
+      "name": "alert",
+      "frames": [
+        0,
+        1,
+        2
+      ],
+      "fps": 10,
+      "loop": false
+    }
+  ]
+}

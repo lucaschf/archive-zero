@@ -1,0 +1,27 @@
+{
+  "character": "concord_soldier",
+  "sheet": "concord_soldier_knocked_down_sheet.png",
+  "frame_size": [
+    301,
+    280
+  ],
+  "pivot": {
+    "x": 178,
+    "y": 272,
+    "note": "y is the feet baseline"
+  },
+  "status": "ok",
+  "animations": [
+    {
+      "name": "knocked_down",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 8,
+      "loop": false
+    }
+  ]
+}

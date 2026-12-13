@@ -1,0 +1,76 @@
+{
+  "name": "concord_soldier_patrol",
+  "source": "concord_soldier_patrol.jpg",
+  "frame_size": [
+    145,
+    280
+  ],
+  "frame_count": 8,
+  "pivot": {
+    "x": 69,
+    "y": 272,
+    "note": "y is the feet baseline"
+  },
+  "scale_from_source": 0.28884,
+  "fps": 10,
+  "facing": "right",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 145,
+      "h": 280
+    },
+    {
+      "index": 1,
+      "x": 145,
+      "y": 0,
+      "w": 145,
+      "h": 280
+    },
+    {
+      "index": 2,
+      "x": 290,
+      "y": 0,
+      "w": 145,
+      "h": 280
+    },
+    {
+      "index": 3,
+      "x": 435,
+      "y": 0,
+      "w": 145,
+      "h": 280
+    },
+    {
+      "index": 4,
+      "x": 580,
+      "y": 0,
+      "w": 145,
+      "h": 280
+    },
+    {
+      "index": 5,
+      "x": 725,
+      "y": 0,
+      "w": 145,
+      "h": 280
+    },
+    {
+      "index": 6,
+      "x": 870,
+      "y": 0,
+      "w": 145,
+      "h": 280
+    },
+    {
+      "index": 7,
+      "x": 1015,
+      "y": 0,
+      "w": 145,
+      "h": 280
+    }
+  ],
+  "warnings": []
+}

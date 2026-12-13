@@ -1,0 +1,41 @@
+{
+  "name": "concord_soldier_alert",
+  "source": "concord_soldier_alert.jpg",
+  "frame_size": [
+    190,
+    280
+  ],
+  "frame_count": 3,
+  "pivot": {
+    "x": 74,
+    "y": 272,
+    "note": "y is the feet baseline"
+  },
+  "scale_from_source": 0.20561,
+  "fps": 10,
+  "facing": "right",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 190,
+      "h": 280
+    },
+    {
+      "index": 1,
+      "x": 190,
+      "y": 0,
+      "w": 190,
+      "h": 280
+    },
+    {
+      "index": 2,
+      "x": 380,
+      "y": 0,
+      "w": 190,
+      "h": 280
+    }
+  ],
+  "warnings": []
+}

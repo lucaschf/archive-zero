@@ -1,0 +1,29 @@
+{
+  "character": "concord_soldier",
+  "sheet": "concord_soldier_search_sheet.png",
+  "frame_size": [
+    193,
+    280
+  ],
+  "pivot": {
+    "x": 83,
+    "y": 272,
+    "note": "y is the feet baseline"
+  },
+  "status": "ok",
+  "animations": [
+    {
+      "name": "search",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 8,
+      "loop": true
+    }
+  ]
+}

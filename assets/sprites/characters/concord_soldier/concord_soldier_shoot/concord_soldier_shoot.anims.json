@@ -1,0 +1,27 @@
+{
+  "character": "concord_soldier",
+  "sheet": "concord_soldier_shoot_sheet.png",
+  "frame_size": [
+    217,
+    280
+  ],
+  "pivot": {
+    "x": 66,
+    "y": 272,
+    "note": "y is the feet baseline"
+  },
+  "status": "ok",
+  "animations": [
+    {
+      "name": "shoot",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 12,
+      "loop": false
+    }
+  ]
+}

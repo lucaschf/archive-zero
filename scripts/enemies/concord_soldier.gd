@@ -35,6 +35,7 @@ const SHOT_COOLDOWN: float = 0.9
 const PREFERRED_DISTANCE: Vector2 = Vector2(280.0, 560.0)  # min, max distance to Kaia
 const MUZZLE: Vector2 = Vector2(70.0, -165.0)
 const BULLET_DAMAGE: int = 1
+const SHOOT_ANIM_TIME: float = 0.33  # 4 frames at 12 fps
 ## Search
 const SEARCH_TIME: float = 6.0
 const LOOK_AROUND_INTERVAL: float = 1.2
@@ -68,6 +69,8 @@ var _unseen_time: float = 0.0
 var _aim: float = 0.0
 var _cooldown: float = 0.0
 var _look_timer: float = 0.0
+var _shoot_anim: float = 0.0
+var _anim_info: Dictionary = {}
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var shape: CollisionShape2D = $Shape
@@ -82,6 +85,7 @@ func _ready() -> void:
 	sprite.visible = sprite_frames != null
 	if sprite_frames:
 		sprite.sprite_frames = sprite_frames
+		_anim_info = sprite_frames.get_meta(&"anim_info", {})
 	Alarm.raised.connect(_on_alarm_raised)
 	Alarm.noise_made.connect(_on_noise)
 	_enter(State.PATROL)
@@ -121,6 +125,8 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0.0, 2000.0 * delta)
 
 	move_and_slide()
+	_shoot_anim = maxf(_shoot_anim - delta, 0.0)
+	_update_sprite()
 	queue_redraw()
 
 
@@ -238,6 +244,9 @@ func start_search(position: Vector2) -> void:
 func _fire() -> void:
 	_aim = 0.0
 	_cooldown = SHOT_COOLDOWN
+	_shoot_anim = SHOOT_ANIM_TIME
+	if sprite_frames:
+		sprite.play(&"shoot")
 	var bullet: Node2D = BULLET_SCRIPT.new()
 	bullet.direction = float(facing)
 	bullet.collision_mask = 1 | 2
@@ -308,26 +317,44 @@ func _enter(new_state: State) -> void:
 			_look_timer = LOOK_AROUND_INTERVAL
 		State.PATROL:
 			_timer = 0.0
-	_play(_anim_for(new_state))
+	_update_sprite(true)
 	state_changed.emit(new_state)
 
 
+## Animation for the current state; walking states fall back to idle when standing still.
 func _anim_for(s: State) -> StringName:
+	var moving: bool = absf(velocity.x) > 10.0
 	match s:
-		State.PATROL: return &"patrol"
+		State.PATROL, State.RETURN: return &"patrol" if moving else &"idle"
 		State.SUSPICIOUS: return &"suspicious"
-		State.COMBAT: return &"alert"
-		State.SEARCH: return &"search"
-		State.RETURN: return &"patrol"
+		State.COMBAT:
+			if _shoot_anim > 0.0:
+				return &"shoot"
+			return &"search" if moving else &"alert"
+		State.SEARCH: return &"search" if moving else &"idle"
 		State.HURT: return &"hurt"
 		State.DEAD: return &"death"
 		State.KNOCKED_OUT: return &"knocked_down"
 	return &"idle"
 
 
-func _play(anim: StringName) -> void:
-	if sprite_frames and sprite_frames.has_animation(anim):
+## Picks the animation and applies the pivot offset for the current facing
+## (same convention as Kaia: centered = false, offsets in the SpriteFrames metadata).
+func _update_sprite(state_changed_now: bool = false) -> void:
+	if sprite_frames == null:
+		return
+	var anim: StringName = _anim_for(state)
+	if not sprite_frames.has_animation(anim):
+		anim = &"idle"
+	if anim != sprite.animation or state_changed_now and anim in [&"alert", &"suspicious", &"shoot"]:
 		sprite.play(anim)
+	sprite.flip_h = facing < 0
+	var info: Dictionary = _anim_info.get(anim, {})
+	if not info.is_empty():
+		var offset: Vector2 = info["offset"]
+		if sprite.flip_h:
+			offset.x = -float(info["width"]) - offset.x
+		sprite.offset = offset
 
 
 ## Walks toward x. Returns true when arrived.

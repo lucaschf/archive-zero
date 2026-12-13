@@ -1,0 +1,36 @@
+{
+  "character": "concord_soldier",
+  "sheet": "concord_soldier_hurt_death_sheet.png",
+  "frame_size": [
+    273,
+    280
+  ],
+  "pivot": {
+    "x": 139,
+    "y": 272,
+    "note": "y is the feet baseline"
+  },
+  "status": "ok",
+  "animations": [
+    {
+      "name": "hurt",
+      "frames": [
+        0,
+        1
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    {
+      "name": "death",
+      "frames": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 8,
+      "loop": false
+    }
+  ]
+}

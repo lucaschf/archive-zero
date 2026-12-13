@@ -1,0 +1,31 @@
+{
+  "character": "concord_soldier",
+  "sheet": "concord_soldier_patrol_sheet.png",
+  "frame_size": [
+    145,
+    280
+  ],
+  "pivot": {
+    "x": 69,
+    "y": 272,
+    "note": "y is the feet baseline"
+  },
+  "status": "ok",
+  "animations": [
+    {
+      "name": "patrol",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "fps": 10,
+      "loop": true
+    }
+  ]
+}
