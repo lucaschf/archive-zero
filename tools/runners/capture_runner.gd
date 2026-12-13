@@ -19,8 +19,8 @@ const ROOM: String = "res://scenes/levels/test_room.tscn"
 const MENU: String = "res://scenes/ui/main_menu.tscn"
 const SETTINGS_MENU: String = "res://scenes/ui/settings_menu.tscn"
 const KAIA_POS: Vector2 = Vector2(700, 900)
-const CROP: Vector2i = Vector2i(440, 420)
-const CROP_ABOVE: int = 360  # crop top = origin.y - CROP_ABOVE
+const CROP: Vector2i = Vector2i(440, 720)
+const CROP_ABOVE: int = 660  # crop top = origin.y - CROP_ABOVE (room for the ledge climb rise)
 const KEY_COLOR: Color = Color(1, 0, 1)
 const FEET_TOLERANCE: int = 6
 const MIRROR_TOLERANCE: float = 3.0
@@ -172,8 +172,10 @@ func _measure(kaia: Kaia, anim: String) -> void:
 	var worst_feet: int = 0
 	var max_h: int = 0
 	var max_w: int = 0
+	var min_top: int = CROP.y
 	var worst_mirror: float = 0.0
-	var hands: bool = str(kaia.sprite.sprite_frames.get_meta(&"anim_info")[StringName(anim)]["pivot"]) == "hands"
+	var pivot_mode: String = str(kaia.sprite.sprite_frames.get_meta(&"anim_info")[StringName(anim)]["pivot"])
+	var hands: bool = pivot_mode != "feet"  # hands/source pivots move the feet on purpose
 	for f: int in count:
 		var boxes: Array[Rect2i] = []
 		for facing: int in [1, -1]:
@@ -187,6 +189,7 @@ func _measure(kaia: Kaia, anim: String) -> void:
 			worst_feet = feet_dy
 		max_h = maxi(max_h, boxes[0].size.y)
 		max_w = maxi(max_w, boxes[0].size.x)
+		min_top = mini(min_top, mini(boxes[0].position.y, boxes[1].position.y))
 		# Facing left must be the mirror of facing right around the origin column.
 		var right_l: int = boxes[0].position.x - origin_x
 		var right_r: int = boxes[0].end.x - origin_x
@@ -194,7 +197,7 @@ func _measure(kaia: Kaia, anim: String) -> void:
 		var left_r: int = boxes[1].end.x - origin_x
 		worst_mirror = maxf(worst_mirror, maxf(absf(left_l + right_r), absf(left_r + right_l)))
 	kaia._set_facing(1)
-	print("%-18s  %7d  %6d  %5d  %10.1f%s" % [anim, worst_feet, max_h, max_w, worst_mirror, "  (hands pivot)" if hands else ""])
+	print("%-18s  %7d  %6d  %5d  %10.1f%s" % [anim, worst_feet, max_h, max_w, worst_mirror, ("  (%s pivot)" % pivot_mode) if hands else ""])
 	if absi(worst_feet) > FEET_TOLERANCE and not (hands and HANDS_ANIMS_SKIP_FEET):
 		_failures.append("%s: feet %d px off the floor" % [anim, worst_feet])
 	var no_flip: bool = StringName(anim) in Kaia.NO_FLIP_ANIMS
@@ -202,7 +205,7 @@ func _measure(kaia: Kaia, anim: String) -> void:
 		worst_mirror = 0.0  # drawn the same for both facings on purpose
 	if worst_mirror > MIRROR_TOLERANCE:
 		_failures.append("%s: left/right mirror off by %.1f px" % [anim, worst_mirror])
-	var touches_edge: bool = max_w >= CROP.x - 2 or max_h >= CROP.y - 2
+	var touches_edge: bool = max_w >= CROP.x - 2 or max_h >= CROP.y - 2 or min_top <= 1
 	if touches_edge:
 		_failures.append("%s: figure touches the capture edge (cut off?)" % anim)
 

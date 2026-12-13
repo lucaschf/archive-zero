@@ -62,7 +62,7 @@ Naming: `snake_case` for files and folders, `PascalCase` for node names and `cla
 1. Lucas drops a Gemini image into `art/source/characters/<char>/` with an English name (`<char>_<action>.png`).
 2. Add or update its entry in `art/manifest.json` (expected frame count, animations with frame indexes, fps, loop, pivot, status).
 3. Run `python tools/pack_all.py` (or `--only <sheet>`). It keys out the green, crops each figure by its own mask, scales by head size so the character matches across sheets, aligns feet on a shared baseline, and writes the sheet + `.anims.json`. Any WARNING must be looked at: open the `_preview.png` and the `.gif`.
-4. The Godot importer (`tools/build_spriteframes.gd`) turns every `.anims.json` into one `SpriteFrames` resource per character (`assets/sprites/characters/<char>/<char>_frames.tres`). Animations with `"pivot": "hands"` get an offset so the hands, not the feet, stay fixed.
+4. The Godot importer (`tools/build_spriteframes.gd`) turns every `.anims.json` into one `SpriteFrames` resource per character (`assets/sprites/characters/<char>/<char>_frames.tres`). Animations with `"pivot": "hands"` get an offset so the hands, not the feet, stay fixed. `"pivot": "source"` keeps each frame at the height Gemini drew it (climbs), and an optional `"y_adjust"` list (px, negative = up) fixes frames Gemini placed at the wrong height.
 5. Sheets with `"status": "redo"` are used as placeholders and listed in the session report.
 
 ## Art requests (when something must be regenerated)

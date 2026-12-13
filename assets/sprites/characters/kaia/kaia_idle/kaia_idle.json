@@ -1,17 +1,17 @@
 {
   "name": "kaia_idle",
-  "source": "kaia_idle.png",
+  "source": "kaia_idle.jpg",
   "frame_size": [
-    112,
-    271
+    111,
+    290
   ],
   "frame_count": 4,
   "pivot": {
-    "x": 63,
-    "y": 263,
+    "x": 61,
+    "y": 282,
     "note": "y is the feet baseline"
   },
-  "scale_from_source": 0.19222,
+  "scale_from_source": 0.20566,
   "fps": 10,
   "facing": "right",
   "frames": [
@@ -19,29 +19,33 @@
       "index": 0,
       "x": 0,
       "y": 0,
-      "w": 112,
-      "h": 271
+      "w": 111,
+      "h": 290,
+      "src_bottom": 300.89
     },
     {
       "index": 1,
-      "x": 112,
+      "x": 111,
       "y": 0,
-      "w": 112,
-      "h": 271
+      "w": 111,
+      "h": 290,
+      "src_bottom": 300.89
     },
     {
       "index": 2,
-      "x": 224,
+      "x": 222,
       "y": 0,
-      "w": 112,
-      "h": 271
+      "w": 111,
+      "h": 290,
+      "src_bottom": 300.89
     },
     {
       "index": 3,
-      "x": 336,
+      "x": 333,
       "y": 0,
-      "w": 112,
-      "h": 271
+      "w": 111,
+      "h": 290,
+      "src_bottom": 300.89
     }
   ],
   "warnings": []

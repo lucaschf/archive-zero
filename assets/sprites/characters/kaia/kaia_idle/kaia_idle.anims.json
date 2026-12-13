@@ -2,15 +2,21 @@
   "character": "kaia",
   "sheet": "kaia_idle_sheet.png",
   "frame_size": [
-    112,
-    271
+    111,
+    290
   ],
   "pivot": {
-    "x": 63,
-    "y": 263,
+    "x": 61,
+    "y": 282,
     "note": "y is the feet baseline"
   },
-  "status": "redo",
+  "src_bottom": [
+    300.89,
+    300.89,
+    300.89,
+    300.89
+  ],
+  "status": "ok",
   "animations": [
     {
       "name": "idle",

@@ -179,7 +179,8 @@ def pack(image: str, name: str, out: str, height: int = 256, scale_by: str = "he
         "scale_from_source": round(scale, 5),
         "fps": fps,
         "facing": "right",
-        "frames": [{"index": i, "x": i * cell_w, "y": 0, "w": cell_w, "h": cell_h} for i in range(len(crops))],
+        "frames": [{"index": i, "x": i * cell_w, "y": 0, "w": cell_w, "h": cell_h,
+                    "src_bottom": round((f[1] + f[3]) * scale, 2)} for i, f in enumerate(figs)],
         "warnings": warnings,
     }
     (outp / f"{name}.json").write_text(json.dumps(meta, indent=2))

@@ -13,7 +13,9 @@ extends SceneTree
 ## feet pivot of its first frame on the node origin, plus the cell width (needed to
 ## mirror the offset when flip_h is on). Animations with "pivot": "hands" also get a
 ## per-frame shift (AtlasTexture.margin) so the hands stay at the same height
-## across frames instead of the feet.
+## across frames instead of the feet. "pivot": "source" keeps each frame at the height
+## it has in the Gemini image (relative to the animation's first frame), for climbs
+## where the ledge stays fixed but no body part does.
 ##
 ## Output is deterministic: sub-resource ids are derived from sheet + frame index and
 ## the resource UID is kept between runs.
@@ -66,7 +68,8 @@ func _build(character: String) -> bool:
 		for anim: Dictionary in data["animations"]:
 			var anim_name := StringName(anim["name"])
 			var indexes: Array = anim["frames"]
-			var hands: bool = str(anim.get("pivot", "feet")) == "hands"
+			var pivot_mode: String = str(anim.get("pivot", "feet"))
+			var hands: bool = pivot_mode == "hands"
 			var shifts: Array[float] = []
 			shifts.resize(indexes.size())
 			shifts.fill(0.0)
@@ -74,6 +77,18 @@ func _build(character: String) -> bool:
 				var top0: int = _top_row(image, int(indexes[0]), cell)
 				for i: int in indexes.size():
 					shifts[i] = float(top0 - _top_row(image, int(indexes[i]), cell))
+			elif pivot_mode == "source" and data.has("src_bottom"):
+				# Keep each frame at the height Gemini drew it, relative to the first frame:
+				# for climbs, where the ledge is fixed but no body part stays still.
+				var bottoms: Array = data["src_bottom"]
+				var b0: float = float(bottoms[int(indexes[0])])
+				for i: int in indexes.size():
+					shifts[i] = roundf(float(bottoms[int(indexes[i])]) - b0)
+			# Optional manual per-frame correction (px, negative = up) when Gemini drew a frame
+			# at the wrong height; see art/manifest.json.
+			var adjust: Array = anim.get("y_adjust", [])
+			for i: int in mini(adjust.size(), indexes.size()):
+				shifts[i] += float(adjust[i])
 			var min_shift: float = shifts.min()
 			var span: float = float(shifts.max()) - min_shift
 
@@ -92,7 +107,7 @@ func _build(character: String) -> bool:
 			info[anim_name] = {
 				"offset": Vector2(-pivot.x, -pivot.y + min_shift),
 				"width": cell.x,
-				"pivot": "hands" if hands else "feet",
+				"pivot": pivot_mode,
 			}
 
 	frames.set_meta(&"anim_info", info)

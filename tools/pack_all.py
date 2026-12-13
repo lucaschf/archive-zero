@@ -50,6 +50,7 @@ def main() -> int:
                 "sheet": f"{name}_sheet.png",
                 "frame_size": meta["frame_size"],
                 "pivot": meta["pivot"],
+                "src_bottom": [f["src_bottom"] for f in meta["frames"]],
                 "status": sheet.get("status", "ok"),
                 "animations": sheet["animations"],
             }

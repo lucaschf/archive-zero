@@ -35,7 +35,7 @@ Each act: 3 short levels + boss (12 levels + 4 bosses). First playable prototype
 
 ## Sprite batches
 
-**Batch 1 (Act I):** Kaia full set (done, idle and ledge climb need a redo) · Concord soldier: model sheet, idle, patrol, suspicious, alert, search, shoot, hurt/death, knocked down · Hauler boss · Ruins tiles (pure side view) · Ruins parallax (sky, far city, mid ruins, separate images) · props (crate, barrel, terminal, paper log, hiding spots) · items and FX (ammo, medkit, keycard, muzzle flash, impact, dust) · opening illustration.
+**Batch 1 (Act I):** Kaia full set (done) · Concord soldier: model sheet, idle, patrol, suspicious, alert, search, shoot, hurt/death, knocked down (done) · Hauler boss · Ruins tiles (pure side view) · Ruins parallax (sky, far city, mid ruins, separate images) · props (crate, barrel, terminal, paper log, hiding spots) · items and FX (ammo, medkit, keycard, muzzle flash, impact, dust) · opening illustration.
 
 Later batches, one per act: drones, tunnel tiles and Swarm (II); elite soldier, cameras, lasers, keycard doors, factory tiles and Enforcer (III); Archive tiles, core terminals, Echo, Warden, final illustrations (IV).
 

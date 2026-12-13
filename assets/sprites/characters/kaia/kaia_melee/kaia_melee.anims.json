@@ -10,6 +10,14 @@
     "y": 249,
     "note": "y is the feet baseline"
   },
+  "src_bottom": [
+    369.69,
+    369.69,
+    369.69,
+    366.53,
+    366.53,
+    370.01
+  ],
   "status": "ok",
   "animations": [
     {

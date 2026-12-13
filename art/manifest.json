@@ -12,11 +12,10 @@
       "output_dir": "assets/sprites/characters/kaia",
       "sheets": [
         {
-          "source": "kaia_idle.png",
+          "source": "kaia_idle.jpg",
           "expected": 4,
           "anchor": "feet",
-          "status": "redo",
-          "notes": "frame 3 is side profile, others 3/4: regenerate as pure side profile",
+          "status": "ok",
           "animations": [
             {
               "name": "idle",
@@ -216,10 +215,9 @@
           ]
         },
         {
-          "source": "kaia_ledge_climb.png",
+          "source": "kaia_ledge_climb.jpg",
           "expected": 4,
-          "status": "redo",
-          "notes": "stray ledge lines near the hands and under the knee in frame 3",
+          "status": "ok",
           "animations": [
             {
               "name": "ledge_hang",
@@ -233,15 +231,23 @@
             {
               "name": "ledge_climb",
               "frames": [
+                0,
                 1,
                 2,
                 3
               ],
               "fps": 10,
               "loop": false,
-              "pivot": "hands"
+              "pivot": "source",
+              "y_adjust": [
+                0,
+                0,
+                -99,
+                -99
+              ]
             }
-          ]
+          ],
+          "notes": "Gemini drew frames 2-3 about 99 px (game scale) too low: y_adjust lifts them so palms (frame 2) and boots (frame 3) sit on the hand line of frames 0-1."
         },
         {
           "source": "kaia_hurt_death.png",

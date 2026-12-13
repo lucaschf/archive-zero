@@ -66,19 +66,19 @@ region = Rect2(231, 0, 231, 251)
 
 [sub_resource type="AtlasTexture" id="idle_idle_00"]
 atlas = ExtResource("3_lrdmr")
-region = Rect2(0, 0, 112, 271)
+region = Rect2(0, 0, 111, 290)
 
 [sub_resource type="AtlasTexture" id="idle_idle_01"]
 atlas = ExtResource("3_lrdmr")
-region = Rect2(112, 0, 112, 271)
+region = Rect2(111, 0, 111, 290)
 
 [sub_resource type="AtlasTexture" id="idle_idle_02"]
 atlas = ExtResource("3_lrdmr")
-region = Rect2(224, 0, 112, 271)
+region = Rect2(222, 0, 111, 290)
 
 [sub_resource type="AtlasTexture" id="idle_idle_03"]
 atlas = ExtResource("3_lrdmr")
-region = Rect2(336, 0, 112, 271)
+region = Rect2(333, 0, 111, 290)
 
 [sub_resource type="AtlasTexture" id="jump_air_jump_00"]
 atlas = ExtResource("4_80c7p")
@@ -138,22 +138,27 @@ region = Rect2(672, 0, 168, 271)
 
 [sub_resource type="AtlasTexture" id="ledge_climb_ledge_climb_00"]
 atlas = ExtResource("7_xju4t")
-region = Rect2(130, 0, 130, 296)
-margin = Rect2(0, 109, 0, 109)
+region = Rect2(0, 0, 135, 310)
+margin = Rect2(0, 294, 0, 294)
 
 [sub_resource type="AtlasTexture" id="ledge_climb_ledge_climb_01"]
 atlas = ExtResource("7_xju4t")
-region = Rect2(260, 0, 130, 296)
-margin = Rect2(0, 94, 0, 109)
+region = Rect2(135, 0, 135, 310)
+margin = Rect2(0, 260, 0, 294)
 
 [sub_resource type="AtlasTexture" id="ledge_climb_ledge_climb_02"]
 atlas = ExtResource("7_xju4t")
-region = Rect2(390, 0, 130, 296)
-margin = Rect2(0, 0, 0, 109)
+region = Rect2(270, 0, 135, 310)
+margin = Rect2(0, 131, 0, 294)
+
+[sub_resource type="AtlasTexture" id="ledge_climb_ledge_climb_03"]
+atlas = ExtResource("7_xju4t")
+region = Rect2(405, 0, 135, 310)
+margin = Rect2(0, 0, 0, 294)
 
 [sub_resource type="AtlasTexture" id="ledge_hang_ledge_climb_00"]
 atlas = ExtResource("7_xju4t")
-region = Rect2(0, 0, 130, 296)
+region = Rect2(0, 0, 135, 310)
 
 [sub_resource type="AtlasTexture" id="punch_melee_00"]
 atlas = ExtResource("5_o26up")
@@ -398,6 +403,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("ledge_climb_ledge_climb_02")
+}, {
+"duration": 1.0,
+"texture": SubResource("ledge_climb_ledge_climb_03")
 }],
 "loop": 0,
 "name": &"ledge_climb",
@@ -537,9 +545,9 @@ metadata/anim_info = {
 "width": 231.0
 },
 &"idle": {
-"offset": Vector2(-63, -263),
+"offset": Vector2(-61, -282),
 "pivot": "feet",
-"width": 112.0
+"width": 111.0
 },
 &"jump_air": {
 "offset": Vector2(-86, -263),
@@ -567,14 +575,14 @@ metadata/anim_info = {
 "width": 168.0
 },
 &"ledge_climb": {
-"offset": Vector2(-60, -397),
-"pivot": "hands",
-"width": 130.0
+"offset": Vector2(-70, -596),
+"pivot": "source",
+"width": 135.0
 },
 &"ledge_hang": {
-"offset": Vector2(-60, -288),
+"offset": Vector2(-70, -302),
 "pivot": "hands",
-"width": 130.0
+"width": 135.0
 },
 &"punch": {
 "offset": Vector2(-88, -249),
@@ -612,4 +620,4 @@ metadata/anim_info = {
 "width": 139.0
 }
 }
-metadata/redo_sheets = PackedStringArray("kaia_idle", "kaia_ledge_climb")
+metadata/redo_sheets = PackedStringArray()
