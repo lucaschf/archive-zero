@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/test_room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://scenes/player/kaia.tscn" id="2_kaia"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/concord_soldier.tscn" id="3_soldier"]
 
 [sub_resource type="RectangleShape2D" id="Shape_floor"]
 size = Vector2(4000, 200)
@@ -132,6 +133,22 @@ color = Color(0.42, 0.41, 0.4, 1)
 [node name="LedgeGrab" type="Marker2D" parent="LedgeBlock" groups=["ledge"]]
 position = Vector2(-200, -150)
 
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="SoldierFloor" parent="Enemies" instance=ExtResource("3_soldier")]
+position = Vector2(2050, 900)
+patrol_left = -300.0
+patrol_right = 300.0
+start_facing = -1
+
+[node name="SoldierLadderTop" parent="Enemies" instance=ExtResource("3_soldier")]
+position = Vector2(2760, 480)
+patrol_left = -120.0
+patrol_right = 120.0
+
+[node name="ReinforcementSpawn" type="Marker2D" parent="Enemies" groups=["reinforcement_spawn"]]
+position = Vector2(3900, 900)
+
 [node name="Kaia" parent="." instance=ExtResource("2_kaia")]
 position = Vector2(300, 900)
 
@@ -152,3 +169,41 @@ offset_top = 30.0
 offset_right = 600.0
 offset_bottom = 90.0
 auto_translate_mode = 2
+
+[node name="HealthLabel" type="Label" parent="Hud"]
+offset_left = 40.0
+offset_top = 90.0
+offset_right = 600.0
+offset_bottom = 150.0
+auto_translate_mode = 2
+
+[node name="AlertLabel" type="Label" parent="Hud"]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 30.0
+offset_right = 300.0
+offset_bottom = 110.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.25, 0.2, 1)
+theme_override_font_sizes/font_size = 64
+text = "HUD_ALERT"
+horizontal_alignment = 1
+
+[node name="TakedownPrompt" type="Label" parent="Hud"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_top = -130.0
+offset_right = 500.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+auto_translate_mode = 2
+horizontal_alignment = 1

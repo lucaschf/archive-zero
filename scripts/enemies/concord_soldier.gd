@@ -1,0 +1,406 @@
+class_name ConcordSoldier
+extends CharacterBody2D
+## Concord soldier: patrol -> suspicious -> combat -> (alarm) -> search -> return.
+##
+## Stealth rules (CLAUDE.md): if he sees Kaia he enters combat and, unless taken down
+## within ALARM_DELAY seconds, raises the alarm (reinforcements). Breaking line of sight
+## makes him search the last known position, then go back to patrol. Kaia can take him
+## down silently from behind while he is not in combat.
+##
+## The node origin is the soldier's feet. Until his art exists he is drawn as a
+## placeholder (see _draw); with sprite_frames set, the AnimatedSprite2D is used.
+
+signal state_changed(state: State)
+signal died
+
+enum State { PATROL, SUSPICIOUS, COMBAT, SEARCH, RETURN, HURT, DEAD, KNOCKED_OUT }
+
+const WALK_SPEED: float = 150.0
+const CHASE_SPEED: float = 260.0
+const GRAVITY: float = 3000.0
+const PATROL_PAUSE: float = 1.5
+## Vision
+const VIEW_RANGE: float = 760.0
+const VIEW_HALF_ANGLE: float = deg_to_rad(32.0)
+const EYE: Vector2 = Vector2(0.0, -220.0)
+const DETECT_RATE_NEAR: float = 4.0  # suspicion per second at point blank (0.25 s)
+const DETECT_RATE_FAR: float = 1.2  # at max range (~0.8 s)
+const SUSPICION_DECAY: float = 0.6
+const SUSPICIOUS_AT: float = 0.15
+## Combat
+const ALARM_DELAY: float = 5.0
+const LOSE_SIGHT_TIME: float = 1.5
+const AIM_TIME: float = 0.45
+const SHOT_COOLDOWN: float = 0.9
+const PREFERRED_DISTANCE: Vector2 = Vector2(280.0, 560.0)  # min, max distance to Kaia
+const MUZZLE: Vector2 = Vector2(70.0, -165.0)
+const BULLET_DAMAGE: int = 1
+## Search
+const SEARCH_TIME: float = 6.0
+const LOOK_AROUND_INTERVAL: float = 1.2
+const HURT_TIME: float = 0.3
+const HEARING_RADIUS_SCALE: float = 1.0
+## Takedown: Kaia must be behind him, this close.
+const TAKEDOWN_RANGE: Vector2 = Vector2(120.0, 40.0)
+
+const BULLET_SCRIPT: Script = preload("res://scripts/player/bullet.gd")
+
+@export var max_health: int = 3
+## Patrol range relative to the spawn point (x only). Equal values = guard in place.
+@export var patrol_left: float = -250.0
+@export var patrol_right: float = 250.0
+@export var start_facing: int = 1
+@export var sprite_frames: SpriteFrames
+
+var state: State = State.PATROL
+var facing: int = 1
+var health: int = 3
+var suspicion: float = 0.0
+var combat_time: float = 0.0
+var last_known: Vector2 = Vector2.ZERO
+var is_reinforcement: bool = false
+var sees_player: bool = false
+
+var _home_x: float = 0.0
+var _patrol_target: float = 0.0
+var _timer: float = 0.0
+var _unseen_time: float = 0.0
+var _aim: float = 0.0
+var _cooldown: float = 0.0
+var _look_timer: float = 0.0
+
+@onready var sprite: AnimatedSprite2D = $Sprite
+@onready var shape: CollisionShape2D = $Shape
+
+
+func _ready() -> void:
+	add_to_group(&"enemies")
+	health = max_health
+	facing = start_facing
+	_home_x = global_position.x
+	_patrol_target = _home_x + (patrol_right if facing > 0 else patrol_left)
+	sprite.visible = sprite_frames != null
+	if sprite_frames:
+		sprite.sprite_frames = sprite_frames
+	Alarm.raised.connect(_on_alarm_raised)
+	Alarm.noise_made.connect(_on_noise)
+	_enter(State.PATROL)
+
+
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity.y += GRAVITY * delta
+	var player: Kaia = _player()
+	sees_player = player != null and _can_see(player)
+	if sees_player:
+		last_known = player.global_position
+	_update_suspicion(player, delta)
+
+	match state:
+		State.PATROL:
+			_patrol(delta)
+		State.SUSPICIOUS:
+			velocity.x = 0.0
+			if sees_player:
+				_set_facing(player.global_position.x)
+			if suspicion <= 0.0:
+				_enter(State.PATROL)
+		State.COMBAT:
+			_combat(player, delta)
+		State.SEARCH:
+			_search(delta)
+		State.RETURN:
+			if _walk_to(clampf(global_position.x, _home_x + patrol_left, _home_x + patrol_right), WALK_SPEED):
+				_enter(State.PATROL)
+		State.HURT:
+			velocity.x = move_toward(velocity.x, 0.0, 2000.0 * delta)
+			_timer -= delta
+			if _timer <= 0.0:
+				_enter(State.COMBAT)
+		State.DEAD, State.KNOCKED_OUT:
+			velocity.x = move_toward(velocity.x, 0.0, 2000.0 * delta)
+
+	move_and_slide()
+	queue_redraw()
+
+
+# --- Perception ---------------------------------------------------------------
+
+func _update_suspicion(player: Kaia, delta: float) -> void:
+	if not is_alive():
+		return
+	if sees_player:
+		var dist: float = global_position.distance_to(player.global_position)
+		var rate: float = lerpf(DETECT_RATE_NEAR, DETECT_RATE_FAR, clampf(dist / VIEW_RANGE, 0.0, 1.0))
+		if state == State.SEARCH or Alarm.active:
+			rate *= 2.0
+		suspicion = minf(suspicion + rate * delta, 1.0)
+	elif state != State.COMBAT:
+		suspicion = maxf(suspicion - SUSPICION_DECAY * delta, 0.0)
+
+	if state in [State.PATROL, State.SUSPICIOUS, State.SEARCH, State.RETURN]:
+		if suspicion >= 1.0:
+			_enter(State.COMBAT)
+		elif suspicion >= SUSPICIOUS_AT and state in [State.PATROL, State.RETURN]:
+			_enter(State.SUSPICIOUS)
+
+
+## Cone check plus line of sight against the world (layer 1), to Kaia's chest or head.
+func _can_see(player: Kaia) -> bool:
+	if not is_alive() or player.state == Kaia.State.DEATH:
+		return false
+	var eye: Vector2 = global_position + EYE
+	for target: Vector2 in [player.global_position + Vector2(0.0, -150.0), player.global_position + Vector2(0.0, -40.0)]:
+		var to: Vector2 = target - eye
+		if to.length() > VIEW_RANGE or to.x * facing <= 0.0:
+			continue
+		if absf(atan2(to.y, absf(to.x))) > VIEW_HALF_ANGLE:
+			continue
+		var query := PhysicsRayQueryParameters2D.create(eye, target, 1)
+		if get_world_2d().direct_space_state.intersect_ray(query).is_empty():
+			return true
+	return false
+
+
+# --- Behaviours ---------------------------------------------------------------
+
+func _patrol(delta: float) -> void:
+	if _timer > 0.0:
+		_timer -= delta
+		velocity.x = 0.0
+		if _timer <= 0.0:
+			var at_right: bool = _patrol_target >= _home_x + patrol_right - 1.0
+			_patrol_target = _home_x + (patrol_left if at_right else patrol_right)
+		return
+	if patrol_left == patrol_right:
+		velocity.x = 0.0
+		return
+	if _walk_to(_patrol_target, WALK_SPEED) or not _floor_ahead():
+		_timer = PATROL_PAUSE
+		if not _floor_ahead():
+			_patrol_target = global_position.x
+
+
+func _combat(player: Kaia, delta: float) -> void:
+	combat_time += delta
+	if combat_time >= ALARM_DELAY and not Alarm.active:
+		Alarm.raise(last_known)
+	if sees_player:
+		_unseen_time = 0.0
+		Alarm.report_sighting(last_known)
+		_set_facing(player.global_position.x)
+		var dist: float = absf(player.global_position.x - global_position.x)
+		var move: float = 0.0
+		if dist > PREFERRED_DISTANCE.y:
+			move = float(facing)
+		elif dist < PREFERRED_DISTANCE.x:
+			move = -float(facing)
+		velocity.x = move * CHASE_SPEED if (move == 0.0 or _floor_ahead(int(signf(move)))) else 0.0
+		_cooldown -= delta
+		if _cooldown <= 0.0:
+			_aim += delta
+			if _aim >= AIM_TIME:
+				_fire()
+	else:
+		_aim = 0.0
+		_unseen_time += delta
+		_walk_to(last_known.x, CHASE_SPEED)
+		if _unseen_time >= LOSE_SIGHT_TIME:
+			start_search(last_known)
+
+
+func _search(delta: float) -> void:
+	_timer -= delta
+	if absf(last_known.x - global_position.x) > 20.0 and _floor_ahead(int(signf(last_known.x - global_position.x))):
+		_walk_to(last_known.x, CHASE_SPEED if Alarm.active else WALK_SPEED)
+	else:
+		velocity.x = 0.0
+		_look_timer -= delta
+		if _look_timer <= 0.0:
+			_look_timer = LOOK_AROUND_INTERVAL
+			facing = -facing
+	if _timer <= 0.0:
+		if Alarm.active:
+			_timer = SEARCH_TIME  # keep searching while the alarm is on
+		else:
+			suspicion = 0.0
+			_enter(State.RETURN)
+
+
+## Public: go look at a position (alarm, noise, reinforcements).
+func start_search(position: Vector2) -> void:
+	if not is_alive():
+		return
+	last_known = position
+	_enter(State.SEARCH)
+
+
+func _fire() -> void:
+	_aim = 0.0
+	_cooldown = SHOT_COOLDOWN
+	var bullet: Node2D = BULLET_SCRIPT.new()
+	bullet.direction = float(facing)
+	bullet.collision_mask = 1 | 2
+	bullet.damage = BULLET_DAMAGE
+	bullet.color = Color(1.0, 0.35, 0.3)
+	get_parent().add_child(bullet)
+	bullet.global_position = global_position + Vector2(MUZZLE.x * facing, MUZZLE.y)
+	bullet.fired_from = global_position + Vector2(0.0, MUZZLE.y)
+
+
+# --- Damage and takedown ------------------------------------------------------
+
+func take_damage(amount: int, from_x: float) -> void:
+	if not is_alive():
+		return
+	health = maxi(health - amount, 0)
+	_set_facing(from_x)
+	var player: Kaia = _player()
+	if player:
+		last_known = player.global_position
+	suspicion = 1.0
+	if health == 0:
+		_die(State.DEAD)
+	else:
+		velocity.x = -220.0 * facing
+		_timer = HURT_TIME
+		_enter(State.HURT)
+
+
+## Kaia behind him, close, and he is not fighting her.
+func can_be_taken_down_by(player: Kaia) -> bool:
+	if not is_alive() or state == State.COMBAT or state == State.HURT:
+		return false
+	var d: Vector2 = player.global_position - global_position
+	return d.x * facing < 0.0 and absf(d.x) <= TAKEDOWN_RANGE.x and absf(d.y) <= TAKEDOWN_RANGE.y
+
+
+func knock_out() -> void:
+	if is_alive():
+		_die(State.KNOCKED_OUT)
+
+
+func is_alive() -> bool:
+	return state != State.DEAD and state != State.KNOCKED_OUT
+
+
+func _die(final_state: State) -> void:
+	_enter(final_state)
+	collision_layer = 0
+	died.emit()
+
+
+# --- Helpers ------------------------------------------------------------------
+
+func _enter(new_state: State) -> void:
+	if new_state == state and new_state != State.PATROL:
+		return
+	state = new_state
+	match new_state:
+		State.COMBAT:
+			combat_time = 0.0 if not Alarm.active else combat_time
+			_unseen_time = 0.0
+			_aim = 0.0
+			_cooldown = 0.2
+			suspicion = 1.0
+		State.SEARCH:
+			_timer = SEARCH_TIME
+			_look_timer = LOOK_AROUND_INTERVAL
+		State.PATROL:
+			_timer = 0.0
+	_play(_anim_for(new_state))
+	state_changed.emit(new_state)
+
+
+func _anim_for(s: State) -> StringName:
+	match s:
+		State.PATROL: return &"patrol"
+		State.SUSPICIOUS: return &"suspicious"
+		State.COMBAT: return &"alert"
+		State.SEARCH: return &"search"
+		State.RETURN: return &"patrol"
+		State.HURT: return &"hurt"
+		State.DEAD: return &"death"
+		State.KNOCKED_OUT: return &"knocked_down"
+	return &"idle"
+
+
+func _play(anim: StringName) -> void:
+	if sprite_frames and sprite_frames.has_animation(anim):
+		sprite.play(anim)
+
+
+## Walks toward x. Returns true when arrived.
+func _walk_to(x: float, speed: float) -> bool:
+	var dx: float = x - global_position.x
+	if absf(dx) < 8.0:
+		velocity.x = 0.0
+		return true
+	facing = 1 if dx > 0.0 else -1
+	velocity.x = speed * facing
+	return false
+
+
+func _set_facing(target_x: float) -> void:
+	if absf(target_x - global_position.x) > 2.0:
+		facing = 1 if target_x > global_position.x else -1
+
+
+## Is there ground a step ahead (so he does not walk off a platform)?
+func _floor_ahead(dir: int = 0) -> bool:
+	if not is_on_floor():
+		return true
+	var d: int = dir if dir != 0 else facing
+	var from: Vector2 = global_position + Vector2(50.0 * d, -10.0)
+	var query := PhysicsRayQueryParameters2D.create(from, from + Vector2(0.0, 60.0), 1)
+	return not get_world_2d().direct_space_state.intersect_ray(query).is_empty()
+
+
+func _player() -> Kaia:
+	return get_tree().get_first_node_in_group(&"player") as Kaia
+
+
+func _on_alarm_raised(position: Vector2) -> void:
+	if is_alive() and state != State.COMBAT:
+		start_search(position)
+
+
+func _on_noise(position: Vector2, radius: float) -> void:
+	if radius <= 0.0 or not is_alive() or state == State.COMBAT:
+		return
+	if global_position.distance_to(position) <= radius * HEARING_RADIUS_SCALE:
+		start_search(position)
+
+
+# --- Placeholder visual (until the Gemini sheets exist) -----------------------
+
+const BODY_COLOR: Color = Color(0.33, 0.37, 0.44)
+const ARMOR_COLOR: Color = Color(0.55, 0.58, 0.62)
+const CONCORD_RED: Color = Color(0.75, 0.12, 0.12)
+
+
+func _draw() -> void:
+	if sprite_frames != null:
+		return
+	var f: float = float(facing)
+	if not is_alive():
+		draw_rect(Rect2(-110.0, -46.0, 220.0, 46.0), BODY_COLOR)
+		draw_circle(Vector2(-120.0 * f if state == State.DEAD else 120.0 * f, -24.0), 22.0, ARMOR_COLOR)
+		return
+	draw_rect(Rect2(-24.0, -110.0, 18.0, 110.0), BODY_COLOR.darkened(0.2))  # back leg
+	draw_rect(Rect2(6.0, -110.0, 18.0, 110.0), BODY_COLOR)  # front leg
+	draw_rect(Rect2(-34.0, -200.0, 68.0, 96.0), ARMOR_COLOR)  # torso armor
+	draw_rect(Rect2(-34.0, -170.0, 68.0, 10.0), CONCORD_RED)  # band
+	draw_circle(Vector2(0.0, -224.0), 26.0, ARMOR_COLOR.darkened(0.15))  # helmet
+	draw_rect(Rect2(4.0 * f if f > 0.0 else -26.0, -232.0, 22.0, 10.0), CONCORD_RED)  # visor
+	var aiming: bool = state == State.COMBAT
+	var gun_end: Vector2 = Vector2(MUZZLE.x * f, MUZZLE.y if aiming else -120.0)
+	draw_line(Vector2(10.0 * f, -165.0), gun_end, Color(0.12, 0.12, 0.14), 10.0)
+	var indicator: Color = Color.TRANSPARENT
+	match state:
+		State.SUSPICIOUS: indicator = Color(1.0, 0.85, 0.2)
+		State.COMBAT: indicator = Color(1.0, 0.2, 0.15)
+		State.SEARCH: indicator = Color(1.0, 0.6, 0.15)
+	if indicator.a > 0.0:
+		var c: Vector2 = Vector2(0.0, -290.0)
+		draw_colored_polygon(PackedVector2Array([c + Vector2(0, -18), c + Vector2(14, 0), c + Vector2(0, 18), c + Vector2(-14, 0)]), indicator)

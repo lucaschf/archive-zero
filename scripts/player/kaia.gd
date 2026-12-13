@@ -9,7 +9,7 @@ signal health_changed(health: int)
 signal shot_fired(origin: Vector2, direction: float)
 signal died
 
-enum State { IDLE, RUN, JUMP_TAKEOFF, AIR, LAND, CROUCH, CROUCH_WALK, PUNCH, KICK, SHOOT, HURT, DEATH }
+enum State { IDLE, RUN, JUMP_TAKEOFF, AIR, LAND, CROUCH, CROUCH_WALK, PUNCH, KICK, SHOOT, HURT, DEATH, TAKEDOWN }
 
 const RUN_SPEED: float = 520.0
 const CROUCH_SPEED: float = 220.0
@@ -23,6 +23,15 @@ const JUMP_CUT: float = 0.45  # velocity kept when jump is released while rising
 const COYOTE_TIME: float = 0.1
 const JUMP_BUFFER: float = 0.12
 const HURT_KNOCKBACK: Vector2 = Vector2(380.0, -420.0)
+## Melee: damage, reach in front of her feet, and the animation frame that hits.
+const PUNCH_DAMAGE: int = 1
+const KICK_DAMAGE: int = 1
+const MELEE_BOX: Rect2 = Rect2(20.0, -210.0, 130.0, 150.0)  # facing right, origin = feet
+const MELEE_ACTIVE_FRAME: int = 1
+## Gunshots are loud: soldiers within this radius come to look.
+const SHOT_NOISE_RADIUS: float = 1100.0
+## Takedown: where Kaia stands relative to the soldier (behind him).
+const TAKEDOWN_GAP: float = 70.0
 ## Back/front views: mirroring them would move the mechanical arm to the wrong side.
 const NO_FLIP_ANIMS: Array[StringName] = [&"ladder_climb", &"wall_hold"]
 ## jump_air frames: rising, apex, falling.
@@ -53,6 +62,7 @@ func _ready() -> void:
 	ammo = max_ammo
 	_anim_info = sprite.sprite_frames.get_meta(&"anim_info", {})
 	sprite.animation_finished.connect(_on_animation_finished)
+	sprite.frame_changed.connect(_on_frame_changed)
 	_enter(State.IDLE)
 
 
@@ -93,7 +103,7 @@ func _physics_process(delta: float) -> void:
 				_update_air_frame()
 			if on_floor and velocity.y >= 0.0 and state == State.AIR:
 				_enter(State.LAND)
-		State.PUNCH, State.KICK, State.SHOOT:
+		State.PUNCH, State.KICK, State.SHOOT, State.TAKEDOWN:
 			_ground_move(0.0, RUN_SPEED, delta)
 		State.HURT:
 			velocity.x = move_toward(velocity.x, 0.0, FRICTION * 0.25 * delta)
@@ -113,6 +123,11 @@ func _try_ground_actions(on_floor: bool) -> bool:
 		return true
 	if not on_floor:
 		return false
+	if _pressed(&"interact"):
+		var target: ConcordSoldier = takedown_target()
+		if target:
+			_start_takedown(target)
+			return true
 	if _pressed(&"punch"):
 		_enter(State.PUNCH)
 		return true
@@ -132,6 +147,7 @@ func _try_shoot() -> bool:
 	var crouched: bool = state == State.CROUCH or state == State.CROUCH_WALK
 	var origin: Marker2D = muzzle_crouch if crouched else muzzle
 	shot_fired.emit(global_position + Vector2(origin.position.x * facing, origin.position.y), float(facing))
+	Alarm.make_noise(global_position, SHOT_NOISE_RADIUS)
 	_enter(State.SHOOT, &"shoot_crouch" if crouched else &"shoot_stand")
 	return true
 
@@ -171,6 +187,48 @@ func take_damage(amount: int, from_x: float) -> void:
 		_enter(State.HURT)
 
 
+## The soldier Kaia can silently take down right now, or null.
+func takedown_target() -> ConcordSoldier:
+	if not is_on_floor() or state in [State.DEATH, State.HURT, State.TAKEDOWN]:
+		return null
+	for node: Node in get_tree().get_nodes_in_group(&"enemies"):
+		var soldier: ConcordSoldier = node as ConcordSoldier
+		if soldier and soldier.can_be_taken_down_by(self):
+			return soldier
+	return null
+
+
+func _start_takedown(target: ConcordSoldier) -> void:
+	var side: float = signf(global_position.x - target.global_position.x)
+	global_position.x = target.global_position.x + side * TAKEDOWN_GAP
+	velocity = Vector2.ZERO
+	_set_facing(-int(side))
+	target.knock_out()
+	_enter(State.TAKEDOWN)
+
+
+func _on_frame_changed() -> void:
+	if sprite.frame != MELEE_ACTIVE_FRAME:
+		return
+	if state == State.PUNCH:
+		_melee_hit(PUNCH_DAMAGE)
+	elif state == State.KICK:
+		_melee_hit(KICK_DAMAGE)
+
+
+func _melee_hit(damage: int) -> void:
+	var shape := RectangleShape2D.new()
+	shape.size = MELEE_BOX.size
+	var center: Vector2 = MELEE_BOX.get_center()
+	var params := PhysicsShapeQueryParameters2D.new()
+	params.shape = shape
+	params.transform = Transform2D(0.0, global_position + Vector2(center.x * facing, center.y))
+	params.collision_mask = 4  # enemies
+	for hit: Dictionary in get_world_2d().direct_space_state.intersect_shape(params, 8):
+		if hit["collider"].has_method(&"take_damage"):
+			hit["collider"].take_damage(damage, global_position.x)
+
+
 func add_ammo(amount: int) -> void:
 	ammo = mini(ammo + amount, max_ammo)
 	ammo_changed.emit(ammo)
@@ -206,6 +264,7 @@ func _anim_for(s: State) -> StringName:
 		State.KICK: return &"kick"
 		State.HURT: return &"hurt"
 		State.DEATH: return &"death"
+		State.TAKEDOWN: return &"takedown"
 	return &"idle"
 
 
@@ -239,7 +298,7 @@ func _on_animation_finished() -> void:
 	match state:
 		State.JUMP_TAKEOFF:
 			_enter(State.AIR)
-		State.LAND, State.PUNCH, State.KICK, State.HURT:
+		State.LAND, State.PUNCH, State.KICK, State.HURT, State.TAKEDOWN:
 			_enter(State.IDLE)
 		State.SHOOT:
 			_enter(State.CROUCH if sprite.animation == &"shoot_crouch" else State.IDLE)

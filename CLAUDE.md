@@ -90,10 +90,12 @@ Godot 4.8 lives at `C:\Tools\Godot\Godot_v4.8-stable_win64_console.exe` (`$G` be
 $G --headless --path . --import                                          # import assets / translations
 $G --headless --path . --script res://tools/build_spriteframes.gd        # <char>_frames.tres (deterministic)
 $G --headless --path . --script res://tools/test_kaia.gd                 # state machine test, exit 1 on failure
+$G --headless --path . --script res://tools/test_soldier.gd              # soldier AI test (patrol, alarm, takedown...)
 $G --path . --script res://tools/capture.gd --position -4000,0 --resolution 1920x1080   # captures + metrics
 $G --headless --path . --script res://tools/setup_input_map.gd           # rewrite input actions in project.godot
 ```
 
+Tool scripts in `tools/*.gd` are thin bootstraps that load `tools/runners/*`: game scripts use autoload names (`Alarm`, `Settings`) that the `--script` main loop cannot compile against.
 The capture tool cannot run with `--headless` (the dummy renderer draws nothing), so it opens an off-screen window instead.
 
 ## Game rules already decided

@@ -17,6 +17,7 @@ func _init() -> void:
 		"punch": [_key(KEY_J), _joy_button(JOY_BUTTON_X)],
 		"kick": [_key(KEY_K), _joy_button(JOY_BUTTON_Y)],
 		"shoot": [_key(KEY_L), _joy_button(JOY_BUTTON_RIGHT_SHOULDER), _joy_axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)],
+		"interact": [_key(KEY_E), _joy_button(JOY_BUTTON_LEFT_SHOULDER)],
 		"pause": [_key(KEY_ESCAPE), _joy_button(JOY_BUTTON_START)],
 	}
 	for action: String in actions:
