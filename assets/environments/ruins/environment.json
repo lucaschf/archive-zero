@@ -251,6 +251,11 @@
           "size": [
             133,
             131
+          ],
+          "walk_top": 1,
+          "walk_span": [
+            13,
+            133
           ]
         },
         "ammo_box": {
@@ -272,6 +277,11 @@
           "size": [
             203,
             104
+          ],
+          "walk_top": 10,
+          "walk_span": [
+            29,
+            168
           ]
         }
       }
@@ -397,6 +407,11 @@
           "size": [
             594,
             200
+          ],
+          "walk_top": 19,
+          "walk_span": [
+            153,
+            386
           ]
         },
         "sandbags": {
@@ -603,6 +618,11 @@
           "size": [
             937,
             328
+          ],
+          "walk_top": 16,
+          "walk_span": [
+            36,
+            906
           ]
         },
         "bus_stop": {
@@ -610,6 +630,11 @@
           "size": [
             560,
             343
+          ],
+          "walk_top": 5,
+          "walk_span": [
+            53,
+            520
           ]
         },
         "swing_set": {
@@ -699,6 +724,11 @@
           "size": [
             400,
             200
+          ],
+          "walk_top": 12,
+          "walk_span": [
+            29,
+            397
           ]
         },
         "container_stack": {

@@ -22,11 +22,11 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/ruins/girder_bridge_solid.tscn" id="20_girder_bridge_solid"]
 [ext_resource type="PackedScene" path="res://scenes/levels/ruins/scaffold.tscn" id="21_scaffold"]
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_interior/interior_ladder.png" id="22_interior_ladder"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_props/crate.png" id="23_crate"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/car_wreck.png" id="24_car_wreck"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/streetlamp.png" id="25_streetlamp"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_props/rubble.png" id="26_rubble"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_props/oil_drum.png" id="27_oil_drum"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/crate_solid.tscn" id="23_crate_solid"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/car_wreck.tscn" id="24_car_wreck"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/oil_drum_solid.tscn" id="25_oil_drum_solid"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/streetlamp.png" id="26_streetlamp"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_props/rubble.png" id="27_rubble"]
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/sandbags.png" id="28_sandbags"]
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/fallen_pillar.png" id="29_fallen_pillar"]
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/trash_heap.png" id="30_trash_heap"]
@@ -91,78 +91,78 @@ music = ExtResource("45_act1_ambient")
 z_index = -5
 
 [node name="Facade0" type="Sprite2D" parent="BackWalls"]
-modulate = Color(0.5, 0.4, 0.38, 1)
+modulate = Color(0.42, 0.34, 0.33, 1)
 position = Vector2(-120, 49)
 texture = ExtResource("3_wall_a")
 centered = false
 
 [node name="Facade1" type="Sprite2D" parent="BackWalls"]
-modulate = Color(0.5, 0.4, 0.38, 1)
+modulate = Color(0.42, 0.34, 0.33, 1)
 position = Vector2(600, 49)
 texture = ExtResource("4_wall_b")
 centered = false
 flip_h = true
 
 [node name="Facade2" type="Sprite2D" parent="BackWalls"]
-modulate = Color(0.5, 0.4, 0.38, 1)
+modulate = Color(0.42, 0.34, 0.33, 1)
 position = Vector2(1330, 83)
 texture = ExtResource("5_wall_shop")
 centered = false
 
 [node name="Facade3" type="Sprite2D" parent="BackWalls"]
-modulate = Color(0.5, 0.4, 0.38, 1)
+modulate = Color(0.42, 0.34, 0.33, 1)
 position = Vector2(1840, 84)
 texture = ExtResource("6_wall_brick")
 centered = false
 flip_h = true
 
 [node name="Facade4" type="Sprite2D" parent="BackWalls"]
-modulate = Color(0.5, 0.4, 0.38, 1)
+modulate = Color(0.42, 0.34, 0.33, 1)
 position = Vector2(2350, 49)
 texture = ExtResource("3_wall_a")
 centered = false
 
 [node name="Facade5" type="Sprite2D" parent="BackWalls"]
-modulate = Color(0.5, 0.4, 0.38, 1)
+modulate = Color(0.42, 0.34, 0.33, 1)
 position = Vector2(3080, 84)
 texture = ExtResource("7_wall_office")
 centered = false
 flip_h = true
 
 [node name="Facade6" type="Sprite2D" parent="BackWalls"]
-modulate = Color(0.5, 0.4, 0.38, 1)
+modulate = Color(0.42, 0.34, 0.33, 1)
 position = Vector2(3600, 49)
 texture = ExtResource("4_wall_b")
 centered = false
 
 [node name="Facade7" type="Sprite2D" parent="BackWalls"]
-modulate = Color(0.5, 0.4, 0.38, 1)
+modulate = Color(0.42, 0.34, 0.33, 1)
 position = Vector2(4330, 84)
 texture = ExtResource("6_wall_brick")
 centered = false
 flip_h = true
 
 [node name="Facade8" type="Sprite2D" parent="BackWalls"]
-modulate = Color(0.5, 0.4, 0.38, 1)
+modulate = Color(0.42, 0.34, 0.33, 1)
 position = Vector2(7420, 83)
 texture = ExtResource("5_wall_shop")
 centered = false
 
 [node name="Facade9" type="Sprite2D" parent="BackWalls"]
-modulate = Color(0.5, 0.4, 0.38, 1)
+modulate = Color(0.42, 0.34, 0.33, 1)
 position = Vector2(7930, 49)
 texture = ExtResource("3_wall_a")
 centered = false
 flip_h = true
 
 [node name="Facade10" type="Sprite2D" parent="BackWalls"]
-modulate = Color(0.5, 0.4, 0.38, 1)
+modulate = Color(0.42, 0.34, 0.33, 1)
 position = Vector2(8660, 84)
 texture = ExtResource("7_wall_office")
 centered = false
 
 [node name="Facade11" type="Sprite2D" parent="BackWalls"]
-modulate = Color(0.5, 0.4, 0.38, 1)
+modulate = Color(0.42, 0.34, 0.33, 1)
 position = Vector2(9180, 49)
 texture = ExtResource("4_wall_b")
 centered = false
@@ -344,79 +344,94 @@ texture = ExtResource("22_interior_ladder")
 region_enabled = true
 region_rect = Rect2(0, 0, 139, 192)
 
+[node name="Crate" parent="Geometry" instance=ExtResource("23_crate_solid")]
+position = Vector2(906.5, 770)
+
+[node name="Car" parent="Geometry" instance=ExtResource("24_car_wreck")]
+position = Vector2(1122.5, 719)
+
+[node name="Drum" parent="Geometry" instance=ExtResource("25_oil_drum_solid")]
+position = Vector2(3147, 806)
+
+[node name="Crate2" parent="Geometry" instance=ExtResource("23_crate_solid")]
+position = Vector2(6756.5, 770)
+
+[node name="Crate3" parent="Geometry" instance=ExtResource("23_crate_solid")]
+position = Vector2(6806.5, 640)
+
 [node name="Props" type="Node2D" parent="."]
 
-[node name="Crate" type="Sprite2D" parent="Props"]
-position = Vector2(900, 900)
-texture = ExtResource("23_crate")
-offset = Vector2(0, -65.5)
-
-[node name="Car" type="Sprite2D" parent="Props"]
-position = Vector2(1150, 900)
-texture = ExtResource("24_car_wreck")
-offset = Vector2(0, -100)
-flip_h = true
-
 [node name="Lamp" type="Sprite2D" parent="Props"]
-position = Vector2(1800, 900)
-texture = ExtResource("25_streetlamp")
+z_index = -3
+modulate = Color(0.58, 0.48, 0.46, 1)
+position = Vector2(1800, 886)
+texture = ExtResource("26_streetlamp")
+scale = Vector2(0.85, 0.85)
 offset = Vector2(0, -241)
 
 [node name="Rubble" type="Sprite2D" parent="Props"]
-position = Vector2(2350, 900)
-texture = ExtResource("26_rubble")
+z_index = -3
+modulate = Color(0.58, 0.48, 0.46, 1)
+position = Vector2(2350, 886)
+texture = ExtResource("27_rubble")
+scale = Vector2(0.85, 0.85)
 offset = Vector2(0, -47.5)
 
-[node name="Drum" type="Sprite2D" parent="Props"]
-position = Vector2(3150, 900)
-texture = ExtResource("27_oil_drum")
-offset = Vector2(0, -52)
-
 [node name="Bags" type="Sprite2D" parent="Props"]
-position = Vector2(4200, 900)
+z_index = -3
+modulate = Color(0.58, 0.48, 0.46, 1)
+position = Vector2(4200, 886)
 texture = ExtResource("28_sandbags")
+scale = Vector2(0.85, 0.85)
 offset = Vector2(0, -79.5)
 
 [node name="Pillar" type="Sprite2D" parent="Props"]
-position = Vector2(4550, 900)
+z_index = -3
+modulate = Color(0.58, 0.48, 0.46, 1)
+position = Vector2(4550, 886)
 texture = ExtResource("29_fallen_pillar")
+scale = Vector2(0.85, 0.85)
 offset = Vector2(0, -75)
 
 [node name="Trash" type="Sprite2D" parent="Props"]
-position = Vector2(5900, 900)
+z_index = -3
+modulate = Color(0.58, 0.48, 0.46, 1)
+position = Vector2(5900, 886)
 texture = ExtResource("30_trash_heap")
+scale = Vector2(0.85, 0.85)
 offset = Vector2(0, -79.5)
 
-[node name="Crate2" type="Sprite2D" parent="Props"]
-position = Vector2(6750, 900)
-texture = ExtResource("23_crate")
-offset = Vector2(0, -65.5)
-
-[node name="Crate3" type="Sprite2D" parent="Props"]
-position = Vector2(6800, 773)
-texture = ExtResource("23_crate")
-offset = Vector2(0, -65.5)
-flip_h = true
-
 [node name="Drums" type="Sprite2D" parent="Props"]
-position = Vector2(7700, 900)
+z_index = -3
+modulate = Color(0.58, 0.48, 0.46, 1)
+position = Vector2(7700, 886)
 texture = ExtResource("31_drum_stack")
+scale = Vector2(0.85, 0.85)
 offset = Vector2(0, -140.5)
 
 [node name="Bags2" type="Sprite2D" parent="Props"]
-position = Vector2(8700, 900)
+z_index = -3
+modulate = Color(0.58, 0.48, 0.46, 1)
+position = Vector2(8700, 886)
 texture = ExtResource("28_sandbags")
+scale = Vector2(0.85, 0.85)
 offset = Vector2(0, -79.5)
 flip_h = true
 
 [node name="Tree" type="Sprite2D" parent="Props"]
-position = Vector2(9000, 900)
+z_index = -3
+modulate = Color(0.58, 0.48, 0.46, 1)
+position = Vector2(9000, 886)
 texture = ExtResource("32_dead_tree")
+scale = Vector2(0.85, 0.85)
 offset = Vector2(0, -190.5)
 
 [node name="Gate" type="Sprite2D" parent="Props"]
-position = Vector2(9550, 900)
+z_index = -3
+modulate = Color(0.58, 0.48, 0.46, 1)
+position = Vector2(9550, 886)
 texture = ExtResource("33_checkpoint_gate")
+scale = Vector2(0.85, 0.85)
 offset = Vector2(0, -84.5)
 
 [node name="Ammo1" parent="Props" instance=ExtResource("34_ammo_pickup")]

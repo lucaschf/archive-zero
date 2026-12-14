@@ -63,20 +63,27 @@ lv.piece("BuildUpper1", "interior_slab_solid", 7451, UPPER)
 lv.piece("BuildUpper2", "interior_slab_solid", 8100, UPPER)
 lv.piece("BuildUpperBroken", "interior_slab_broken_solid", 8100 + 218.5 - 6 + 148.5, UPPER)
 lv.piece("BuildPillar", "interior_column_solid", 8950, GROUND - 425)
-# D: checkpoint yard. Scaffold up to a guarded girder.
-lv.piece("YardScaffold", "scaffold", 10250, 721)
+# D: checkpoint yard. The evacuation bus that stopped at the checkpoint, and its stop: their
+# roofs are one-way platforms, at the edge of a jump from the street. A scaffold before the
+# stop is the easy step up: scaffold, stop roof, bus roof, then the guarded girder.
+lv.prop_piece("BusStop", "bus_stop", 9470)
+lv.prop_piece("Bus", "bus", 10050)
+lv.piece("YardScaffold", "scaffold", 9165, 721)
 lv.piece("YardGirder", "girder_bridge_solid", 10750, 520)
 
 lv.ladder("Ladder", 6830, UPPER)
 
+# Props Kaia can stand on (same kinds as in level 1), clear of every patrol. The street from
+# the rooftops through the building stays free: no crates or drums on it.
+lv.prop_piece("Car", "car_wreck", 1150)
+lv.prop_piece("Crate", "crate", 2560, solid=True)
+
 DRESS = "ruins_residential_dressing/"
+BACK = ("Slide", "Swings", "Lamp", "Rubble", "Bags", "Trash", "Drums", "Bags3", "Billboard", "Tree", "Gate")
 lv.props([("Slide", DRESS + "slide", 330, 306), ("Swings", DRESS + "swing_set", 760, 335),
-          ("Car", "ruins_dressing/car_wreck", 1150, 200), ("Lamp", "ruins_dressing/streetlamp", 1550, 482),
-          ("Crate", "ruins_props/crate", 2600, 131), ("Rubble", "ruins_props/rubble", 3350, 95),
-          ("Bags", "ruins_dressing/sandbags", 4850, 159), ("Drum", "ruins_props/oil_drum", 5800, 104),
-          ("Trash", "ruins_dressing/trash_heap", 7650, 159), ("Crate2", "ruins_props/crate", 8450, 131),
-          # The evacuation bus that stopped at the checkpoint, and its stop.
-          ("BusStop", DRESS + "bus_stop", 9470, 343), ("Bus", DRESS + "bus", 10050, 328),
+          ("Lamp", "ruins_dressing/streetlamp", 1550, 482),
+          ("Rubble", "ruins_props/rubble", 3350, 95), ("Bags", "ruins_dressing/sandbags", 4850, 159),
+          ("Trash", "ruins_dressing/trash_heap", 7650, 159),
           ("Drums", "ruins_dressing/drum_stack", 10800, 281), ("Bags3", "ruins_dressing/sandbags", 11000, 159),
           ("Billboard", DRESS + "billboard", 11420, 367),
           ("Tree", "ruins_dressing/dead_tree", 11750, 381), ("Gate", "ruins_dressing/checkpoint_gate", 12150, 169),
@@ -84,8 +91,7 @@ lv.props([("Slide", DRESS + "slide", 330, 306), ("Swings", DRESS + "swing_set", 
           # sneakers by the street car, a teddy bear on the building's upper floor.
           ("Sneakers", "ruins_left_behind/sneakers", 1500, 29), ("SchoolBag", "ruins_left_behind/school_bag", 6720, 70),
           ("TeddyBear", "ruins_left_behind/teddy_bear", 7180, 68)],
-         floor={"TeddyBear": UPPER},
-         flipped=("Car", "Bags3"))
+         floor={"TeddyBear": UPPER}, flipped=("Bags3",), back=BACK)
 
 lv.pickups("ammo", [("Ammo1", 2350, 560), ("Ammo2", 7300, GROUND), ("Ammo3", 10850, 520)])
 lv.pickups("medkit", [("Medkit1", 5450, 430), ("Medkit2", 8460, UPPER)])

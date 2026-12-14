@@ -50,9 +50,12 @@ lv.piece("ArenaCatwalkL", "catwalk", 6850, 420)
 lv.piece("ArenaStepR", "slab_short", 9180, 650)
 lv.piece("ArenaCatwalkR", "catwalk", 9450, 420)
 
+# Props Kaia can stand on: a crate by the girder, and the container wreck as a one-way step
+# up to the slab (the yard guard patrols past in front of it).
+lv.prop_piece("Crate", "crate", 2300, solid=True)
+lv.prop_piece("Wreck1", "container_wreck", 4250)
 lv.props([("Drums", "ruins_dressing/drum_stack", 650, 281), ("Lamp", "ruins_dressing/streetlamp", 1050, 482),
-          ("Crate", "ruins_props/crate", 2300, 131), ("Bags", "ruins_dressing/sandbags", 2900, 159),
-          ("Wreck1", YARD + "container_wreck", 4250, 200)])
+          ("Bags", "ruins_dressing/sandbags", 2900, 159)], back=("Drums", "Lamp", "Bags"))
 
 lv.pickups("ammo", [("Ammo1", 2050, 520), ("Ammo2", 4550, 470)])
 lv.pickups("medkit", [("Medkit1", 5600, STACK_TOP), ("Medkit2", 6200, STACK_TOP)])

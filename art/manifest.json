@@ -975,7 +975,8 @@
               "name": "ladder"
             },
             {
-              "name": "crate"
+              "name": "crate",
+              "walk": true
             },
             {
               "name": "ammo_box"
@@ -984,7 +985,8 @@
               "name": "rubble"
             },
             {
-              "name": "oil_drum"
+              "name": "oil_drum",
+              "walk": true
             }
           ]
         },
@@ -1050,7 +1052,8 @@
             },
             {
               "name": "car_wreck",
-              "scale": 1.23
+              "scale": 1.23,
+              "walk": true
             },
             {
               "name": "sandbags",
@@ -1169,10 +1172,12 @@
           "scale": 0.6,
           "sprites": [
             {
-              "name": "bus"
+              "name": "bus",
+              "walk": true
             },
             {
-              "name": "bus_stop"
+              "name": "bus_stop",
+              "walk": true
             },
             {
               "name": "swing_set"
@@ -1225,7 +1230,8 @@
             },
             {
               "name": "container_wreck",
-              "scale": 0.5
+              "scale": 0.5,
+              "walk": true
             },
             {
               "name": "container_stack",

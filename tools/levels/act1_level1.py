@@ -41,21 +41,22 @@ lv.piece("YardScaffold", "scaffold", 9150, 721)
 
 lv.ladder("Ladder", 5106, UPPER)  # propped against the floor edge, in front of it
 
-lv.node("Props", type_="Node2D")
-props = [("Crate", "ruins_props/crate", 900, 131), ("Car", "ruins_dressing/car_wreck", 1150, 200),
-         ("Lamp", "ruins_dressing/streetlamp", 1800, 482), ("Rubble", "ruins_props/rubble", 2350, 95),
-         ("Drum", "ruins_props/oil_drum", 3150, 104), ("Bags", "ruins_dressing/sandbags", 4200, 159),
-         ("Pillar", "ruins_dressing/fallen_pillar", 4550, 150), ("Trash", "ruins_dressing/trash_heap", 5900, 159),
-         ("Crate2", "ruins_props/crate", 6750, 131), ("Crate3", "ruins_props/crate", 6800, 131 * 2 - 4),
-         ("Drums", "ruins_dressing/drum_stack", 7700, 281), ("Bags2", "ruins_dressing/sandbags", 8700, 159),
-         ("Tree", "ruins_dressing/dead_tree", 9000, 381), ("Gate", "ruins_dressing/checkpoint_gate", 9550, 169)]
-for name, tex, x, h in props:
-    if name == "Crate3":  # stacked on Crate2
-        lv.node(name, "Props", "Sprite2D", position=f"Vector2({x}, {GROUND - 127})",
-                texture=lv.res("Texture2D", f"res://assets/environments/ruins/{tex}.png"),
-                offset="Vector2(0, -65.5)", flip_h="true")
-        continue
-    lv.sprite(name, tex, x, GROUND, "Props", h=h, flip=name in ("Car", "Bags2"))
+# Props Kaia can stand on: a crate and the car roof to practise jumping on, a drum as a step,
+# and two stacked crates as stairs up to the pillar. They stay clear of every patrol, since
+# soldiers do not turn at walls.
+lv.prop_piece("Crate", "crate", 900, solid=True)
+lv.prop_piece("Car", "car_wreck", 1150)  # one-way roof: walk past in front, jump onto it
+lv.prop_piece("Drum", "oil_drum", 3150, solid=True)
+lv.prop_piece("Crate2", "crate", 6750, solid=True)
+lv.prop_piece("Crate3", "crate", 6800, GROUND - 130, solid=True)  # on Crate2
+
+# Everything else is set back behind the play plane: nothing there to climb or use.
+lv.props([("Lamp", "ruins_dressing/streetlamp", 1800, 482), ("Rubble", "ruins_props/rubble", 2350, 95),
+          ("Bags", "ruins_dressing/sandbags", 4200, 159), ("Pillar", "ruins_dressing/fallen_pillar", 4550, 150),
+          ("Trash", "ruins_dressing/trash_heap", 5900, 159), ("Drums", "ruins_dressing/drum_stack", 7700, 281),
+          ("Bags2", "ruins_dressing/sandbags", 8700, 159), ("Tree", "ruins_dressing/dead_tree", 9000, 381),
+          ("Gate", "ruins_dressing/checkpoint_gate", 9550, 169)],
+         flipped=("Bags2",), back=("Lamp", "Rubble", "Bags", "Pillar", "Trash", "Drums", "Bags2", "Tree", "Gate"))
 
 lv.pickups("ammo", [("Ammo1", 2150, 560), ("Ammo2", 6050, GROUND), ("Ammo3", 8450, 520)])
 # Rewards for a detour: the building's upper floor (past its guard) and the yard catwalk.

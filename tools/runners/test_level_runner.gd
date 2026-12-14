@@ -335,8 +335,7 @@ func _test_level2_routes() -> void:
 	var chains: Array = [
 		["", "StreetSlab", "StreetSlabHigh", "StreetGirder", "StreetCatwalk", "Roof1", "RoofHanging", "RoofGirder", "RoofCatwalk", "Roof2", "BuildHatch"],
 		["BuildUpper1", "BuildUpper2"],
-		["", "BuildPillar"],
-		["", "YardScaffold", "YardGirder"],
+		["", "BuildPillar", "YardScaffold", "BusStop", "Bus", "YardGirder"],
 	]
 	for chain: Array in chains:
 		for i: int in range(1, chain.size()):
