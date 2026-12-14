@@ -114,7 +114,9 @@ $G --headless --path . --export-release "Web" build/web/index.html              
 $G --headless --path . --export-debug "Android" build/android/ArchiveZero.apk             # debug-signed APK; JDK 17 in C:\Tools\jdk-17, SDK in C:\Tools\android-sdk (build-tools 36.1.0, platform 36), set in Godot editor settings
 $G --headless --path . --script res://tools/test_kaia.gd                 # state machine test, exit 1 on failure
 $G --headless --path . --script res://tools/test_soldier.gd              # soldier AI test (patrol, alarm, takedown...)
+$G --headless --path . --script res://tools/test_level.gd                # Act I level 1: route, pickups, checkpoints, respawn, exit
 $G --path . --script res://tools/capture.gd --position -4000,0 --resolution 1920x1080   # captures + metrics
+$G --path . --script res://tools/capture_level.gd --position -4000,0 --resolution 1920x1080   # screenshots along Act I level 1
 $G --headless --path . --script res://tools/setup_input_map.gd           # rewrite input actions in project.godot
 ```
 

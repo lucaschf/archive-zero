@@ -1,20 +1,20 @@
 {
   "character": "kaia",
-  "sheet": "kaia_ledge_climb_sheet.png",
+  "sheet": "kaia_ledge_climb_v2_sheet.png",
   "frame_size": [
-    135,
-    310
+    144,
+    289
   ],
   "pivot": {
-    "x": 70,
-    "y": 302,
+    "x": 80,
+    "y": 281,
     "note": "y is the feet baseline"
   },
   "src_bottom": [
-    355.77,
-    321.46,
-    291.77,
-    160.61
+    310.73,
+    281.24,
+    273.55,
+    168.62
   ],
   "status": "ok",
   "animations": [
@@ -41,8 +41,14 @@
       "y_adjust": [
         0,
         0,
-        -99,
-        -99
+        -126,
+        -127
+      ],
+      "x_adjust": [
+        0,
+        0,
+        12,
+        100
       ]
     }
   ]

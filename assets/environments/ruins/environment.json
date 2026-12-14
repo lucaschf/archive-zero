@@ -432,6 +432,83 @@
           ]
         }
       }
+    },
+    "ruins_interior": {
+      "type": "sprites",
+      "scale": 1.2,
+      "sprites": {
+        "interior_slab": {
+          "file": "ruins_interior/interior_slab.png",
+          "size": [
+            437,
+            372
+          ],
+          "walk_top": 0,
+          "walk_span": [
+            0,
+            437
+          ]
+        },
+        "interior_slab_broken": {
+          "file": "ruins_interior/interior_slab_broken.png",
+          "size": [
+            391,
+            372
+          ],
+          "walk_top": 0,
+          "walk_span": [
+            1,
+            297
+          ]
+        },
+        "interior_column": {
+          "file": "ruins_interior/interior_column.png",
+          "size": [
+            200,
+            425
+          ],
+          "walk_top": 1,
+          "walk_span": [
+            1,
+            200
+          ]
+        },
+        "interior_ladder": {
+          "file": "ruins_interior/interior_ladder.png",
+          "size": [
+            139,
+            265
+          ]
+        },
+        "interior_wall": {
+          "file": "ruins_interior/interior_wall.png",
+          "size": [
+            437,
+            443
+          ]
+        },
+        "interior_wall_bricks": {
+          "file": "ruins_interior/interior_wall_bricks.png",
+          "size": [
+            437,
+            443
+          ]
+        },
+        "interior_wall_edge": {
+          "file": "ruins_interior/interior_wall_edge.png",
+          "size": [
+            258,
+            444
+          ]
+        },
+        "interior_wall_broken": {
+          "file": "ruins_interior/interior_wall_broken.png",
+          "size": [
+            437,
+            276
+          ]
+        }
+      }
     }
   }
 }

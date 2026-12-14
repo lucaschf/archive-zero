@@ -272,7 +272,7 @@
           ]
         },
         {
-          "source": "kaia_ledge_climb.jpg",
+          "source": "kaia_ledge_climb_v2.jpg",
           "expected": 4,
           "status": "ok",
           "animations": [
@@ -299,12 +299,18 @@
               "y_adjust": [
                 0,
                 0,
-                -99,
-                -99
+                -126,
+                -127
+              ],
+              "x_adjust": [
+                0,
+                0,
+                30,
+                100
               ]
             }
           ],
-          "notes": "Gemini drew frames 2-3 about 99 px (game scale) too low: y_adjust lifts them so palms (frame 2) and boots (frame 3) sit on the hand line of frames 0-1."
+          "notes": "Side view, hands gripping the edge. v1 (kaia_ledge_climb.jpg) was a front view with fists in the air. Gemini drew frames 2-3 at floor level: y_adjust lifts the mantle palms and the crouch boots to the hand line of frames 0-1, x_adjust moves them onto the ledge (wall face 38 px in front of the hang pivot)."
         },
         {
           "source": "kaia_hurt_death.png",
@@ -829,6 +835,42 @@
             {
               "name": "trash_heap",
               "scale": 0.75
+            }
+          ]
+        },
+        {
+          "name": "ruins_interior",
+          "type": "sprites",
+          "source": "ruins_interior.png",
+          "scale": 1.2,
+          "sprites": [
+            {
+              "name": "interior_slab",
+              "walk": true
+            },
+            {
+              "name": "interior_slab_broken",
+              "walk": true
+            },
+            {
+              "name": "interior_column",
+              "walk": true
+            },
+            {
+              "name": "interior_ladder",
+              "scale": 0.75
+            },
+            {
+              "name": "interior_wall"
+            },
+            {
+              "name": "interior_wall_bricks"
+            },
+            {
+              "name": "interior_wall_edge"
+            },
+            {
+              "name": "interior_wall_broken"
             }
           ]
         }

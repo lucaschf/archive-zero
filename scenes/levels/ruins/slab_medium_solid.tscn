@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_platforms/slab_medium.png" id="1_tex"]
 
 [sub_resource type="RectangleShape2D" id="Shape_walk"]
-size = Vector2(564, 110)
+size = Vector2(564, 120)
 
 [node name="SlabMediumSolid" type="StaticBody2D"]
 
@@ -13,7 +13,7 @@ texture = ExtResource("1_tex")
 centered = false
 
 [node name="Shape" type="CollisionShape2D" parent="."]
-position = Vector2(0, 55)
+position = Vector2(0, 60)
 shape = SubResource("Shape_walk")
 
 [node name="LedgeLeft" type="Marker2D" parent="." groups=["ledge"]]

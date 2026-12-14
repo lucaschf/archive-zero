@@ -1,0 +1,132 @@
+class_name Level
+extends Node2D
+## Base for playable levels: HUD, bullets, hints, checkpoints, death and respawn, level exit.
+##
+## Expected children: Kaia (with a Camera child) and Hud (scenes/ui/level_hud.tscn).
+## Everything else is found by group, so a level is just pieces placed in a scene:
+##   "checkpoint"  Checkpoint areas; the last one touched survives the reload after death
+##   "hint"        HintArea nodes; their text shows on the HUD while Kaia is inside
+##   "level_exit"  LevelExit areas; touching one ends the level
+
+const BULLET_SCRIPT: Script = preload("res://scripts/player/bullet.gd")
+const MAIN_MENU: String = "res://scenes/ui/main_menu.tscn"
+const RESTART_DELAY: float = 2.5
+const TOAST_TIME: float = 2.5
+const EXIT_DELAY: float = 3.5
+
+## Checkpoint progress. Static, so it survives the scene reload that follows Kaia's death.
+static var _saved_scene: String = ""
+static var _saved_order: int = 0
+static var _saved_position: Vector2 = Vector2.ZERO
+static var _saved_ammo: int = 0
+
+## Scene loaded when Kaia reaches the exit; empty returns to the main menu.
+@export_file("*.tscn") var next_scene: String = ""
+## Translation key shown when the level starts (not when respawning at a checkpoint).
+@export var title_key: String = ""
+
+var _hint: HintArea = null
+var _finished: bool = false
+
+@onready var kaia: Kaia = $Kaia
+@onready var hud: LevelHud = $Hud
+
+
+## Forget checkpoint progress (new game, level finished).
+static func clear_progress() -> void:
+	_saved_scene = ""
+	_saved_order = 0
+
+
+func _ready() -> void:
+	Alarm.reset()
+	kaia.shot_fired.connect(_on_shot_fired)
+	kaia.ammo_changed.connect(func(_a: int) -> void: _refresh_hud())
+	kaia.health_changed.connect(func(_h: int) -> void: _refresh_hud())
+	kaia.died.connect(_on_kaia_died)
+	Settings.locale_changed.connect(func(_l: String) -> void: _refresh_hud())
+	InputDevice.device_changed.connect(func(_pad: bool) -> void: _refresh_hud())
+	for node: Node in get_tree().get_nodes_in_group(&"checkpoint"):
+		(node as Checkpoint).reached.connect(_on_checkpoint_reached)
+	for node: Node in get_tree().get_nodes_in_group(&"hint"):
+		var hint: HintArea = node as HintArea
+		hint.entered.connect(func() -> void: _set_hint(hint))
+		hint.exited.connect(_on_hint_exited.bind(hint))
+	for node: Node in get_tree().get_nodes_in_group(&"level_exit"):
+		(node as LevelExit).reached.connect(_on_exit_reached)
+	if _saved_scene == scene_file_path and _saved_scene != "":
+		_respawn_at_checkpoint()
+	elif title_key != "":
+		hud.toast(tr(title_key), TOAST_TIME * 1.5)
+	_refresh_hud()
+
+
+func _process(_delta: float) -> void:
+	hud.alert_label.visible = Alarm.active and not _finished
+	hud.takedown_prompt.visible = kaia.takedown_target() != null and not _finished
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"pause"):
+		get_tree().change_scene_to_file(MAIN_MENU)
+
+
+func _respawn_at_checkpoint() -> void:
+	kaia.global_position = _saved_position
+	kaia.reset_physics_interpolation()
+	kaia.ammo = _saved_ammo
+	var camera: Camera2D = kaia.get_node_or_null("Camera") as Camera2D
+	if camera:
+		camera.reset_smoothing()
+
+
+func _on_checkpoint_reached(checkpoint: Checkpoint) -> void:
+	if _saved_scene == scene_file_path and checkpoint.order <= _saved_order:
+		return  # already saved here or further on
+	_saved_scene = scene_file_path
+	_saved_order = checkpoint.order
+	_saved_position = checkpoint.global_position + Vector2(0.0, -1.0)
+	_saved_ammo = kaia.ammo
+	hud.toast(tr("HUD_CHECKPOINT"), TOAST_TIME)
+
+
+func _on_exit_reached() -> void:
+	if _finished:
+		return
+	_finished = true
+	kaia.input_enabled = false
+	clear_progress()
+	_set_hint(null)
+	hud.show_banner(tr("HUD_LEVEL_COMPLETE"))
+	await get_tree().create_timer(EXIT_DELAY).timeout
+	get_tree().change_scene_to_file(next_scene if next_scene != "" else MAIN_MENU)
+
+
+func _on_hint_exited(hint: HintArea) -> void:
+	if _hint == hint:
+		_set_hint(null)
+
+
+func _set_hint(hint: HintArea) -> void:
+	_hint = hint
+	_refresh_hud()
+
+
+func _on_shot_fired(origin: Vector2, direction: float) -> void:
+	var bullet: Node2D = BULLET_SCRIPT.new()
+	bullet.direction = direction
+	bullet.global_position = origin
+	bullet.fired_from = Vector2(kaia.global_position.x, origin.y)
+	add_child(bullet)
+
+
+func _on_kaia_died() -> void:
+	await get_tree().create_timer(RESTART_DELAY).timeout
+	get_tree().reload_current_scene()
+
+
+func _refresh_hud() -> void:
+	hud.status.set_ammo(kaia.ammo, kaia.max_ammo)
+	hud.status.set_health(kaia.health, kaia.max_health)
+	hud.takedown_prompt.text = tr("PROMPT_TAKEDOWN").format({"key": InputDevice.label(&"interact")})
+	hud.set_hint(_hint.text() if _hint else "")

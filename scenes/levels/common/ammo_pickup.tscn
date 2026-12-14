@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/ammo_pickup.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_props/ammo_box.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="Shape_pickup"]
+size = Vector2(110, 120)
+
+[node name="AmmoPickup" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -36)
+texture = ExtResource("2_tex")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -60)
+shape = SubResource("Shape_pickup")

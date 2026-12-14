@@ -42,8 +42,8 @@ const LADDER_JUMP: float = 0.6  # fraction of JUMP_VELOCITY when jumping off a l
 ## Ledges: Marker2D nodes in group "ledge" on a top corner of solid geometry. Kaia grabs
 ## when her hands pass within LEDGE_GRAB of the corner while facing it.
 const LEDGE_GRAB: Vector2 = Vector2(60.0, 50.0)
-const HANG_HEIGHT: float = 294.0  # feet below the hands in ledge_hang (matches the art)
-const HANG_GAP: float = 40.0  # feet this far from the wall while hanging
+const HANG_HEIGHT: float = 269.0  # feet below the hands in ledge_hang (matches the art)
+const HANG_GAP: float = 38.0  # feet this far from the wall while hanging
 const CLIMB_FORWARD: float = 60.0  # where the feet land past the corner after ledge_climb
 const REGRAB_DELAY: float = 0.35
 const LEDGE_MIN_FALL: float = 200.0  # grab only once rising slower than this (px/s)
