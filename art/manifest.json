@@ -274,7 +274,7 @@
         {
           "source": "kaia_ledge_climb.jpg",
           "expected": 4,
-          "status": "ok",
+          "status": "redo",
           "animations": [
             {
               "name": "ledge_hang",
@@ -304,7 +304,7 @@
               ]
             }
           ],
-          "notes": "Gemini drew frames 2-3 about 99 px (game scale) too low: y_adjust lifts them so palms (frame 2) and boots (frame 3) sit on the hand line of frames 0-1."
+          "notes": "Gemini drew frames 2-3 about 99 px (game scale) too low: y_adjust lifts them so palms (frame 2) and boots (frame 3) sit on the hand line of frames 0-1. REDO: drawn as a front view with fists raised in the air, so the hang reads as holding nothing; needs a strict side view with both hands gripping the top edge of the wall."
         },
         {
           "source": "kaia_hurt_death.png",
