@@ -1,16 +1,18 @@
 class_name Kaia
 extends CharacterBody2D
-## Player controller: movement, jump, crouch, melee, pistol, ladders, ledges, hurt and death.
+## Player controller: movement, jump, crouch, melee, pistol, grenades, ladders, ledges, hurt and death.
 ## The node origin is Kaia's feet. The sprite uses SpriteFrames built by
 ## tools/build_spriteframes.gd (centered = false, per-animation offset in metadata).
 
 signal ammo_changed(ammo: int)
 signal health_changed(health: int)
 signal shot_fired(origin: Vector2, direction: float)
+signal grenades_changed(grenades: int)
+signal grenade_thrown(origin: Vector2, velocity: Vector2)
 signal died
 
 enum State { IDLE, RUN, JUMP_TAKEOFF, AIR, LAND, CROUCH, CROUCH_WALK, PUNCH, KICK, SHOOT, HURT, DEATH, TAKEDOWN,
-	CLIMB, LEDGE_HANG, LEDGE_CLIMB, CROUCH_DOWN, STAND_UP, ROLL }
+	CLIMB, LEDGE_HANG, LEDGE_CLIMB, CROUCH_DOWN, STAND_UP, ROLL, AIM, THROW }
 
 const RUN_SPEED: float = 520.0
 const CROUCH_SPEED: float = 220.0
@@ -57,6 +59,23 @@ const ROLL_TIME: float = 0.5
 const ROLL_INVULNERABLE: float = 0.4
 const ROLL_COOLDOWN: float = 0.25
 const ROLL_NOISE_RADIUS: float = 300.0
+## Grenade: hold to fill the meter (0..1 in GRENADE_CHARGE_TIME), release to throw at
+## THROW_ANGLE above the horizon. The charge picks the speed, so on flat ground it lands
+## between about 330 and 1400 px from her feet (speeds assume Grenade.GRAVITY).
+const GRENADE_CHARGE_TIME: float = 1.0
+const THROW_ANGLE: float = deg_to_rad(50.0)
+const THROW_SPEED_MIN: float = 625.0
+const THROW_SPEED_MAX: float = 1575.0
+const THROW_HAND: Vector2 = Vector2(30.0, -200.0)  # facing right, origin = feet
+const THROW_HAND_CROUCH: Vector2 = Vector2(30.0, -130.0)
+const THROW_TIME: float = 0.3
+const GRENADE_PIN: AudioStream = preload("res://assets/audio/sfx/grenade_pin.wav")
+const GRENADE_THROW: AudioStream = preload("res://assets/audio/sfx/grenade_throw.wav")
+## Until the throw sheet exists, aiming holds the punch wind-up and the throw plays its strike.
+const AIM_ANIM: StringName = &"grenade_aim"
+const THROW_ANIM: StringName = &"grenade_throw"
+const AIM_FALLBACK: Array = [&"punch", 1]
+const THROW_FALLBACK: Array = [&"punch", 2]
 ## jump_air frames: rising, apex, falling.
 const AIR_APEX_SPEED: float = 300.0
 
@@ -74,6 +93,7 @@ const SQUASH_TIME: float = 0.2
 
 @export var max_health: int = 5
 @export var max_ammo: int = 12
+@export var max_grenades: int = 3
 @export var input_enabled: bool = true
 
 var _invulnerable_until: int = 0
@@ -81,6 +101,10 @@ var state: State = State.IDLE
 var facing: int = 1  # 1 = right, -1 = left
 var health: int = 5
 var ammo: int = 12
+## Grenades carried. Levels set it on start (Level carries it over between levels).
+var grenades: int = 0
+## Throw power while aiming, 0..1.
+var grenade_charge: float = 0.0
 
 var _coyote: float = 0.0
 var _jump_buffer: float = 0.0
@@ -94,6 +118,8 @@ var _buffered: StringName = &""
 var _buffer_left: float = 0.0
 var _air_speed: float = 0.0  # fall speed just before touching down
 var _squash_tween: Tween
+var _aim_crouched: bool = false
+var _throw_left: float = 0.0
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var stand_shape: CollisionShape2D = $StandShape
@@ -118,6 +144,7 @@ func _ready() -> void:
 	_anim_info = sprite.sprite_frames.get_meta(&"anim_info", {})
 	sprite.animation_finished.connect(_on_animation_finished)
 	sprite.frame_changed.connect(_on_frame_changed)
+	add_child(GrenadeAim.new())
 	_enter(State.IDLE)
 
 
@@ -155,6 +182,8 @@ func _physics_process(delta: float) -> void:
 		State.CROUCH, State.CROUCH_WALK, State.CROUCH_DOWN:
 			_ground_move(dir, CROUCH_SPEED, delta)
 			if _pressed(&"roll") and on_floor and _try_roll(dir):
+				pass
+			elif _pressed(&"grenade") and on_floor and _start_aim(true):
 				pass
 			elif _pressed(&"shoot"):
 				_try_shoot()
@@ -216,6 +245,15 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0.0, ATTACK_FRICTION * delta)
 			if _attack_cancellable():
 				_cancel_attack(dir, on_floor)
+		State.AIM:
+			_aim(dir, on_floor, delta)
+		State.THROW:
+			velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
+			_throw_left -= delta
+			if not on_floor:
+				_enter(State.AIR)
+			elif _throw_left <= 0.0:
+				_enter(State.CROUCH if _aim_crouched else State.IDLE)
 		State.TAKEDOWN:
 			_ground_move(0.0, RUN_SPEED, delta)
 		State.HURT:
@@ -383,6 +421,8 @@ func _try_ground_actions(on_floor: bool) -> bool:
 		return true
 	if _pressed(&"shoot"):
 		return _try_shoot()
+	if _pressed(&"grenade"):
+		return _start_aim(false)
 	return false
 
 
@@ -421,6 +461,67 @@ func _try_shoot() -> bool:
 	Sfx.play_at(Sfx.PISTOL_SHOT, global_position + Vector2(origin.position.x * facing, origin.position.y))
 	_enter(State.SHOOT, &"shoot_crouch" if crouched else &"shoot_stand")
 	return true
+
+
+# --- Grenades -----------------------------------------------------------------
+
+## Starts aiming a grenade (standing or crouched). Fails with none left.
+func _start_aim(crouched: bool) -> bool:
+	if grenades <= 0:
+		return false
+	_aim_crouched = crouched
+	grenade_charge = 0.0
+	Sfx.play_at(GRENADE_PIN, throw_origin(), 1.0, -4.0)
+	_enter(State.AIM)
+	return true
+
+
+## While aiming she stands her ground but can turn; the meter fills; releasing throws.
+## Jumping, rolling, falling or losing control (radio) puts the grenade away unspent.
+func _aim(dir: float, on_floor: bool, delta: float) -> void:
+	velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
+	if dir != 0.0:
+		_set_facing(1 if dir > 0.0 else -1)
+	grenade_charge = minf(grenade_charge + delta / GRENADE_CHARGE_TIME, 1.0)
+	if not on_floor:
+		_enter(State.AIR)
+	elif not input_enabled:
+		_enter(State.CROUCH if _aim_crouched else State.IDLE)
+	elif _jump_buffer > 0.0 or _pressed(&"roll"):
+		_enter(State.CROUCH if _aim_crouched else State.IDLE)
+		_try_ground_actions(on_floor)
+	elif not _held(&"grenade"):
+		_throw_grenade()
+
+
+func _throw_grenade() -> void:
+	grenades -= 1
+	grenades_changed.emit(grenades)
+	grenade_thrown.emit(throw_origin(), throw_velocity())
+	Sfx.play_at(GRENADE_THROW, throw_origin(), 1.0, -4.0)
+	_throw_left = THROW_TIME
+	_enter(State.THROW)
+
+
+## Where the grenade leaves her hand (global).
+func throw_origin() -> Vector2:
+	var hand: Vector2 = THROW_HAND_CROUCH if _aim_crouched else THROW_HAND
+	return global_position + Vector2(hand.x * facing, hand.y)
+
+
+## Launch velocity for the current charge and facing.
+func throw_velocity(charge: float = grenade_charge) -> Vector2:
+	var speed: float = lerpf(THROW_SPEED_MIN, THROW_SPEED_MAX, clampf(charge, 0.0, 1.0))
+	return Vector2(cos(THROW_ANGLE) * facing, -sin(THROW_ANGLE)) * speed
+
+
+func is_aiming() -> bool:
+	return state == State.AIM
+
+
+func add_grenades(amount: int) -> void:
+	grenades = mini(grenades + amount, max_grenades)
+	grenades_changed.emit(grenades)
 
 
 func _ground_move(dir: float, speed: float, delta: float) -> void:
@@ -537,18 +638,38 @@ func _enter(new_state: State, anim_override: StringName = &"") -> void:
 	var previous: State = state
 	state = new_state
 	var crouched: bool = new_state in [State.CROUCH, State.CROUCH_WALK, State.CROUCH_DOWN, State.ROLL] \
-		or (new_state == State.SHOOT and anim_override == &"shoot_crouch")
+		or (new_state == State.SHOOT and anim_override == &"shoot_crouch") \
+		or (new_state in [State.AIM, State.THROW] and _aim_crouched)
 	stand_shape.set_deferred(&"disabled", crouched)
 	crouch_shape.set_deferred(&"disabled", not crouched)
 	# Chained attacks restart their animation; other repeats keep playing.
 	if new_state == previous and anim_override == &"" and sprite.is_playing() \
 			and not new_state in [State.PUNCH, State.KICK]:
 		return
+	if new_state in [State.AIM, State.THROW] and anim_override == &"":
+		_play_grenade_anim(new_state)
+		return
 	var anim: StringName = anim_override
 	if anim == &"":
 		anim = _anim_for(new_state)
 	play_animation(anim)
 	if new_state == State.AIR:
+		sprite.pause()
+
+
+## Aim holds its pose (the throw sheet's wind-up frame); the throw plays through.
+## Crouched, and while the sheet is missing, placeholders from existing animations.
+func _play_grenade_anim(s: State) -> void:
+	if _aim_crouched:
+		play_animation(&"crouch_idle")
+		return
+	var own: StringName = AIM_ANIM if s == State.AIM else THROW_ANIM
+	if sprite.sprite_frames.has_animation(own):
+		play_animation(own)
+	else:
+		var fallback: Array = AIM_FALLBACK if s == State.AIM else THROW_FALLBACK
+		play_animation(fallback[0], fallback[1])
+	if s == State.AIM:
 		sprite.pause()
 
 

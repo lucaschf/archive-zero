@@ -61,6 +61,7 @@ lv.props([("Lamp", "ruins_dressing/streetlamp", 1800, 482), ("Rubble", "ruins_pr
 lv.pickups("ammo", [("Ammo1", 2150, 560), ("Ammo2", 6050, GROUND), ("Ammo3", 8450, 520)])
 # Rewards for a detour: the building's upper floor (past its guard) and the yard catwalk.
 lv.pickups("medkit", [("Medkit1", 6330, UPPER), ("Medkit2", 8050, 680)])
+lv.pickups("grenade", [("Grenade1", 7250, GROUND)])
 
 lv.soldiers([("SoldierStreet", 4000, GROUND, 330, 1), ("SoldierUpper", 6050, UPPER, 250, 1),
              ("SoldierGround", 5900, GROUND, 300, -1), ("SoldierYard", 8650, GROUND, 380, -1),
@@ -73,7 +74,8 @@ lv.hints([("HintMove", 0, 1000, "ACT1_L1_HINT_MOVE", ["move", "jump"]),
           ("HintStealth", 2720, 3100, "ACT1_L1_HINT_STEALTH", ["crouch", "interact"]),
           ("HintLadder", 4950, 5250, "ACT1_L1_HINT_LADDER", ["climb"]),
           ("HintAlarm", 4700, 4950, "ACT1_L1_HINT_ALARM", []),
-          ("HintShoot", 7500, 7850, "ACT1_L1_HINT_SHOOT", ["shoot"])])
+          ("HintShoot", 7500, 7850, "ACT1_L1_HINT_SHOOT", ["shoot"]),
+          ("HintGrenade", 7075, 7425, "ACT1_L1_HINT_GRENADE", ["grenade"])])
 lv.radio("RadioFirstContact", 700, "res://scenes/levels/act1/radio/echo_first_contact.tres")
 lv.checkpoints([(4700, GROUND), (7450, GROUND)])
 lv.exit(9750)

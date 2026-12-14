@@ -45,9 +45,19 @@ Later batches, one per act: drones, tunnel tiles and Swarm (II); elite soldier, 
 | --- | --- |
 | Engine | Godot 4, 2D |
 | Resolution | 1920×1080 base, `canvas_items`, Kaia 256 px tall |
-| Weapon | limited-ammo pistol, unlimited mechanical-arm melee |
+| Weapon | limited-ammo pistol, unlimited mechanical-arm melee, limited grenades (see below) |
 | Stealth | hybrid with alarm (see CLAUDE.md) |
 | Languages | English (source) and Brazilian Portuguese |
+
+## Grenades
+
+Kaia's tool for a guard on another floor or behind cover.
+
+- **Throw:** hold `grenade` (O or G, R3 on a gamepad, its own touch button) to aim; a meter fills in 1 s and a dotted arc shows where it will land. Release to throw at 50° up, in the direction she faces: from about 330 px (tap) to about 1400 px (full meter) on flat ground. She stands still while aiming (crouched or standing) and can turn; jumping, rolling or a hit puts the grenade away unspent.
+- **Blast:** 1.5 s fuse from the throw; it bounces, then settles. Radius 260 px: 3 damage within 130 px (kills a soldier at full health), 1 damage at the edge. Solid walls and floors block it. It hurts Kaia too (2 damage). It does nothing to the Hauler.
+- **Noise:** heard within 1400 px; soldiers go to the blast point, not to Kaia. The blast alone does not raise the alarm.
+- **Supply:** she carries up to 3, starts the game with none and keeps them from one level to the next. Act I: 1 pouch in level 1 (with the tutorial hint), 2 in level 2, none in level 3. Checkpoints save the count like ammo.
+- **HUD:** one slot per grenade under the ammo bar.
 
 ## Boss: Hauler (end of Act I)
 

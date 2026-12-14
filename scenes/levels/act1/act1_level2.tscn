@@ -50,16 +50,17 @@
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_left_behind/teddy_bear.png" id="48_teddy_bear"]
 [ext_resource type="PackedScene" path="res://scenes/levels/common/ammo_pickup.tscn" id="49_ammo_pickup"]
 [ext_resource type="PackedScene" path="res://scenes/levels/common/medkit_pickup.tscn" id="50_medkit_pickup"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/concord_soldier.tscn" id="51_concord_soldier"]
-[ext_resource type="Script" path="res://scripts/levels/radio_trigger.gd" id="52_radio_trigger"]
-[ext_resource type="Resource" path="res://scenes/levels/act1/radio/echo_rooftops.tres" id="53_echo_rooftops"]
-[ext_resource type="Resource" path="res://scenes/levels/act1/radio/kaia_school_bag.tres" id="54_kaia_school_bag"]
-[ext_resource type="PackedScene" path="res://scenes/levels/common/checkpoint.tscn" id="55_checkpoint"]
-[ext_resource type="PackedScene" path="res://scenes/levels/common/level_exit.tscn" id="56_level_exit"]
-[ext_resource type="PackedScene" path="res://scenes/player/kaia.tscn" id="57_kaia"]
-[ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="58_level_hud"]
-[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="59_touch_controls"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/act1_ambient.wav" id="60_act1_ambient"]
+[ext_resource type="PackedScene" path="res://scenes/levels/common/grenade_pickup.tscn" id="51_grenade_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/concord_soldier.tscn" id="52_concord_soldier"]
+[ext_resource type="Script" path="res://scripts/levels/radio_trigger.gd" id="53_radio_trigger"]
+[ext_resource type="Resource" path="res://scenes/levels/act1/radio/echo_rooftops.tres" id="54_echo_rooftops"]
+[ext_resource type="Resource" path="res://scenes/levels/act1/radio/kaia_school_bag.tres" id="55_kaia_school_bag"]
+[ext_resource type="PackedScene" path="res://scenes/levels/common/checkpoint.tscn" id="56_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/levels/common/level_exit.tscn" id="57_level_exit"]
+[ext_resource type="PackedScene" path="res://scenes/player/kaia.tscn" id="58_kaia"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="59_level_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="60_touch_controls"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/act1_ambient.wav" id="61_act1_ambient"]
 
 [sub_resource type="RectangleShape2D" id="Shape_ground"]
 size = Vector2(12900, 200)
@@ -83,7 +84,7 @@ size = Vector2(100, 700)
 script = ExtResource("1_level")
 title_key = "ACT1_LEVEL2_TITLE"
 next_scene = "res://scenes/levels/act1/act1_level3.tscn"
-music = ExtResource("60_act1_ambient")
+music = ExtResource("61_act1_ambient")
 
 [node name="RuinsBackground" parent="." instance=ExtResource("2_ruins_background")]
 modulate = Color(0.8, 0.72, 0.88, 1)
@@ -539,63 +540,69 @@ position = Vector2(5450, 430)
 [node name="Medkit2" parent="Props" instance=ExtResource("50_medkit_pickup")]
 position = Vector2(8460, 240)
 
+[node name="Grenade1" parent="Props" instance=ExtResource("51_grenade_pickup")]
+position = Vector2(2250, 900)
+
+[node name="Grenade2" parent="Props" instance=ExtResource("51_grenade_pickup")]
+position = Vector2(9800, 900)
+
 [node name="Enemies" type="Node2D" parent="."]
 
-[node name="SoldierPairA" parent="Enemies" instance=ExtResource("51_concord_soldier")]
+[node name="SoldierPairA" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(2850, 900)
 patrol_left = -160.0
 patrol_right = 160.0
 start_facing = 1
 
-[node name="SoldierPairB" parent="Enemies" instance=ExtResource("51_concord_soldier")]
+[node name="SoldierPairB" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(3400, 900)
 patrol_left = -120.0
 patrol_right = 120.0
 start_facing = -1
 
-[node name="SoldierNest" parent="Enemies" instance=ExtResource("51_concord_soldier")]
+[node name="SoldierNest" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(4700, 900)
 patrol_left = 0.0
 patrol_right = 0.0
 start_facing = -1
 
-[node name="SoldierRoof" parent="Enemies" instance=ExtResource("51_concord_soldier")]
+[node name="SoldierRoof" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(4950, 400)
 patrol_left = -110.0
 patrol_right = 110.0
 start_facing = 1
 
-[node name="SoldierStreet" parent="Enemies" instance=ExtResource("51_concord_soldier")]
+[node name="SoldierStreet" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(5700, 900)
 patrol_left = -300.0
 patrol_right = 300.0
 start_facing = 1
 
-[node name="SoldierBuildUpper" parent="Enemies" instance=ExtResource("51_concord_soldier")]
+[node name="SoldierBuildUpper" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(7500, 240)
 patrol_left = -180.0
 patrol_right = 180.0
 start_facing = 1
 
-[node name="SoldierBuildGround" parent="Enemies" instance=ExtResource("51_concord_soldier")]
+[node name="SoldierBuildGround" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(7900, 900)
 patrol_left = -350.0
 patrol_right = 350.0
 start_facing = -1
 
-[node name="SoldierGirder" parent="Enemies" instance=ExtResource("51_concord_soldier")]
+[node name="SoldierGirder" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(10750, 520)
 patrol_left = -110.0
 patrol_right = 110.0
 start_facing = -1
 
-[node name="SoldierGateA" parent="Enemies" instance=ExtResource("51_concord_soldier")]
+[node name="SoldierGateA" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(11050, 900)
 patrol_left = -250.0
 patrol_right = 250.0
 start_facing = -1
 
-[node name="SoldierGateB" parent="Enemies" instance=ExtResource("51_concord_soldier")]
+[node name="SoldierGateB" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(11900, 900)
 patrol_left = -150.0
 patrol_right = 150.0
@@ -619,8 +626,8 @@ position = Vector2(12400, 900)
 position = Vector2(650, 900)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("52_radio_trigger")
-conversation = ExtResource("53_echo_rooftops")
+script = ExtResource("53_radio_trigger")
+conversation = ExtResource("54_echo_rooftops")
 
 [node name="Shape" type="CollisionShape2D" parent="Flow/RadioRooftops"]
 position = Vector2(0, -350)
@@ -630,29 +637,29 @@ shape = SubResource("Shape_RadioRooftops")
 position = Vector2(6750, 900)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("52_radio_trigger")
-conversation = ExtResource("54_kaia_school_bag")
+script = ExtResource("53_radio_trigger")
+conversation = ExtResource("55_kaia_school_bag")
 
 [node name="Shape" type="CollisionShape2D" parent="Flow/RadioSchoolBag"]
 position = Vector2(0, -350)
 shape = SubResource("Shape_RadioSchoolBag")
 
-[node name="Checkpoint1" parent="Flow" instance=ExtResource("55_checkpoint")]
+[node name="Checkpoint1" parent="Flow" instance=ExtResource("56_checkpoint")]
 position = Vector2(3250, 900)
 order = 1
 
-[node name="Checkpoint2" parent="Flow" instance=ExtResource("55_checkpoint")]
+[node name="Checkpoint2" parent="Flow" instance=ExtResource("56_checkpoint")]
 position = Vector2(6650, 900)
 order = 2
 
-[node name="Checkpoint3" parent="Flow" instance=ExtResource("55_checkpoint")]
+[node name="Checkpoint3" parent="Flow" instance=ExtResource("56_checkpoint")]
 position = Vector2(9300, 900)
 order = 3
 
-[node name="Exit" parent="Flow" instance=ExtResource("56_level_exit")]
+[node name="Exit" parent="Flow" instance=ExtResource("57_level_exit")]
 position = Vector2(12350, 900)
 
-[node name="Kaia" parent="." instance=ExtResource("57_kaia")]
+[node name="Kaia" parent="." instance=ExtResource("58_kaia")]
 position = Vector2(250, 900)
 
 [node name="Camera" type="Camera2D" parent="Kaia"]
@@ -665,6 +672,6 @@ process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0
 
-[node name="Hud" parent="." instance=ExtResource("58_level_hud")]
+[node name="Hud" parent="." instance=ExtResource("59_level_hud")]
 
-[node name="TouchControls" parent="." instance=ExtResource("59_touch_controls")]
+[node name="TouchControls" parent="." instance=ExtResource("60_touch_controls")]

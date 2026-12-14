@@ -4,7 +4,8 @@ extends Node
 ## then captures/act1_level1_radio_<speaker>.png with Echo's first contact on the radio and
 ## captures/act1_level3_boss_<moment>.png along the Hauler fight.
 ## Soldiers are frozen where they stand so every shot is reproducible.
-## `-- 3` (after the script arguments) captures level 3 only.
+## `-- 3` (after the script arguments) captures level 3 only; `-- grenade` captures
+## captures/act1_level1_grenade_<moment>.png: the pickup and hint, aiming, flight and blast.
 
 const LEVEL: String = "res://scenes/levels/act1/act1_level1.tscn"
 const LEVEL2: String = "res://scenes/levels/act1/act1_level2.tscn"
@@ -67,6 +68,10 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR))
 	if "3" in OS.get_cmdline_user_args():
 		await _capture_level3()
+		get_tree().quit(0)
+		return
+	if "grenade" in OS.get_cmdline_user_args():
+		await _capture_grenade()
 		get_tree().quit(0)
 		return
 	# Opening illustration with its first caption fully typed.
@@ -138,6 +143,38 @@ func _run() -> void:
 	level2.free()
 	await _capture_level3()
 	get_tree().quit(0)
+
+
+## Level 1 yard: the pouch and its hint, then a throw at the soldier on the girder.
+func _capture_grenade() -> void:
+	Level.new_game()
+	var level: Level = (load(LEVEL) as PackedScene).instantiate()
+	get_tree().root.add_child(level)
+	get_tree().current_scene = level
+	for trigger: Node in get_tree().get_nodes_in_group(&"radio_trigger"):
+		(trigger as Area2D).monitoring = false
+	await _frames(5)
+	level.get_node("Enemies").process_mode = Node.PROCESS_MODE_DISABLED
+	var kaia: Kaia = level.kaia
+	var camera: Camera2D = kaia.get_node("Camera")
+	await _place(kaia, camera, Vector2(7110.0, 899.0))
+	_save("act1_level1_grenade_01_pickup_hint")
+	kaia.add_grenades(2)
+	await _place(kaia, camera, Vector2(7800.0, 899.0))
+	kaia.call(&"_set_facing", 1)
+	Input.action_press(&"grenade")
+	await get_tree().create_timer(0.45).timeout
+	_save("act1_level1_grenade_02_aim_half")
+	await get_tree().create_timer(0.3).timeout
+	_save("act1_level1_grenade_03_aim_girder")
+	Input.action_release(&"grenade")
+	await get_tree().create_timer(0.45).timeout
+	_save("act1_level1_grenade_04_flight")
+	await get_tree().create_timer(1.13).timeout
+	_save("act1_level1_grenade_05_blast")
+	await get_tree().create_timer(0.25).timeout
+	_save("act1_level1_grenade_06_blast_smoke")
+	level.free()
 
 
 func _capture_level3() -> void:

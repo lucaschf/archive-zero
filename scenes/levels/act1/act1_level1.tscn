@@ -35,16 +35,17 @@
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/checkpoint_gate.png" id="33_checkpoint_gate"]
 [ext_resource type="PackedScene" path="res://scenes/levels/common/ammo_pickup.tscn" id="34_ammo_pickup"]
 [ext_resource type="PackedScene" path="res://scenes/levels/common/medkit_pickup.tscn" id="35_medkit_pickup"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/concord_soldier.tscn" id="36_concord_soldier"]
-[ext_resource type="Script" path="res://scripts/levels/hint_area.gd" id="37_hint_area"]
-[ext_resource type="Script" path="res://scripts/levels/radio_trigger.gd" id="38_radio_trigger"]
-[ext_resource type="Resource" path="res://scenes/levels/act1/radio/echo_first_contact.tres" id="39_echo_first_contact"]
-[ext_resource type="PackedScene" path="res://scenes/levels/common/checkpoint.tscn" id="40_checkpoint"]
-[ext_resource type="PackedScene" path="res://scenes/levels/common/level_exit.tscn" id="41_level_exit"]
-[ext_resource type="PackedScene" path="res://scenes/player/kaia.tscn" id="42_kaia"]
-[ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="43_level_hud"]
-[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="44_touch_controls"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/act1_ambient.wav" id="45_act1_ambient"]
+[ext_resource type="PackedScene" path="res://scenes/levels/common/grenade_pickup.tscn" id="36_grenade_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/concord_soldier.tscn" id="37_concord_soldier"]
+[ext_resource type="Script" path="res://scripts/levels/hint_area.gd" id="38_hint_area"]
+[ext_resource type="Script" path="res://scripts/levels/radio_trigger.gd" id="39_radio_trigger"]
+[ext_resource type="Resource" path="res://scenes/levels/act1/radio/echo_first_contact.tres" id="40_echo_first_contact"]
+[ext_resource type="PackedScene" path="res://scenes/levels/common/checkpoint.tscn" id="41_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/levels/common/level_exit.tscn" id="42_level_exit"]
+[ext_resource type="PackedScene" path="res://scenes/player/kaia.tscn" id="43_kaia"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="44_level_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="45_touch_controls"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/act1_ambient.wav" id="46_act1_ambient"]
 
 [sub_resource type="RectangleShape2D" id="Shape_ground"]
 size = Vector2(10300, 200)
@@ -76,6 +77,9 @@ size = Vector2(250, 700)
 [sub_resource type="RectangleShape2D" id="Shape_HintShoot"]
 size = Vector2(350, 700)
 
+[sub_resource type="RectangleShape2D" id="Shape_HintGrenade"]
+size = Vector2(350, 700)
+
 [sub_resource type="RectangleShape2D" id="Shape_RadioFirstContact"]
 size = Vector2(100, 700)
 
@@ -83,7 +87,7 @@ size = Vector2(100, 700)
 script = ExtResource("1_level")
 title_key = "ACT1_LEVEL1_TITLE"
 next_scene = "res://scenes/levels/act1/act1_level2.tscn"
-music = ExtResource("45_act1_ambient")
+music = ExtResource("46_act1_ambient")
 
 [node name="RuinsBackground" parent="." instance=ExtResource("2_ruins_background")]
 
@@ -449,33 +453,36 @@ position = Vector2(6330, 240)
 [node name="Medkit2" parent="Props" instance=ExtResource("35_medkit_pickup")]
 position = Vector2(8050, 680)
 
+[node name="Grenade1" parent="Props" instance=ExtResource("36_grenade_pickup")]
+position = Vector2(7250, 900)
+
 [node name="Enemies" type="Node2D" parent="."]
 
-[node name="SoldierStreet" parent="Enemies" instance=ExtResource("36_concord_soldier")]
+[node name="SoldierStreet" parent="Enemies" instance=ExtResource("37_concord_soldier")]
 position = Vector2(4000, 900)
 patrol_left = -330.0
 patrol_right = 330.0
 start_facing = 1
 
-[node name="SoldierUpper" parent="Enemies" instance=ExtResource("36_concord_soldier")]
+[node name="SoldierUpper" parent="Enemies" instance=ExtResource("37_concord_soldier")]
 position = Vector2(6050, 240)
 patrol_left = -250.0
 patrol_right = 250.0
 start_facing = 1
 
-[node name="SoldierGround" parent="Enemies" instance=ExtResource("36_concord_soldier")]
+[node name="SoldierGround" parent="Enemies" instance=ExtResource("37_concord_soldier")]
 position = Vector2(5900, 900)
 patrol_left = -300.0
 patrol_right = 300.0
 start_facing = -1
 
-[node name="SoldierYard" parent="Enemies" instance=ExtResource("36_concord_soldier")]
+[node name="SoldierYard" parent="Enemies" instance=ExtResource("37_concord_soldier")]
 position = Vector2(8650, 900)
 patrol_left = -380.0
 patrol_right = 380.0
 start_facing = -1
 
-[node name="SoldierGirder" parent="Enemies" instance=ExtResource("36_concord_soldier")]
+[node name="SoldierGirder" parent="Enemies" instance=ExtResource("37_concord_soldier")]
 position = Vector2(8450, 520)
 patrol_left = -110.0
 patrol_right = 110.0
@@ -493,7 +500,7 @@ position = Vector2(9500, 900)
 position = Vector2(500, 900)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("37_hint_area")
+script = ExtResource("38_hint_area")
 text_key = "ACT1_L1_HINT_MOVE"
 actions = Array[StringName]([&"move", &"jump"])
 
@@ -505,7 +512,7 @@ shape = SubResource("Shape_HintMove")
 position = Vector2(2365, 900)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("37_hint_area")
+script = ExtResource("38_hint_area")
 text_key = "ACT1_L1_HINT_LEDGE"
 actions = Array[StringName]([&"jump", &"move_up"])
 
@@ -517,7 +524,7 @@ shape = SubResource("Shape_HintLedge")
 position = Vector2(2910, 900)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("37_hint_area")
+script = ExtResource("38_hint_area")
 text_key = "ACT1_L1_HINT_STEALTH"
 actions = Array[StringName]([&"crouch", &"interact"])
 
@@ -529,7 +536,7 @@ shape = SubResource("Shape_HintStealth")
 position = Vector2(5100, 900)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("37_hint_area")
+script = ExtResource("38_hint_area")
 text_key = "ACT1_L1_HINT_LADDER"
 actions = Array[StringName]([&"climb"])
 
@@ -541,7 +548,7 @@ shape = SubResource("Shape_HintLadder")
 position = Vector2(4825, 900)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("37_hint_area")
+script = ExtResource("38_hint_area")
 text_key = "ACT1_L1_HINT_ALARM"
 actions = Array[StringName]([])
 
@@ -553,7 +560,7 @@ shape = SubResource("Shape_HintAlarm")
 position = Vector2(7675, 900)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("37_hint_area")
+script = ExtResource("38_hint_area")
 text_key = "ACT1_L1_HINT_SHOOT"
 actions = Array[StringName]([&"shoot"])
 
@@ -561,29 +568,41 @@ actions = Array[StringName]([&"shoot"])
 position = Vector2(0, -350)
 shape = SubResource("Shape_HintShoot")
 
+[node name="HintGrenade" type="Area2D" parent="Flow"]
+position = Vector2(7250, 900)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("38_hint_area")
+text_key = "ACT1_L1_HINT_GRENADE"
+actions = Array[StringName]([&"grenade"])
+
+[node name="Shape" type="CollisionShape2D" parent="Flow/HintGrenade"]
+position = Vector2(0, -350)
+shape = SubResource("Shape_HintGrenade")
+
 [node name="RadioFirstContact" type="Area2D" parent="Flow"]
 position = Vector2(700, 900)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("38_radio_trigger")
-conversation = ExtResource("39_echo_first_contact")
+script = ExtResource("39_radio_trigger")
+conversation = ExtResource("40_echo_first_contact")
 
 [node name="Shape" type="CollisionShape2D" parent="Flow/RadioFirstContact"]
 position = Vector2(0, -350)
 shape = SubResource("Shape_RadioFirstContact")
 
-[node name="Checkpoint1" parent="Flow" instance=ExtResource("40_checkpoint")]
+[node name="Checkpoint1" parent="Flow" instance=ExtResource("41_checkpoint")]
 position = Vector2(4700, 900)
 order = 1
 
-[node name="Checkpoint2" parent="Flow" instance=ExtResource("40_checkpoint")]
+[node name="Checkpoint2" parent="Flow" instance=ExtResource("41_checkpoint")]
 position = Vector2(7450, 900)
 order = 2
 
-[node name="Exit" parent="Flow" instance=ExtResource("41_level_exit")]
+[node name="Exit" parent="Flow" instance=ExtResource("42_level_exit")]
 position = Vector2(9750, 900)
 
-[node name="Kaia" parent="." instance=ExtResource("42_kaia")]
+[node name="Kaia" parent="." instance=ExtResource("43_kaia")]
 position = Vector2(250, 900)
 
 [node name="Camera" type="Camera2D" parent="Kaia"]
@@ -596,6 +615,6 @@ process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0
 
-[node name="Hud" parent="." instance=ExtResource("43_level_hud")]
+[node name="Hud" parent="." instance=ExtResource("44_level_hud")]
 
-[node name="TouchControls" parent="." instance=ExtResource("44_touch_controls")]
+[node name="TouchControls" parent="." instance=ExtResource("45_touch_controls")]
