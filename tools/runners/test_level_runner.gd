@@ -15,6 +15,7 @@ func _ready() -> void:
 
 func _run() -> void:
 	await _test_start()
+	_test_hint_labels()
 	await _test_intro()
 	await _test_radio()
 	await _test_ledge_climb()
@@ -35,6 +36,25 @@ func _test_start() -> void:
 	_check(_level.hud.toast_label.visible and _level.hud.toast_label.text == tr("ACT1_LEVEL1_TITLE"), "level title shown")
 	_check(_level.hud.hint_label.visible, "movement hint shown at the start")
 	_check(not Alarm.active, "no alarm at the start")
+
+
+func _test_hint_labels() -> void:
+	print("hint labels on every device")
+	var device: Node = get_tree().root.get_node(^"InputDevice")
+	for pad: bool in [false, true]:
+		device.set(&"using_gamepad", pad)
+		for family: int in [0, 1, 2]:
+			device.set(&"family", family)
+			var bad: Array[String] = []
+			for action: StringName in [&"move", &"climb", &"jump", &"move_up", &"crouch", &"interact", &"shoot", &"pause"]:
+				var text: String = device.call(&"label", action)
+				if text.is_empty() or "?" in text:
+					bad.append("%s=%s" % [action, text])
+			_check(bad.is_empty(), "%s family %d: every hint action has a name %s" % ["gamepad" if pad else "keyboard", family, bad])
+			if not pad:
+				break
+	device.set(&"using_gamepad", false)
+	device.set(&"family", 0)
 
 
 func _test_intro() -> void:

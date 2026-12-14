@@ -479,7 +479,7 @@ collision_layer = 0
 collision_mask = 2
 script = ExtResource("37_hint_area")
 text_key = "ACT1_L1_HINT_MOVE"
-actions = Array[StringName]([&"move_left", &"move_right", &"jump"])
+actions = Array[StringName]([&"move", &"jump"])
 
 [node name="Shape" type="CollisionShape2D" parent="Flow/HintMove"]
 position = Vector2(0, -350)
@@ -503,7 +503,7 @@ collision_layer = 0
 collision_mask = 2
 script = ExtResource("37_hint_area")
 text_key = "ACT1_L1_HINT_STEALTH"
-actions = Array[StringName]([&"interact"])
+actions = Array[StringName]([&"crouch", &"interact"])
 
 [node name="Shape" type="CollisionShape2D" parent="Flow/HintStealth"]
 position = Vector2(0, -350)
@@ -515,7 +515,7 @@ collision_layer = 0
 collision_mask = 2
 script = ExtResource("37_hint_area")
 text_key = "ACT1_L1_HINT_LADDER"
-actions = Array[StringName]([&"move_up", &"move_down"])
+actions = Array[StringName]([&"climb"])
 
 [node name="Shape" type="CollisionShape2D" parent="Flow/HintLadder"]
 position = Vector2(0, -350)

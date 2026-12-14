@@ -28,10 +28,10 @@ TOUCH_PAUSE,II,II
 HUD_CHECKPOINT,Checkpoint reached,Ponto de controle salvo
 HUD_LEVEL_COMPLETE,Area cleared,Área concluída
 ACT1_LEVEL1_TITLE,"Halden, Outer District","Halden, Distrito Externo"
-ACT1_L1_HINT_MOVE,{move_left} {move_right} to move · {jump} to jump,{move_left} {move_right} para andar · {jump} para pular
+ACT1_L1_HINT_MOVE,{move} to move · {jump} to jump,{move} para andar · {jump} para pular
 ACT1_L1_HINT_LEDGE,"Jump at a ledge to grab it, then {move_up} to climb up","Pule em direção a uma beirada para se agarrar, depois {move_up} para subir"
-ACT1_L1_HINT_STEALTH,"Soldiers only see what is in front of them, but they hear you running. Crouch, sneak up behind one and press {interact} for a silent takedown.","Soldados só enxergam o que está à frente, mas ouvem você correndo. Agache, chegue por trás e pressione {interact} para derrubá-lo em silêncio."
-ACT1_L1_HINT_LADDER,{move_up} {move_down} to climb ladders,{move_up} {move_down} para subir e descer escadas
+ACT1_L1_HINT_STEALTH,"Soldiers only see what is in front of them, but they hear you running. Crouch with {crouch}, sneak up behind one and press {interact} for a silent takedown.","Soldados só enxergam o que está à frente, mas ouvem você correndo. Agache com {crouch}, chegue por trás e pressione {interact} para derrubá-lo em silêncio."
+ACT1_L1_HINT_LADDER,{climb} to climb ladders,{climb} para subir e descer escadas
 ACT1_L1_HINT_ALARM,"If a soldier spots you, take him down fast, or he will call for backup.","Se um soldado te vir, derrube-o rápido, ou ele vai chamar reforços."
 ACT1_L1_HINT_SHOOT,"{shoot} to fire. Ammo is scarce, and gunshots draw attention.","{shoot} para atirar. A munição é escassa e o tiro chama atenção."
 DLG_NAME_KAIA,Kaia,Kaia
@@ -50,3 +50,8 @@ INTRO_CAPTION_03,"Then they sealed the city. Halden became a forbidden zone, and
 INTRO_CAPTION_04,"Kaia Voss was there. A Concord engineer who lost her arm in the Collapse, and every memory of the weeks before it.","Kaia Voss estava lá. Uma engenheira da Concordata que perdeu o braço no Colapso, e toda lembrança das semanas antes dele."
 INTRO_CAPTION_05,"Now she repairs cargo mechs on the edge of the Iron Belt. Until, one night, an old radio caught a voice from inside Halden.","Hoje ela conserta mechs de carga na beira da Faixa de Ferro. Até que, numa noite, um rádio velho captou uma voz vinda de dentro de Halden."
 INTRO_CAPTION_06,"Someone is still alive in there. And they know what really happened.","Ainda tem alguém vivo lá dentro. E essa pessoa sabe o que realmente aconteceu."
+PAD_DPAD_UP,D-pad up,direcional para cima
+PAD_DPAD_DOWN,D-pad down,direcional para baixo
+PAD_DPAD_LEFT,D-pad left,direcional para a esquerda
+PAD_DPAD_RIGHT,D-pad right,direcional para a direita
+PAD_STICK_OR_DPAD,Left stick or D-pad,Analógico esquerdo ou direcional
