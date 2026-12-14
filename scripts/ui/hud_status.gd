@@ -5,8 +5,12 @@ extends Control
 ## magazine, plus the count). All art comes from assets/ui; the only text is
 ## the two translated captions and the number.
 
-const PORTRAIT: Texture2D = preload("res://assets/sprites/characters/kaia/kaia_portraits/frames/kaia_portraits_00.png")
-const PORTRAIT_TENSE: Texture2D = preload("res://assets/sprites/characters/kaia/kaia_portraits/frames/kaia_portraits_01.png")
+## Portrait sheet: one 243x272 cell per expression (0 neutral, 1 tense). The single
+## frames/ PNGs are left out of exported builds, so read the sheet instead.
+const PORTRAITS: Texture2D = preload("res://assets/sprites/characters/kaia/kaia_portraits/kaia_portraits_sheet.png")
+const PORTRAIT_CELL: Vector2 = Vector2(243, 272)
+const PORTRAIT_NEUTRAL: int = 0
+const PORTRAIT_TENSE: int = 1
 const PORTRAIT_FRAME: Texture2D = preload("res://assets/ui/portrait_frame.png")
 const HEALTH_FRAME: Texture2D = preload("res://assets/ui/health_frame.png")
 const HEALTH_FULL: Texture2D = preload("res://assets/ui/health_cell_full.png")
@@ -64,10 +68,10 @@ func _draw_portrait(at: Vector2) -> void:
 	var k: float = PORTRAIT_SIZE / PORTRAIT_FRAME.get_width()
 	var window: Rect2 = Rect2(at + PORTRAIT_WINDOW.position * k, PORTRAIT_WINDOW.size * k)
 	draw_rect(window.grow(4.0), Color(0.07, 0.06, 0.06, 0.9))
-	var face: Texture2D = PORTRAIT_TENSE if health <= LOW_HEALTH else PORTRAIT
+	var cell: int = PORTRAIT_TENSE if health <= LOW_HEALTH else PORTRAIT_NEUTRAL
 	# Square crop of the head and scarf from the top of the bust portrait.
-	var side: float = face.get_width()
-	draw_texture_rect_region(face, window, Rect2(0.0, 0.0, side, side))
+	var side: float = PORTRAIT_CELL.x
+	draw_texture_rect_region(PORTRAITS, window, Rect2(cell * PORTRAIT_CELL.x, 0.0, side, side))
 	draw_texture_rect(PORTRAIT_FRAME, Rect2(at, PORTRAIT_FRAME.get_size() * k), false)
 
 
