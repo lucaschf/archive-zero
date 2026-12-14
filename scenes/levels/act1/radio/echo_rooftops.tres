@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RadioConversation" format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/radio_conversation.gd" id="1_conv"]
+[ext_resource type="Script" path="res://scripts/ui/radio_line.gd" id="2_line"]
+
+[sub_resource type="Resource" id="Line_01"]
+script = ExtResource("2_line")
+speaker = 1
+mood = 0
+text_key = "DLG_ECHO_ROOFTOPS_01"
+name_key = "DLG_NAME_ECHO"
+
+[sub_resource type="Resource" id="Line_02"]
+script = ExtResource("2_line")
+speaker = 0
+mood = 1
+text_key = "DLG_KAIA_ROOFTOPS_01"
+name_key = "DLG_NAME_KAIA"
+
+[sub_resource type="Resource" id="Line_03"]
+script = ExtResource("2_line")
+speaker = 1
+mood = 0
+text_key = "DLG_ECHO_ROOFTOPS_02"
+name_key = "DLG_NAME_ECHO"
+
+[resource]
+script = ExtResource("1_conv")
+lines = Array[ExtResource("2_line")]([SubResource("Line_01"), SubResource("Line_02"), SubResource("Line_03")])

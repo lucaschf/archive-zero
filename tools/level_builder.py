@@ -1,0 +1,230 @@
+"""Small writer for level scenes (.tscn) made of whole ruins pieces.
+
+Each level is a Python script in tools/levels/ that describes its layout with these helpers;
+running it rewrites scenes/levels/<act>/<level>.tscn. Positions are world pixels, y grows down,
+the street floor is at GROUND.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+GROUND = 900
+PIECE = "res://scenes/levels/ruins/{}.tscn"
+TEX = "res://assets/environments/ruins/{}.png"
+DIM = "Color(0.5, 0.4, 0.38, 1)"  # street facades behind the play area
+WALL_W, WALL_H = 437, 443  # interior wall section
+LADDER_W, LADDER_H = 139, 265  # interior ladder section
+LADDER_TOP_RAIL = 50  # rails stick out this far above the floor they lead to
+
+
+def v(x: float, y: float) -> str:
+    return f"Vector2({x:g}, {y:g})"
+
+
+class Level:
+    def __init__(self, name: str, title_key: str, end: float) -> None:
+        self.end = end
+        self.ext: list[str] = []
+        self.sub: list[str] = []
+        self.nodes: list[str] = []
+        self.ids: dict[str, str] = {}
+        self.nodes.append(f'[node name="{name}" type="Node2D"]\nscript = '
+                          + self.res("Script", "res://scripts/levels/level.gd")
+                          + f'\ntitle_key = "{title_key}"' + "{ROOT_PROPS}")
+        self.root_props: dict[str, str] = {}
+
+    # --- raw scene text -------------------------------------------------------------------
+
+    def res(self, kind: str, path: str) -> str:
+        if path not in self.ids:
+            self.ids[path] = f"{len(self.ids) + 1}_{Path(path).stem}"
+            self.ext.append(f'[ext_resource type="{kind}" path="{path}" id="{self.ids[path]}"]')
+        return f'ExtResource("{self.ids[path]}")'
+
+    def rect(self, name: str, w: float, h: float) -> str:
+        self.sub.append(f'[sub_resource type="RectangleShape2D" id="{name}"]\nsize = Vector2({w:g}, {h:g})')
+        return f'SubResource("{name}")'
+
+    def node(self, name: str, parent: str = ".", type_: str | None = None, instance: str | None = None,
+             groups: list[str] | None = None, **props: str) -> None:
+        head = f'[node name="{name}"'
+        if type_:
+            head += f' type="{type_}"'
+        head += f' parent="{parent}"'
+        if instance:
+            head += f" instance={instance}"
+        if groups:
+            head += " groups=[" + ", ".join(f'"{g}"' for g in groups) + "]"
+        self.nodes.append("\n".join([head + "]"] + [f"{k} = {val}" for k, val in props.items()]))
+
+    # --- building blocks ------------------------------------------------------------------
+
+    def piece(self, name: str, kind: str, x: float, top: float, parent: str = "Geometry") -> None:
+        """A ruins piece scene; x is its center, top its walkable surface."""
+        self.node(name, parent, instance=self.res("PackedScene", PIECE.format(kind)), position=v(x, top))
+
+    def sprite(self, name: str, tex: str, x: float, y: float, parent: str, h: float | None = None,
+               flip: bool = False, corner: bool = False, modulate: str | None = None) -> None:
+        props = {"position": v(x, y), "texture": self.res("Texture2D", TEX.format(tex))}
+        if modulate:
+            props = {"modulate": modulate, **props}
+        if corner:
+            props["centered"] = "false"
+        elif h is not None:
+            props["offset"] = v(0, -h / 2)  # origin on the floor
+        if flip:
+            props["flip_h"] = "true"
+        self.node(name, parent, "Sprite2D", **props)
+
+    def background(self, modulate: str | None = None) -> None:
+        """The shared sky and far city; `modulate` tints them for another time of day."""
+        extra = {"modulate": modulate} if modulate else {}
+        self.node("RuinsBackground", instance=self.res("PackedScene", "res://scenes/levels/ruins_background.tscn"),
+                  **extra)
+
+    def facades(self, items: list[tuple[str, float, float]]) -> None:
+        self.node("BackWalls", type_="Node2D", z_index="-5")
+        for i, (tex, x, y) in enumerate(items):
+            self.sprite(f"Facade{i}", tex, x, y, "BackWalls", corner=True, flip=i % 2 == 1, modulate=DIM)
+
+    def interior(self, x0: float, columns: int, bricks: tuple[int, ...], broken: tuple[int, ...],
+                 name: str = "Interior", walls: tuple[list[str], list[str]] | None = None,
+                 wall_h: float = WALL_H, modulate: str | None = None) -> None:
+        """Two rows of interior wall sections from x0 to the right, edged on both sides.
+        Columns in `broken` have a broken upper row with the sky showing above.
+        `walls` gives each column's (lower, upper) texture instead of the plain ruins walls;
+        those are WALL_W wide and `wall_h` tall, and are not mirrored."""
+        self.node(name, type_="Node2D", z_index="-4")
+        rows = [GROUND - wall_h, GROUND - 2 * wall_h + 4]  # rows overlap 4 px: no seam
+        edge = "ruins_interior/interior_wall_edge"
+        edge_ys = [rows[0]] if wall_h == WALL_H else [rows[0], GROUND - 444]  # edges are 444 tall
+        top_ys = [rows[1]] if wall_h == WALL_H else [rows[1], rows[0] + 4 - 444]
+
+        def edges(side: str, ex: float, flip: bool, col: int) -> None:
+            ys = edge_ys + ([] if col in broken else top_ys)
+            for k, y in enumerate(ys):
+                suffix = ("", "Low", "Top", "TopLow")[k] if wall_h != WALL_H else ("", "Top")[k]
+                self.sprite(f"Edge{side}{suffix}", edge, ex, y, name, corner=True, flip=flip)
+
+        edges("Left", x0 - 258, True, 0)
+        for c in range(columns):
+            x = x0 + c * (WALL_W - 4)  # overlap hides the keyed fringe
+            if walls:
+                self.sprite(f"Wall{c}", walls[0][c], x, rows[0], name, corner=True, modulate=modulate)
+            else:
+                lower = "interior_wall_bricks" if c in bricks else "interior_wall"
+                self.sprite(f"Wall{c}", f"ruins_interior/{lower}", x, rows[0], name, corner=True, flip=c % 2 == 1)
+            if c in broken:
+                self.sprite(f"WallTop{c}", "ruins_interior/interior_wall_broken", x, rows[0] - 276, name,
+                            corner=True, flip=c == columns - 1)
+            elif walls:
+                self.sprite(f"WallTop{c}", walls[1][c], x, rows[1], name, corner=True, modulate=modulate)
+            else:
+                self.sprite(f"WallTop{c}", "ruins_interior/interior_wall", x, rows[1], name, corner=True,
+                            flip=c % 2 == 0)
+        edges("Right", x0 + columns * (WALL_W - 4) - 4, False, columns - 1)
+
+    def ground(self) -> None:
+        end = self.end
+        self.node("Ground", type_="StaticBody2D", position=v(end / 2, GROUND + 100))
+        self.node("Shape", "Ground", "CollisionShape2D", shape=self.rect("Shape_ground", end + 400, 200))
+        self.node("Fill", "Ground", "ColorRect", offset_left=f"{-end / 2 - 200:g}", offset_top="-20.0",
+                  offset_right=f"{end / 2 + 200:g}", offset_bottom="400.0", color="Color(0.3, 0.15, 0.08, 1)")
+        self.node("Sprite", "Ground", "Sprite2D", texture_repeat="2", position=v(-end / 2 - 200, -137),
+                  texture=self.res("Texture2D", TEX.format("ruins_props/ground_floor")), centered="false",
+                  region_enabled="true", region_rect=f"Rect2(0, 0, {end + 400:g}, 133)")
+        for side, x in (("WallLeft", -20), ("WallRight", end + 20)):
+            self.node(side, type_="StaticBody2D", position=v(x, 300))
+            self.node("Shape", side, "CollisionShape2D", shape=self.rect(f"Shape_{side}", 40, 1800))
+
+    def ladder(self, name: str, x: float, top: float, bottom: float = GROUND) -> None:
+        """Interior ladder from the floor at `bottom` up to the floor at `top`, sections stacked from the top."""
+        center_y = (bottom + top) / 2
+        self.node(name, type_="Area2D", position=v(x, center_y), collision_layer="0", collision_mask="2",
+                  groups=["ladder"])
+        self.node("Shape", name, "CollisionShape2D", shape=self.rect(f"Shape_{name.lower()}", 80, bottom - top))
+        y = top - LADDER_TOP_RAIL
+        i = 0
+        while y < bottom:
+            h = min(LADDER_H, bottom - y)
+            props = {"position": v(0, y + h / 2 - center_y),
+                     "texture": self.res("Texture2D", TEX.format("ruins_interior/interior_ladder"))}
+            if h < LADDER_H:  # the lowest section stops on the floor
+                props |= {"region_enabled": "true", "region_rect": f"Rect2(0, 0, {LADDER_W}, {h:g})"}
+            self.node(f"Visual{i}", name, "Sprite2D", **props)
+            y += LADDER_H - 6
+            i += 1
+
+    def props(self, items: list[tuple[str, str, float, float]], flipped: tuple[str, ...] = (),
+              floor: dict[str, float] | None = None) -> None:
+        self.node("Props", type_="Node2D")
+        for name, tex, x, h in items:
+            y = (floor or {}).get(name, GROUND)
+            self.sprite(name, tex, x, y, "Props", h=h, flip=name in flipped)
+
+    def pickups(self, kind: str, items: list[tuple[str, float, float]]) -> None:
+        scene = self.res("PackedScene", f"res://scenes/levels/common/{kind}_pickup.tscn")
+        for name, x, y in items:
+            self.node(name, "Props", instance=scene, position=v(x, y))
+
+    def soldiers(self, items: list[tuple[str, float, float, float, int]], spawns: list[tuple[str, float]]) -> None:
+        """(name, x, floor y, patrol half-width, facing) and reinforcement spawn points."""
+        self.node("Enemies", type_="Node2D")
+        scene = self.res("PackedScene", "res://scenes/enemies/concord_soldier.tscn")
+        for name, x, y, half, facing in items:
+            self.node(name, "Enemies", instance=scene, position=v(x, y), patrol_left=f"{-half:g}.0",
+                      patrol_right=f"{half:g}.0", start_facing=str(facing))
+        for name, x in spawns:
+            self.node(name, "Enemies", "Marker2D", position=v(x, GROUND), groups=["reinforcement_spawn"])
+
+    def flow(self) -> None:
+        self.node("Flow", type_="Node2D")
+
+    def hints(self, items: list[tuple[str, float, float, str, list[str]]]) -> None:
+        script = self.res("Script", "res://scripts/levels/hint_area.gd")
+        for name, a, b, key, actions in items:
+            acts = "Array[StringName]([" + ", ".join(f'&"{x}"' for x in actions) + "])"
+            self.node(name, "Flow", "Area2D", position=v((a + b) / 2, GROUND), collision_layer="0",
+                      collision_mask="2", script=script, text_key=f'"{key}"', actions=acts)
+            self.node("Shape", f"Flow/{name}", "CollisionShape2D", position=v(0, -350),
+                      shape=self.rect(f"Shape_{name}", b - a, 700))
+
+    def radio(self, name: str, x: float, conversation: str, height: float = 700) -> None:
+        script = self.res("Script", "res://scripts/levels/radio_trigger.gd")
+        self.node(name, "Flow", "Area2D", position=v(x, GROUND), collision_layer="0", collision_mask="2",
+                  script=script, conversation=self.res("Resource", conversation))
+        self.node("Shape", f"Flow/{name}", "CollisionShape2D", position=v(0, -height / 2),
+                  shape=self.rect(f"Shape_{name}", 100, height))
+
+    def checkpoints(self, items: list[tuple[float, float]]) -> None:
+        scene = self.res("PackedScene", "res://scenes/levels/common/checkpoint.tscn")
+        for i, (x, y) in enumerate(items, 1):
+            self.node(f"Checkpoint{i}", "Flow", instance=scene, position=v(x, y), order=str(i))
+
+    def exit(self, x: float, y: float = GROUND) -> None:
+        self.node("Exit", "Flow", instance=self.res("PackedScene", "res://scenes/levels/common/level_exit.tscn"),
+                  position=v(x, y))
+
+    def player(self, x: float, top_limit: float = -300) -> None:
+        self.node("Kaia", instance=self.res("PackedScene", "res://scenes/player/kaia.tscn"), position=v(x, GROUND))
+        self.node("Camera", "Kaia", "Camera2D", position=v(0, -160), limit_left="0", limit_top=f"{top_limit:g}",
+                  limit_right=f"{self.end:g}", limit_bottom="985", process_callback="0",
+                  position_smoothing_enabled="true", position_smoothing_speed="6.0")
+        self.node("Hud", instance=self.res("PackedScene", "res://scenes/ui/level_hud.tscn"))
+        self.node("TouchControls", instance=self.res("PackedScene", "res://scenes/ui/touch_controls.tscn"))
+
+    def write(self, path: str, music: str | None = None, next_scene: str | None = None) -> None:
+        extra = ""
+        if next_scene:
+            extra += f'\nnext_scene = "{next_scene}"'
+        if music:
+            extra += "\nmusic = " + self.res("AudioStream", music)
+        self.nodes[0] = self.nodes[0].replace("{ROOT_PROPS}", extra)
+        out = ("[gd_scene format=3]\n\n" + "\n".join(self.ext) + "\n\n" + "\n\n".join(self.sub) + "\n\n"
+               + "\n\n".join(self.nodes) + "\n")
+        target = ROOT / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(out, encoding="utf-8", newline="\n")
+        print(f"{path}: {len(self.nodes)} nodes")

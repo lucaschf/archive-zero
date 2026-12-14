@@ -529,6 +529,135 @@
           ]
         }
       }
+    },
+    "ruins_left_behind": {
+      "type": "sprites",
+      "scale": 0.1,
+      "sprites": {
+        "school_bag": {
+          "file": "ruins_left_behind/school_bag.png",
+          "size": [
+            80,
+            70
+          ]
+        },
+        "teddy_bear": {
+          "file": "ruins_left_behind/teddy_bear.png",
+          "size": [
+            66,
+            68
+          ]
+        },
+        "sneakers": {
+          "file": "ruins_left_behind/sneakers.png",
+          "size": [
+            69,
+            29
+          ]
+        }
+      }
+    },
+    "ruins_residential_walls": {
+      "type": "sprites",
+      "scale": 0.66,
+      "sprites": {
+        "wall_apartments": {
+          "file": "ruins_residential_walls/wall_apartments.png",
+          "size": [
+            531,
+            919
+          ]
+        },
+        "wall_school": {
+          "file": "ruins_residential_walls/wall_school.png",
+          "size": [
+            557,
+            904
+          ]
+        },
+        "wall_sheared": {
+          "file": "ruins_residential_walls/wall_sheared.png",
+          "size": [
+            557,
+            906
+          ]
+        }
+      }
+    },
+    "ruins_residential_dressing": {
+      "type": "sprites",
+      "scale": 0.6,
+      "sprites": {
+        "bus": {
+          "file": "ruins_residential_dressing/bus.png",
+          "size": [
+            937,
+            328
+          ]
+        },
+        "bus_stop": {
+          "file": "ruins_residential_dressing/bus_stop.png",
+          "size": [
+            560,
+            343
+          ]
+        },
+        "swing_set": {
+          "file": "ruins_residential_dressing/swing_set.png",
+          "size": [
+            545,
+            335
+          ]
+        },
+        "billboard": {
+          "file": "ruins_residential_dressing/billboard.png",
+          "size": [
+            506,
+            367
+          ]
+        },
+        "slide": {
+          "file": "ruins_residential_dressing/slide.png",
+          "size": [
+            440,
+            306
+          ]
+        }
+      }
+    },
+    "ruins_apartment_interior": {
+      "type": "sprites",
+      "scale": 0.74,
+      "sprites": {
+        "apt_wall_door": {
+          "file": "ruins_apartment_interior/apt_wall_door.png",
+          "size": [
+            437,
+            522
+          ]
+        },
+        "apt_wall_window": {
+          "file": "ruins_apartment_interior/apt_wall_window.png",
+          "size": [
+            438,
+            522
+          ]
+        },
+        "apt_wall_kitchen": {
+          "file": "ruins_apartment_interior/apt_wall_kitchen.png",
+          "size": [
+            438,
+            522
+          ]
+        },
+        "apt_wall_kids": {
+          "file": "ruins_apartment_interior/apt_wall_kids.png",
+          "size": [
+            438,
+            522
+          ]
+        }
+      }
     }
   }
 }

@@ -55,3 +55,11 @@ PAD_DPAD_DOWN,D-pad down,direcional para baixo
 PAD_DPAD_LEFT,D-pad left,direcional para a esquerda
 PAD_DPAD_RIGHT,D-pad right,direcional para a direita
 PAD_STICK_OR_DPAD,Left stick or D-pad,Analógico esquerdo ou direcional
+ACT1_LEVEL2_TITLE,"Halden, Fallen Quarter","Halden, Bairro Desabado"
+DLG_ECHO_ROOFTOPS_01,"The Concord sweeps this quarter twice a day. Their sentries watch the street, not the rooftops.","A Concordata varre este bairro duas vezes por dia. As sentinelas vigiam a rua, não os telhados."
+DLG_KAIA_ROOFTOPS_01,"Then I'll take the high road.","Então eu vou por cima."
+DLG_ECHO_ROOFTOPS_02,"Mind the gaps. Halden doesn't forgive a bad jump.","Cuidado com os vãos. Halden não perdoa um pulo errado."
+DLG_KAIA_SCHOOL_BAG_01,"Echo... there's a school bag in here. Packed. Lunch box and all.","Eco... tem uma mochila escolar aqui. Arrumada. Com lancheira e tudo."
+DLG_ECHO_SCHOOL_BAG_01,"They told the families to be ready at the gates. The buses never came.","Mandaram as famílias esperar nos portões. Os ônibus nunca vieram."
+DLG_KAIA_SCHOOL_BAG_02,"Every report I read said the evacuation was complete.","Todo relatório que eu li dizia que a evacuação foi completa."
+DLG_ECHO_SCHOOL_BAG_02,"Those reports were written before anyone left. Keep moving.","Esses relatórios foram escritos antes de alguém sair. Continue andando."

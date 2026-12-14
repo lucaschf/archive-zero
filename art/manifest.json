@@ -910,6 +910,83 @@
               "name": "medkit_open"
             }
           ]
+        },
+        {
+          "name": "ruins_left_behind",
+          "type": "sprites",
+          "source": "ruins_left_behind.jpg",
+          "scale": 0.1,
+          "sprites": [
+            {
+              "name": "school_bag"
+            },
+            {
+              "name": "teddy_bear"
+            },
+            {
+              "name": "sneakers"
+            }
+          ]
+        },
+        {
+          "name": "ruins_residential_walls",
+          "type": "sprites",
+          "source": "ruins_residential_walls.jpg",
+          "scale": 0.66,
+          "sprites": [
+            {
+              "name": "wall_apartments"
+            },
+            {
+              "name": "wall_school"
+            },
+            {
+              "name": "wall_sheared"
+            }
+          ]
+        },
+        {
+          "name": "ruins_residential_dressing",
+          "type": "sprites",
+          "source": "ruins_residential_dressing.jpg",
+          "scale": 0.6,
+          "sprites": [
+            {
+              "name": "bus"
+            },
+            {
+              "name": "bus_stop"
+            },
+            {
+              "name": "swing_set"
+            },
+            {
+              "name": "billboard"
+            },
+            {
+              "name": "slide"
+            }
+          ]
+        },
+        {
+          "name": "ruins_apartment_interior",
+          "type": "sprites",
+          "source": "ruins_apartment_interior.jpg",
+          "scale": 0.74,
+          "sprites": [
+            {
+              "name": "apt_wall_door"
+            },
+            {
+              "name": "apt_wall_window"
+            },
+            {
+              "name": "apt_wall_kitchen"
+            },
+            {
+              "name": "apt_wall_kids"
+            }
+          ]
         }
       ]
     }
