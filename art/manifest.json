@@ -36,7 +36,7 @@
           "status": "ok",
           "animations": [
             {
-              "name": "run_old",
+              "name": "run",
               "frames": [
                 0,
                 1,
@@ -73,73 +73,6 @@
           ],
           "notes": "ChatGPT redo v3: mechanical left arm stays on the far side, both arms alternate (v2 kept the metal arm in front); y_adjust/x_adjust smooth the head bob and torso sway",
           "head_ratio": 4.2
-        },
-        {
-          "name": "kaia_run16",
-          "source": "kaia_run16_a.jpg",
-          "sources": [
-            "kaia_run16_a.jpg",
-            "kaia_run16_b.jpg"
-          ],
-          "expected": 16,
-          "status": "ok",
-          "animations": [
-            {
-              "name": "run",
-              "frames": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                6,
-                7,
-                9,
-                10,
-                11,
-                12
-              ],
-              "fps": 19,
-              "loop": true,
-              "y_adjust": [
-                6,
-                -5,
-                0,
-                4,
-                -3,
-                -1,
-                1,
-                3,
-                -5,
-                1,
-                3,
-                -5
-              ],
-              "x_adjust": [
-                -4,
-                -3,
-                16,
-                -7,
-                -4,
-                5,
-                -3,
-                -5,
-                -2,
-                16,
-                -7,
-                -2
-              ]
-            }
-          ],
-          "head_ratio": 4.2,
-          "merge_px": 30,
-          "cuts": {
-            "kaia_run16_b.jpg": [
-              2794
-            ]
-          },
-          "notes": "Gemini 2026-12: two 8-frame halves (b is an edit of a with the stride swapped); 12 distinct frames used, y/x_adjust smooth the head path; frames 8, 13-15 near-duplicates"
         },
         {
           "source": "kaia_jump_v2.png",

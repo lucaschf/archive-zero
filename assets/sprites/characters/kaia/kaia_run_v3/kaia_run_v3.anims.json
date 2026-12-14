@@ -23,7 +23,7 @@
   "status": "ok",
   "animations": [
     {
-      "name": "run_old",
+      "name": "run",
       "frames": [
         0,
         1,
