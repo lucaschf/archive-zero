@@ -553,7 +553,14 @@ func _body_fits(feet: Vector2) -> bool:
 	params.transform = Transform2D(0.0, feet + stand_shape.position)
 	params.collision_mask = 1
 	params.exclude = [get_rid()]
-	return get_world_2d().direct_space_state.intersect_shape(params, 1).is_empty()
+	# Shape queries ignore one-way collision, but a one-way platform is never a ceiling:
+	# Kaia stands up through it like she jumps through it.
+	for hit: Dictionary in get_world_2d().direct_space_state.intersect_shape(params, 8):
+		var body := hit.collider as CollisionObject2D
+		if body == null or not body.is_shape_owner_one_way_collision_enabled(
+				body.shape_find_owner(hit.shape)):
+			return false
+	return true
 
 
 func _input_axis() -> float:

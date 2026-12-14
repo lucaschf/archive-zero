@@ -38,7 +38,7 @@ STACK_TOP = GROUND - 353
 lv.piece("YardStack1", "container_stack_solid", 3500, STACK_TOP)
 lv.piece("YardSlab1", "slab_medium", 3990, STACK_TOP)  # one-way: guards walk under it
 lv.piece("YardCatwalk", "catwalk_solid", 4550, 470)
-lv.piece("YardStack2", "container_stack_solid", 4900, STACK_TOP)
+lv.piece("YardStack2", "container_stack_solid", 4960, STACK_TOP)  # clear of the catwalk
 lv.piece("YardStack3", "container_stack_solid", 5600, STACK_TOP)
 lv.piece("YardScaffold", "scaffold", 5900, 721)
 lv.piece("YardStackGate", "container_stack_solid", 6200, STACK_TOP)

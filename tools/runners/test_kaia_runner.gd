@@ -81,6 +81,7 @@ func _run() -> void:
 	_check(_kaia.state != Kaia.State.SHOOT, "no shot without ammo")
 
 	await _test_roll()
+	await _test_stand_under_one_way()
 
 	await _test_ladder()
 	await _test_ledge()
@@ -125,6 +126,27 @@ func _test_roll() -> void:
 	_kaia.global_position = Vector2(x0, 899.0)
 	_kaia.velocity = Vector2.ZERO
 	await _ticks(40)
+
+
+## A one-way platform just above her head is not a ceiling: she must still stand up under it.
+func _test_stand_under_one_way() -> void:
+	var feet: Vector2 = _kaia.global_position
+	var shelf := StaticBody2D.new()
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(400.0, 24.0)
+	shape.shape = rect
+	shape.one_way_collision = true
+	shelf.add_child(shape)
+	shelf.position = feet + Vector2(0.0, -200.0)
+	_kaia.get_parent().add_child(shelf)
+	Input.action_press(&"crouch")
+	await _ticks(30)
+	Input.action_release(&"crouch")
+	await _ticks(30)
+	_check(_kaia.state == Kaia.State.IDLE, "stands up under a one-way platform")
+	shelf.queue_free()
+	await _ticks(5)
 
 
 func _test_ladder() -> void:

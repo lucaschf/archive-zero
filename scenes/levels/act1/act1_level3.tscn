@@ -169,7 +169,7 @@ position = Vector2(3990, 547)
 position = Vector2(4550, 470)
 
 [node name="YardStack2" parent="Geometry" instance=ExtResource("11_container_stack_solid")]
-position = Vector2(4900, 547)
+position = Vector2(4960, 547)
 
 [node name="YardStack3" parent="Geometry" instance=ExtResource("11_container_stack_solid")]
 position = Vector2(5600, 547)
