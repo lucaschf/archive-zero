@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_platforms_2/catwalk.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="Shape_walk"]
+size = Vector2(278, 24)
+
+[node name="Catwalk" type="StaticBody2D"]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(-160, -2)
+texture = ExtResource("1_tex")
+centered = false
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, 12)
+shape = SubResource("Shape_walk")
+one_way_collision = true

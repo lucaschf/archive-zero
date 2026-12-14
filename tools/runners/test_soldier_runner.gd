@@ -129,7 +129,9 @@ func _load_room() -> void:
 	get_tree().root.add_child(_room)
 	_kaia = _room.get_node("Kaia")
 	_soldier = _room.get_node("Enemies/SoldierFloor")
-	_room.get_node("Enemies/SoldierLadderTop").queue_free()  # isolate one soldier
+	for other: Node in _room.get_node("Enemies").get_children():  # isolate one soldier
+		if other is ConcordSoldier and other != _soldier:
+			other.queue_free()
 	await _ticks(30)
 
 

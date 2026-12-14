@@ -7,6 +7,7 @@ extends Node
 ##
 ## Output:
 ##   captures/test_room.png            full view of the test room
+##   captures/level_section_N.png      the later sections of the level
 ##   captures/anim_<name>.png          every frame, top row facing right, bottom row facing left
 ##   captures/kaia_contact_sheet.png   all animation strips stacked
 ##   captures/menu_<locale>.png, captures/settings_<locale>.png
@@ -15,6 +16,7 @@ extends Node
 ## mirror error between facing right and left. Exit code 1 if a check fails.
 
 const OUT_DIR: String = "res://captures"
+const SECTION_XS: Array[float] = [5000.0, 7600.0, 10500.0]
 const ROOM: String = "res://scenes/levels/test_room.tscn"
 const MENU: String = "res://scenes/ui/main_menu.tscn"
 const SETTINGS_MENU: String = "res://scenes/ui/settings_menu.tscn"
@@ -124,6 +126,15 @@ func _capture_room_and_anims() -> void:
 	camera.position_smoothing_enabled = false
 	await _frames(30)  # let her land and settle
 	_save(_grab(), "test_room")
+	for i: int in SECTION_XS.size():  # the rest of the level, one shot per section
+		kaia.global_position = Vector2(SECTION_XS[i], 899.0)
+		kaia.velocity = Vector2.ZERO
+		camera.reset_smoothing()
+		await _frames(20)
+		_save(_grab(), "level_section_%d" % (i + 1))
+	kaia.global_position = Vector2(300.0, 899.0)
+	camera.reset_smoothing()
+	await _frames(20)
 
 	kaia.set_physics_process(false)
 	kaia.global_position = KAIA_POS

@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PLATFORM_THICKNESS = 24
 SOLID_THICKNESS = 110
-PIECE_ASSETS = ("ruins_platforms",)
+PIECE_ASSETS = ("ruins_platforms", "ruins_platforms_2")
 
 
 def pascal(name: str) -> str:

@@ -265,6 +265,173 @@
           ]
         }
       }
+    },
+    "ruins_platforms_2": {
+      "type": "sprites",
+      "scale": 0.6,
+      "sprites": {
+        "girder_bridge": {
+          "file": "ruins_platforms_2/girder_bridge.png",
+          "size": [
+            417,
+            130
+          ],
+          "walk_top": 3,
+          "walk_span": [
+            6,
+            409
+          ]
+        },
+        "scaffold": {
+          "file": "ruins_platforms_2/scaffold.png",
+          "size": [
+            224,
+            181
+          ],
+          "walk_top": 2,
+          "walk_span": [
+            21,
+            210
+          ]
+        },
+        "balcony": {
+          "file": "ruins_platforms_2/balcony.png",
+          "size": [
+            272,
+            215
+          ],
+          "walk_top": 53,
+          "walk_span": [
+            13,
+            243
+          ]
+        },
+        "catwalk": {
+          "file": "ruins_platforms_2/catwalk.png",
+          "size": [
+            321,
+            144
+          ],
+          "walk_top": 2,
+          "walk_span": [
+            21,
+            299
+          ]
+        },
+        "hanging_slab": {
+          "file": "ruins_platforms_2/hanging_slab.png",
+          "size": [
+            233,
+            203
+          ],
+          "walk_top": 108,
+          "walk_span": [
+            19,
+            231
+          ]
+        },
+        "collapsed_floor": {
+          "file": "ruins_platforms_2/collapsed_floor.png",
+          "size": [
+            388,
+            135
+          ],
+          "walk_top": 28,
+          "walk_span": [
+            75,
+            329
+          ]
+        }
+      }
+    },
+    "ruins_walls_2": {
+      "type": "sprites",
+      "scale": 1.0,
+      "sprites": {
+        "wall_brick": {
+          "file": "ruins_walls_2/wall_brick.png",
+          "size": [
+            516,
+            846
+          ]
+        },
+        "wall_shop": {
+          "file": "ruins_walls_2/wall_shop.png",
+          "size": [
+            518,
+            847
+          ]
+        },
+        "wall_office": {
+          "file": "ruins_walls_2/wall_office.png",
+          "size": [
+            531,
+            846
+          ]
+        }
+      }
+    },
+    "ruins_dressing": {
+      "type": "sprites",
+      "scale": 1.0,
+      "sprites": {
+        "streetlamp": {
+          "file": "ruins_dressing/streetlamp.png",
+          "size": [
+            271,
+            482
+          ]
+        },
+        "car_wreck": {
+          "file": "ruins_dressing/car_wreck.png",
+          "size": [
+            594,
+            200
+          ]
+        },
+        "sandbags": {
+          "file": "ruins_dressing/sandbags.png",
+          "size": [
+            342,
+            159
+          ]
+        },
+        "fallen_pillar": {
+          "file": "ruins_dressing/fallen_pillar.png",
+          "size": [
+            455,
+            150
+          ]
+        },
+        "drum_stack": {
+          "file": "ruins_dressing/drum_stack.png",
+          "size": [
+            247,
+            281
+          ]
+        },
+        "dead_tree": {
+          "file": "ruins_dressing/dead_tree.png",
+          "size": [
+            275,
+            381
+          ]
+        },
+        "checkpoint_gate": {
+          "file": "ruins_dressing/checkpoint_gate.png",
+          "size": [
+            385,
+            169
+          ]
+        },
+        "trash_heap": {
+          "file": "ruins_dressing/trash_heap.png",
+          "size": [
+            356,
+            159
+          ]
+        }
+      }
     }
   }
 }

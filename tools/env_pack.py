@@ -177,7 +177,8 @@ def pack_sprites(src: Path, spec: dict, out: Path, warnings: list[str]) -> dict:
     Figures are read in row order and matched to spec["sprites"]. Every piece is
     scaled by spec["scale"]. A piece with "walk": true also gets its walkable top
     (first row where the middle 60% is solid) and the solid span on that row, so
-    the game can put a collider exactly on the drawn surface. "seamless": "x"
+    the game can put a collider exactly on the drawn surface ("walk_top_min" skips
+    railings or chains above it). A piece may override "scale". "seamless": "x"
     cross-fades the ends so the piece repeats horizontally.
     """
     bgra = chroma_key(cv2.imread(str(src), cv2.IMREAD_COLOR), HARD, SOFT)
@@ -195,15 +196,17 @@ def pack_sprites(src: Path, spec: dict, out: Path, warnings: list[str]) -> dict:
         img = crop_figure(bgra, labels, fig)
         if "x" in it.get("seamless", ""):
             img = wrap_x(img, 0.06)
-        w = max(1, round(img.shape[1] * k))
-        h = max(1, round(img.shape[0] * k))
+        ki = float(it.get("scale", k))  # per-piece override when Gemini/ChatGPT drew it off-scale
+        w = max(1, round(img.shape[1] * ki))
+        h = max(1, round(img.shape[0] * ki))
         img = cv2.resize(img, (w, h), interpolation=cv2.INTER_AREA)
         cv2.imwrite(str(sub / f"{it['name']}.png"), img)
         entry: dict = {"file": f"{spec['name']}/{it['name']}.png", "size": [w, h]}
         if it.get("walk"):
             a = img[:, :, 3] > 128
             cov = a[:, w // 5: 4 * w // 5].mean(axis=1)
-            top = int(np.argmax(cov > 0.6))
+            skip = int(it.get("walk_top_min", 0))  # ignore railings or chains drawn above the surface
+            top = skip + int(np.argmax(cov[skip:] > 0.6))
             row = np.where(a[min(h - 1, top + 6)])[0]
             entry["walk_top"] = top
             entry["walk_span"] = [int(row.min()), int(row.max()) + 1] if len(row) else [0, w]

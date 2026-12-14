@@ -684,6 +684,96 @@
               "name": "oil_drum"
             }
           ]
+        },
+        {
+          "name": "ruins_platforms_2",
+          "type": "sprites",
+          "source": "ruins_platforms_2.png",
+          "scale": 0.6,
+          "sprites": [
+            {
+              "name": "girder_bridge",
+              "walk": true
+            },
+            {
+              "name": "scaffold",
+              "walk": true
+            },
+            {
+              "name": "balcony",
+              "walk": true,
+              "walk_top_min": 50
+            },
+            {
+              "name": "catwalk",
+              "walk": true
+            },
+            {
+              "name": "hanging_slab",
+              "walk": true
+            },
+            {
+              "name": "collapsed_floor",
+              "walk": true
+            }
+          ]
+        },
+        {
+          "name": "ruins_walls_2",
+          "type": "sprites",
+          "source": "ruins_walls_2.png",
+          "scale": 1.0,
+          "sprites": [
+            {
+              "name": "wall_brick"
+            },
+            {
+              "name": "wall_shop"
+            },
+            {
+              "name": "wall_office"
+            }
+          ]
+        },
+        {
+          "name": "ruins_dressing",
+          "type": "sprites",
+          "source": "ruins_dressing.png",
+          "scale": 1.0,
+          "sprites": [
+            {
+              "name": "streetlamp",
+              "scale": 1.15
+            },
+            {
+              "name": "car_wreck",
+              "scale": 1.23
+            },
+            {
+              "name": "sandbags",
+              "scale": 0.8
+            },
+            {
+              "name": "fallen_pillar",
+              "scale": 0.88
+            },
+            {
+              "name": "drum_stack",
+              "scale": 0.83
+            },
+            {
+              "name": "dead_tree",
+              "scale": 0.97
+            },
+            {
+              "name": "checkpoint_gate",
+              "scale": 0.85
+            },
+            {
+              "name": "trash_heap",
+              "scale": 0.75
+            }
+          ]
         }
       ]
     }
