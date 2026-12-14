@@ -169,7 +169,7 @@ centered = false
 flip_h = true
 
 [node name="EdgeLeftTop" type="Sprite2D" parent="Interior"]
-position = Vector2(4582, 14)
+position = Vector2(4582, 18)
 texture = ExtResource("8_interior_wall_edge")
 centered = false
 flip_h = true
@@ -180,7 +180,7 @@ texture = ExtResource("9_interior_wall")
 centered = false
 
 [node name="WallTop0" type="Sprite2D" parent="Interior"]
-position = Vector2(4840, 14)
+position = Vector2(4840, 18)
 texture = ExtResource("9_interior_wall")
 centered = false
 flip_h = true
@@ -192,7 +192,7 @@ centered = false
 flip_h = true
 
 [node name="WallTop1" type="Sprite2D" parent="Interior"]
-position = Vector2(5273, 14)
+position = Vector2(5273, 18)
 texture = ExtResource("9_interior_wall")
 centered = false
 
@@ -213,7 +213,7 @@ centered = false
 flip_h = true
 
 [node name="WallTop3" type="Sprite2D" parent="Interior"]
-position = Vector2(6139, 14)
+position = Vector2(6139, 18)
 texture = ExtResource("9_interior_wall")
 centered = false
 
@@ -223,7 +223,7 @@ texture = ExtResource("10_interior_wall_bricks")
 centered = false
 
 [node name="WallTop4" type="Sprite2D" parent="Interior"]
-position = Vector2(6572, 14)
+position = Vector2(6572, 18)
 texture = ExtResource("9_interior_wall")
 centered = false
 flip_h = true
@@ -314,25 +314,26 @@ position = Vector2(8450, 520)
 position = Vector2(9150, 721)
 
 [node name="Ladder" type="Area2D" parent="." groups=["ladder"]]
-position = Vector2(5160, 570)
+position = Vector2(5106, 570)
 collision_layer = 0
 collision_mask = 2
-z_index = -1
 
 [node name="Shape" type="CollisionShape2D" parent="Ladder"]
 shape = SubResource("Shape_ladder")
 
 [node name="Visual0" type="Sprite2D" parent="Ladder"]
-position = Vector2(0, 197.5)
+position = Vector2(0, -247.5)
 texture = ExtResource("22_interior_ladder")
 
 [node name="Visual1" type="Sprite2D" parent="Ladder"]
-position = Vector2(0, -61.5)
+position = Vector2(0, 11.5)
 texture = ExtResource("22_interior_ladder")
 
 [node name="Visual2" type="Sprite2D" parent="Ladder"]
-position = Vector2(0, -320.5)
+position = Vector2(0, 234)
 texture = ExtResource("22_interior_ladder")
+region_enabled = true
+region_rect = Rect2(0, 0, 139, 192)
 
 [node name="Props" type="Node2D" parent="."]
 

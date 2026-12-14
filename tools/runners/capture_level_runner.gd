@@ -5,7 +5,7 @@ extends Node
 
 const LEVEL: String = "res://scenes/levels/act1/act1_level1.tscn"
 const OUT_DIR: String = "res://captures"
-## Name, Kaia's feet position.
+## Name, Kaia's feet position, and "climb" to show her on the ladder there.
 const SPOTS: Array = [
 	["start", Vector2(300, 899)],
 	["column", Vector2(2350, 899)],
@@ -13,6 +13,7 @@ const SPOTS: Array = [
 	["first_soldier", Vector2(2900, 899)],
 	["checkpoint1", Vector2(4700, 899)],
 	["building_ladder", Vector2(5050, 899)],
+	["building_ladder_climb", Vector2(5106, 520), "climb"],
 	["building_upper", Vector2(5700, 239)],
 	["building_ground", Vector2(6500, 899)],
 	["yard", Vector2(7700, 899)],
@@ -42,6 +43,8 @@ func _run() -> void:
 	for i: int in SPOTS.size():
 		kaia.global_position = SPOTS[i][1]
 		kaia.velocity = Vector2.ZERO
+		kaia.call(&"_set_world_collision", SPOTS[i].size() < 3)
+		kaia.call(&"_enter", Kaia.State.CLIMB if SPOTS[i].size() > 2 else Kaia.State.IDLE)
 		kaia.reset_physics_interpolation()
 		camera.reset_smoothing()
 		await _frames(25)
