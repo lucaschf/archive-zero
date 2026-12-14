@@ -117,7 +117,8 @@ func _build(character: String) -> bool:
 			info[anim_name] = {
 				"offset": Vector2(-pivot.x + min_x, -pivot.y + min_shift),
 				"width": cell.x + span_x,
-				"pivot": pivot_mode,
+				# A feet-pinned cycle with manual corrections moves the feet on purpose.
+				"pivot": "feet+adjust" if pivot_mode == "feet" and (adjust.size() > 0 or adjust_x.size() > 0) else pivot_mode,
 			}
 
 	frames.set_meta(&"anim_info", info)

@@ -192,34 +192,42 @@ region = Rect2(394, 0, 197, 257)
 [sub_resource type="AtlasTexture" id="run_run_v2_00"]
 atlas = ExtResource("9_0mqli")
 region = Rect2(0, 0, 180, 235)
+margin = Rect2(0, 18, 8, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v2_01"]
 atlas = ExtResource("9_0mqli")
 region = Rect2(180, 0, 180, 235)
+margin = Rect2(7, 6, 8, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v2_02"]
 atlas = ExtResource("9_0mqli")
 region = Rect2(360, 0, 180, 235)
+margin = Rect2(4, 18, 8, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v2_03"]
 atlas = ExtResource("9_0mqli")
 region = Rect2(540, 0, 180, 235)
+margin = Rect2(6, 0, 8, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v2_04"]
 atlas = ExtResource("9_0mqli")
 region = Rect2(720, 0, 180, 235)
+margin = Rect2(4, 18, 8, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v2_05"]
 atlas = ExtResource("9_0mqli")
 region = Rect2(900, 0, 180, 235)
+margin = Rect2(5, 8, 8, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v2_06"]
 atlas = ExtResource("9_0mqli")
 region = Rect2(1080, 0, 180, 235)
+margin = Rect2(8, 18, 8, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v2_07"]
 atlas = ExtResource("9_0mqli")
 region = Rect2(1260, 0, 180, 235)
+margin = Rect2(7, 0, 8, 18)
 
 [sub_resource type="AtlasTexture" id="shoot_crouch_shoot_00"]
 atlas = ExtResource("10_bf1uq")
@@ -629,9 +637,9 @@ metadata/anim_info = {
 "width": 197.0
 },
 &"run": {
-"offset": Vector2(-103, -227),
-"pivot": "feet",
-"width": 180.0
+"offset": Vector2(-108, -245),
+"pivot": "feet+adjust",
+"width": 188.0
 },
 &"shoot_crouch": {
 "offset": Vector2(-77, -241),
