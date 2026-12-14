@@ -7,7 +7,7 @@
 size = Vector2(70, 236)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_crouch"]
-size = Vector2(80, 180)
+size = Vector2(80, 150)
 
 [node name="Kaia" type="CharacterBody2D" groups=["player"]]
 collision_layer = 2
@@ -25,7 +25,7 @@ position = Vector2(0, -118)
 shape = SubResource("RectangleShape2D_stand")
 
 [node name="CrouchShape" type="CollisionShape2D" parent="."]
-position = Vector2(0, -90)
+position = Vector2(0, -75)
 shape = SubResource("RectangleShape2D_crouch")
 disabled = true
 

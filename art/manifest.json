@@ -142,7 +142,9 @@
           ]
         },
         {
-          "source": "kaia_sneak.png",
+          "source": "kaia_crouch.png",
+          "head_ratio": 3.9,
+          "notes": "scarf touches the hair in the crouch, so the head ruler reads big; head_ratio corrects the scale",
           "expected": 7,
           "status": "ok",
           "animations": [

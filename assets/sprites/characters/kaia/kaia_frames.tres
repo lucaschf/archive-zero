@@ -1,6 +1,6 @@
 [gd_resource type="SpriteFrames" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_sneak/kaia_sneak_sheet.png" id="1_l363f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_crouch/kaia_crouch_sheet.png" id="1_l363f"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_hurt_death/kaia_hurt_death_sheet.png" id="2_5lhck"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_idle/kaia_idle_sheet.png" id="3_lrdmr"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_jump/kaia_jump_sheet.png" id="4_80c7p"]
@@ -12,33 +12,33 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_takedown/kaia_takedown_sheet.png" id="10_0mqli"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_wall_cover/kaia_wall_cover_sheet.png" id="11_bf1uq"]
 
-[sub_resource type="AtlasTexture" id="crouch_idle_sneak_00"]
+[sub_resource type="AtlasTexture" id="crouch_idle_crouch_00"]
 atlas = ExtResource("1_l363f")
-region = Rect2(0, 0, 150, 237)
+region = Rect2(0, 0, 153, 165)
 
-[sub_resource type="AtlasTexture" id="crouch_walk_sneak_00"]
+[sub_resource type="AtlasTexture" id="crouch_walk_crouch_00"]
 atlas = ExtResource("1_l363f")
-region = Rect2(150, 0, 150, 237)
+region = Rect2(153, 0, 153, 165)
 
-[sub_resource type="AtlasTexture" id="crouch_walk_sneak_01"]
+[sub_resource type="AtlasTexture" id="crouch_walk_crouch_01"]
 atlas = ExtResource("1_l363f")
-region = Rect2(300, 0, 150, 237)
+region = Rect2(306, 0, 153, 165)
 
-[sub_resource type="AtlasTexture" id="crouch_walk_sneak_02"]
+[sub_resource type="AtlasTexture" id="crouch_walk_crouch_02"]
 atlas = ExtResource("1_l363f")
-region = Rect2(450, 0, 150, 237)
+region = Rect2(459, 0, 153, 165)
 
-[sub_resource type="AtlasTexture" id="crouch_walk_sneak_03"]
+[sub_resource type="AtlasTexture" id="crouch_walk_crouch_03"]
 atlas = ExtResource("1_l363f")
-region = Rect2(600, 0, 150, 237)
+region = Rect2(612, 0, 153, 165)
 
-[sub_resource type="AtlasTexture" id="crouch_walk_sneak_04"]
+[sub_resource type="AtlasTexture" id="crouch_walk_crouch_04"]
 atlas = ExtResource("1_l363f")
-region = Rect2(750, 0, 150, 237)
+region = Rect2(765, 0, 153, 165)
 
-[sub_resource type="AtlasTexture" id="crouch_walk_sneak_05"]
+[sub_resource type="AtlasTexture" id="crouch_walk_crouch_05"]
 atlas = ExtResource("1_l363f")
-region = Rect2(900, 0, 150, 237)
+region = Rect2(918, 0, 153, 165)
 
 [sub_resource type="AtlasTexture" id="death_hurt_death_00"]
 atlas = ExtResource("2_5lhck")
@@ -256,7 +256,7 @@ region = Rect2(139, 0, 139, 275)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("crouch_idle_sneak_00")
+"texture": SubResource("crouch_idle_crouch_00")
 }],
 "loop": 1,
 "name": &"crouch_idle",
@@ -264,22 +264,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("crouch_walk_sneak_00")
+"texture": SubResource("crouch_walk_crouch_00")
 }, {
 "duration": 1.0,
-"texture": SubResource("crouch_walk_sneak_01")
+"texture": SubResource("crouch_walk_crouch_01")
 }, {
 "duration": 1.0,
-"texture": SubResource("crouch_walk_sneak_02")
+"texture": SubResource("crouch_walk_crouch_02")
 }, {
 "duration": 1.0,
-"texture": SubResource("crouch_walk_sneak_03")
+"texture": SubResource("crouch_walk_crouch_03")
 }, {
 "duration": 1.0,
-"texture": SubResource("crouch_walk_sneak_04")
+"texture": SubResource("crouch_walk_crouch_04")
 }, {
 "duration": 1.0,
-"texture": SubResource("crouch_walk_sneak_05")
+"texture": SubResource("crouch_walk_crouch_05")
 }],
 "loop": 1,
 "name": &"crouch_walk",
@@ -525,14 +525,14 @@ animations = [{
 }]
 metadata/anim_info = {
 &"crouch_idle": {
-"offset": Vector2(-70, -229),
+"offset": Vector2(-79, -157),
 "pivot": "feet",
-"width": 150.0
+"width": 153.0
 },
 &"crouch_walk": {
-"offset": Vector2(-70, -229),
+"offset": Vector2(-79, -157),
 "pivot": "feet",
-"width": 150.0
+"width": 153.0
 },
 &"death": {
 "offset": Vector2(-124, -243),

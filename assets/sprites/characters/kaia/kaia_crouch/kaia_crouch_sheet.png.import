@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0nnqpkgavtyq"
-path="res://.godot/imported/kaia_sneak_sheet.png-4d566cc8452efe0facb80344db264a7e.ctex"
+uid="uid://o0w84g7bwmlx"
+path="res://.godot/imported/kaia_crouch_sheet.png-914d91f2ab606f4f37d25e1095382e82.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/characters/kaia/kaia_sneak/kaia_sneak_sheet.png"
-dest_files=["res://.godot/imported/kaia_sneak_sheet.png-4d566cc8452efe0facb80344db264a7e.ctex"]
+source_file="res://assets/sprites/characters/kaia/kaia_crouch/kaia_crouch_sheet.png"
+dest_files=["res://.godot/imported/kaia_crouch_sheet.png-914d91f2ab606f4f37d25e1095382e82.ctex"]
 
 [params]
 

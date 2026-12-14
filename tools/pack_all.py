@@ -40,7 +40,10 @@ def main() -> int:
             out = ROOT / spec["output_dir"] / name
             meta = pack(str(ROOT / spec["source_dir"] / sheet["source"]), name, str(out),
                         height=opt["height"], scale_by=opt["scale_by"], anchor=opt["anchor"],
-                        fps=opt["fps"], expected=sheet.get("expected"))
+                        fps=opt["fps"], expected=sheet.get("expected"),
+                        # Per-sheet override when the head ruler is fooled (e.g. a crouch where
+                        # the scarf touches the hair and the "head" reads too big).
+                        head_ratio=float(sheet.get("head_ratio", 4.9)))
             for anim in sheet["animations"]:
                 bad = [i for i in anim["frames"] if i >= meta["frame_count"]]
                 if bad:

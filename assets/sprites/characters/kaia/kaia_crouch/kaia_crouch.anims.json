@@ -1,23 +1,23 @@
 {
   "character": "kaia",
-  "sheet": "kaia_sneak_sheet.png",
+  "sheet": "kaia_crouch_sheet.png",
   "frame_size": [
-    150,
-    237
+    153,
+    165
   ],
   "pivot": {
-    "x": 70,
-    "y": 229,
+    "x": 79,
+    "y": 157,
     "note": "y is the feet baseline"
   },
   "src_bottom": [
-    373.94,
-    373.94,
-    374.26,
-    374.26,
-    374.26,
-    373.62,
-    373.94
+    248.36,
+    247.89,
+    248.82,
+    248.82,
+    247.89,
+    248.36,
+    248.82
   ],
   "status": "ok",
   "animations": [

@@ -1,0 +1,76 @@
+{
+  "name": "kaia_crouch",
+  "source": "kaia_crouch.png",
+  "frame_size": [
+    153,
+    165
+  ],
+  "frame_count": 7,
+  "pivot": {
+    "x": 79,
+    "y": 157,
+    "note": "y is the feet baseline"
+  },
+  "scale_from_source": 0.46422,
+  "fps": 10,
+  "facing": "right",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 153,
+      "h": 165,
+      "src_bottom": 248.36
+    },
+    {
+      "index": 1,
+      "x": 153,
+      "y": 0,
+      "w": 153,
+      "h": 165,
+      "src_bottom": 247.89
+    },
+    {
+      "index": 2,
+      "x": 306,
+      "y": 0,
+      "w": 153,
+      "h": 165,
+      "src_bottom": 248.82
+    },
+    {
+      "index": 3,
+      "x": 459,
+      "y": 0,
+      "w": 153,
+      "h": 165,
+      "src_bottom": 248.82
+    },
+    {
+      "index": 4,
+      "x": 612,
+      "y": 0,
+      "w": 153,
+      "h": 165,
+      "src_bottom": 247.89
+    },
+    {
+      "index": 5,
+      "x": 765,
+      "y": 0,
+      "w": 153,
+      "h": 165,
+      "src_bottom": 248.36
+    },
+    {
+      "index": 6,
+      "x": 918,
+      "y": 0,
+      "w": 153,
+      "h": 165,
+      "src_bottom": 248.82
+    }
+  ],
+  "warnings": []
+}
