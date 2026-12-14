@@ -74,6 +74,8 @@ const GRENADE_THROW: AudioStream = preload("res://assets/audio/sfx/grenade_throw
 ## grenade_aim pulls the pin and holds the wind-up; grenade_throw swings through.
 const AIM_ANIM: StringName = &"grenade_aim"
 const THROW_ANIM: StringName = &"grenade_throw"
+const AIM_CROUCH_ANIM: StringName = &"grenade_aim_crouch"
+const THROW_CROUCH_ANIM: StringName = &"grenade_throw_crouch"
 ## jump_air frames: rising, apex, falling.
 const AIR_APEX_SPEED: float = 300.0
 
@@ -655,11 +657,11 @@ func _enter(new_state: State, anim_override: StringName = &"") -> void:
 		sprite.pause()
 
 
-## Standing: the throw sheet (aim stops on its last frame, the wind-up, while the meter
-## fills). Crouched there is no throw art yet: she keeps her crouch pose.
+## The throw sheets: aim pulls the pin and stops on the wind-up while the meter fills,
+## then the throw swings through. Crouched aims use the crouch versions.
 func _play_grenade_anim(s: State) -> void:
 	if _aim_crouched:
-		play_animation(&"crouch_idle")
+		play_animation(AIM_CROUCH_ANIM if s == State.AIM else THROW_CROUCH_ANIM)
 	else:
 		play_animation(AIM_ANIM if s == State.AIM else THROW_ANIM)
 

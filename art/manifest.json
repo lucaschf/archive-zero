@@ -449,6 +449,33 @@
               "loop": false
             }
           ]
+        },
+        {
+          "source": "kaia_grenade_throw_crouch.jpg",
+          "expected": 5,
+          "status": "ok",
+          "notes": "Gemini: crouched pin pull, wind-up, swing, release, back to crouch. grenade_aim_crouch holds the wind-up while the meter fills.",
+          "animations": [
+            {
+              "name": "grenade_aim_crouch",
+              "frames": [
+                0,
+                1
+              ],
+              "fps": 8,
+              "loop": false
+            },
+            {
+              "name": "grenade_throw_crouch",
+              "frames": [
+                2,
+                3,
+                4
+              ],
+              "fps": 12,
+              "loop": false
+            }
+          ]
         }
       ]
     },
