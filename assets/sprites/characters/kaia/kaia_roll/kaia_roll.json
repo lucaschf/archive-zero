@@ -1,0 +1,68 @@
+{
+  "name": "kaia_roll",
+  "source": "kaia_roll.jpg",
+  "frame_size": [
+    173,
+    176
+  ],
+  "frame_count": 6,
+  "pivot": {
+    "x": 72,
+    "y": 168,
+    "note": "y is the feet baseline"
+  },
+  "scale_from_source": 0.29466,
+  "fps": 10,
+  "facing": "right",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 173,
+      "h": 176,
+      "src_bottom": 272.85
+    },
+    {
+      "index": 1,
+      "x": 173,
+      "y": 0,
+      "w": 173,
+      "h": 176,
+      "src_bottom": 274.03
+    },
+    {
+      "index": 2,
+      "x": 346,
+      "y": 0,
+      "w": 173,
+      "h": 176,
+      "src_bottom": 274.62
+    },
+    {
+      "index": 3,
+      "x": 519,
+      "y": 0,
+      "w": 173,
+      "h": 176,
+      "src_bottom": 273.74
+    },
+    {
+      "index": 4,
+      "x": 692,
+      "y": 0,
+      "w": 173,
+      "h": 176,
+      "src_bottom": 274.62
+    },
+    {
+      "index": 5,
+      "x": 865,
+      "y": 0,
+      "w": 173,
+      "h": 176,
+      "src_bottom": 273.74
+    }
+  ],
+  "warnings": []
+}

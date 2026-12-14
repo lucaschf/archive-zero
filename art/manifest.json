@@ -397,6 +397,30 @@
               "loop": false
             }
           ]
+        },
+        {
+          "source": "kaia_roll.jpg",
+          "expected": 6,
+          "scale_by": "max",
+          "height": 160,
+          "anchor": "feet",
+          "status": "ok",
+          "notes": "dodge roll; scale_by max on the tallest frame (6, ready crouch with the ponytail up) so the head matches the idle size",
+          "animations": [
+            {
+              "name": "roll",
+              "frames": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "fps": 12,
+              "loop": false
+            }
+          ]
         }
       ]
     },

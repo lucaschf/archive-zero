@@ -20,6 +20,7 @@ DLG_KAIA_FIRST_CONTACT_01,"Who is this? Halden was evacuated six years ago.","Qu
 MENU_BACK,Back,Voltar
 HUD_HEALTH,Health,Vida
 TOUCH_JUMP,Jump,Pular
+TOUCH_ROLL,Roll,Rolar
 TOUCH_PUNCH,Punch,Soco
 TOUCH_KICK,Kick,Chute
 TOUCH_SHOOT,Shoot,Atirar
@@ -67,6 +68,8 @@ ACT1_LEVEL3_TITLE,"Halden, Freight Yard","Halden, Pátio de Cargas"
 BOSS_HAULER,The Hauler,O Carregador
 ACT1_L3_HINT_CRANE,"Its armour stops bullets. {shoot} a crane's winch to drop its container on it.","A blindagem para as balas. {shoot} no guincho de um guindaste para derrubar o contêiner em cima dele."
 ACT1_L3_HINT_CORE,"When its chest opens, hit the core with {punch}.","Quando o peito abrir, acerte o núcleo com {punch}."
+ACT1_L3_HINT_ROLL,"{roll} to roll: you slip under attacks while rolling.","{roll} para rolar: rolando você escapa dos ataques."
+ACT1_L3_HINT_TOWER,"Lure its charge into a crane tower, then roll away.","Atraia a investida dele contra a torre de um guindaste e role para longe."
 DLG_ECHO_YARD_01,"The freight yard is ahead. Concord patrols, and something big moving between the containers.","O pátio de cargas fica logo à frente. Patrulhas da Concordata, e algo grande andando entre os contêineres."
 DLG_KAIA_YARD_01,Something big?,Algo grande?
 DLG_ECHO_YARD_02,Big enough that the soldiers stay out of its way.,Grande o bastante para os soldados saírem do caminho dele.
