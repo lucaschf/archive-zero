@@ -131,6 +131,13 @@ radius = 70.0
 label_key = "TOUCH_INTERACT"
 icon = ExtResource("4_use")
 
+[node name="Grenade" type="Node2D" parent="Root/Right"]
+position = Vector2(-595, -400)
+script = ExtResource("2_tb")
+action = &"grenade"
+radius = 62.0
+label_key = "TOUCH_GRENADE"
+
 [node name="Pause" type="Node2D" parent="Root/TopRight"]
 position = Vector2(-90, 90)
 script = ExtResource("2_tb")

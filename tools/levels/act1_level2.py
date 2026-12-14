@@ -95,6 +95,7 @@ lv.props([("Slide", DRESS + "slide", 330, 306), ("Swings", DRESS + "swing_set", 
 
 lv.pickups("ammo", [("Ammo1", 2350, 560), ("Ammo2", 7300, GROUND), ("Ammo3", 10850, 520)])
 lv.pickups("medkit", [("Medkit1", 5450, 430), ("Medkit2", 8460, UPPER)])
+lv.pickups("grenade", [("Grenade1", 2250, GROUND), ("Grenade2", 9800, GROUND)])
 
 lv.soldiers([("SoldierPairA", 2850, GROUND, 160, 1), ("SoldierPairB", 3400, GROUND, 120, -1),
              ("SoldierNest", 4700, GROUND, 0, -1), ("SoldierRoof", 4950, 400, 110, 1),

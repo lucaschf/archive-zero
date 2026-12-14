@@ -110,6 +110,7 @@ $G --headless --path . --script res://tools/build_spriteframes.gd        # <char
 .venv/Scripts/python tools/vfx_pack.py                                  # VFX sheets (manifest "vfx") -> assets/vfx/<item>.png
 .venv/Scripts/python tools/radio_sfx.py                                 # synthesized radio SFX -> art/source/audio/radio + assets/audio/sfx
 .venv/Scripts/python tools/pickup_sfx.py                                # synthesized ammo/medkit pickup SFX -> art/source/audio/sfx + assets/audio/sfx
+.venv/Scripts/python tools/grenade_sfx.py                               # synthesized grenade SFX (pin, throw, bounce, explosion, pickup) -> assets/audio/sfx
 .venv/Scripts/python tools/boss_sfx.py                                  # synthesized Hauler fight SFX (container crash, slam, steps, ricochet, core hit) -> assets/audio/sfx
 .venv/Scripts/python tools/music_synth.py                               # synthesized music (intro theme, Act I ambient) -> assets/audio/music
 $G --headless --path . --script res://tools/build_tileset.gd             # <env>_tileset.tres with collision (deterministic)
@@ -119,9 +120,10 @@ $G --headless --path . --export-debug "Android" build/android/ArchiveZero.apk   
 $G --headless --path . --script res://tools/test_kaia.gd                 # state machine test, exit 1 on failure
 $G --headless --path . --script res://tools/test_soldier.gd              # soldier AI test (patrol, alarm, takedown...)
 $G --headless --path . --script res://tools/test_level.gd                # Act I level 1: route, pickups, checkpoints, respawn, exit
+$G --headless --path . --script res://tools/test_grenade.gd              # grenades: aim, meter, range, throw, blast, noise, pickup, carry-over
 $G --headless --path . --script res://tools/test_boss.gd                 # Act I level 3 and the Hauler fight (cranes, core, phases, win)
 $G --path . --script res://tools/capture.gd --position -4000,0 --resolution 1920x1080   # captures + metrics
-$G --path . --script res://tools/capture_level.gd --position -4000,0 --resolution 1920x1080   # screenshots along Act I levels 1-3 and the Hauler fight (`-- 3` = level 3 only)
+$G --path . --script res://tools/capture_level.gd --position -4000,0 --resolution 1920x1080   # screenshots along Act I levels 1-3 and the Hauler fight (`-- 3` = level 3 only, `-- grenade` = grenade throw)
 $G --headless --path . --script res://tools/setup_input_map.gd           # rewrite input actions in project.godot
 ```
 
@@ -132,6 +134,6 @@ The capture tool cannot run with `--headless` (the dummy renderer draws nothing)
 
 ## Game rules already decided
 
-- Ammo-limited pistol; unlimited melee with the mechanical arm.
+- Ammo-limited pistol; unlimited melee with the mechanical arm; up to 3 grenades (hold to aim, release to throw; see `docs/game_plan.md`).
 - Hybrid stealth: if a soldier sees Kaia he enters combat and, unless taken down within ~5 s, raises the alarm and calls reinforcements. Breaking line of sight -> enemy searches, then returns to patrol. Silent takedown from behind.
 - Story delivered through radio dialogue with portraits, terminals/logs, wall graffiti, and 6 still illustrations between acts. No new animations just for story.

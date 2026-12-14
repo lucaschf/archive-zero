@@ -2,8 +2,9 @@ class_name HudStatus
 extends Control
 ## Top-left status block: Kaia's portrait in a riveted frame, the health bar
 ## (one cell per hit point) and the ammo bar (one round per bullet in the
-## magazine, plus the count). All art comes from assets/ui; the only text is
-## the two translated captions and the number.
+## magazine, plus the count), and one slot per grenade Kaia can carry. All art comes
+## from assets/ui (the grenade icon is drawn in code until grenade_icon.png exists);
+## the only text is the translated captions and the number.
 
 ## Portrait sheet: one 243x272 cell per expression (0 neutral, 1 tense). The single
 ## frames/ PNGs are left out of exported builds, so read the sheet instead.
@@ -24,6 +25,10 @@ const ROUND_EMPTY: Texture2D = preload("res://assets/ui/round_empty.png")
 const PORTRAIT_WINDOW: Rect2 = Rect2(24, 24, 156, 157)
 const HEALTH_WINDOW: Rect2 = Rect2(109, 47, 300, 28)
 const AMMO_WINDOW: Rect2 = Rect2(140, 56, 250, 48)
+const GRENADE_ICON_PATH: String = "res://assets/ui/grenade_icon.png"
+const GRENADE_SIZE: float = 40.0
+const GRENADE_BODY: Color = Color(0.45, 0.48, 0.32)
+const GRENADE_EMPTY: Color = Color(0.2, 0.18, 0.16, 0.6)
 
 const PORTRAIT_SIZE: float = 170.0
 const BAR_SCALE: float = 0.85
@@ -36,6 +41,14 @@ var health: int = 5
 var max_health: int = 5
 var ammo: int = 12
 var max_ammo: int = 12
+var grenades: int = 0
+var max_grenades: int = 3
+var _grenade_icon: Texture2D = null
+
+
+func _ready() -> void:
+	if ResourceLoader.exists(GRENADE_ICON_PATH):
+		_grenade_icon = load(GRENADE_ICON_PATH)
 
 
 func set_health(value: int, maximum: int) -> void:
@@ -47,6 +60,12 @@ func set_health(value: int, maximum: int) -> void:
 func set_ammo(value: int, maximum: int) -> void:
 	ammo = value
 	max_ammo = maximum
+	queue_redraw()
+
+
+func set_grenades(value: int, maximum: int) -> void:
+	grenades = value
+	max_grenades = maximum
 	queue_redraw()
 
 
@@ -62,6 +81,7 @@ func _draw() -> void:
 	var ammo_origin: Vector2 = Vector2(bars_x, HEALTH_FRAME.get_height() * BAR_SCALE - 6.0)
 	_draw_health(health_origin)
 	_draw_ammo(ammo_origin)
+	_draw_grenades(ammo_origin + Vector2(AMMO_WINDOW.position.x * BAR_SCALE, AMMO_FRAME.get_height() * BAR_SCALE + 6.0))
 
 
 func _draw_portrait(at: Vector2) -> void:
@@ -106,6 +126,25 @@ func _draw_ammo(at: Vector2) -> void:
 	var right: Vector2 = at + Vector2(AMMO_FRAME.get_width() * BAR_SCALE + 10.0, window.get_center().y - at.y + size * 0.35)
 	draw_string_outline(font, right, count, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 8, OUTLINE)
 	draw_string(font, right, count, HORIZONTAL_ALIGNMENT_LEFT, -1, size, TEXT)
+
+
+## One slot per grenade she can carry: full ones bright, the rest dim.
+func _draw_grenades(at: Vector2) -> void:
+	_caption(tr("HUD_GRENADES"), at + Vector2(0.0, 14.0))
+	var y: float = at.y + 24.0
+	for i: int in max_grenades:
+		var box: Rect2 = Rect2(Vector2(at.x + i * (GRENADE_SIZE + 10.0), y), Vector2(GRENADE_SIZE, GRENADE_SIZE))
+		var full: bool = i < grenades
+		if _grenade_icon:
+			draw_texture_rect(_grenade_icon, box, false, Color.WHITE if full else Color(0.3, 0.3, 0.3, 0.6))
+			continue
+		var c: Vector2 = box.get_center() + Vector2(0.0, 3.0)
+		var r: float = GRENADE_SIZE * 0.36
+		draw_line(c + Vector2(-r * 0.2, -r), c + Vector2(r * 0.6, -r * 1.5), OUTLINE, 6.0)
+		draw_circle(c, r + 3.0, OUTLINE)
+		draw_circle(c, r, GRENADE_BODY if full else GRENADE_EMPTY)
+		if full:
+			draw_circle(c + Vector2(-r * 0.35, -r * 0.35), r * 0.25, Color(1.0, 1.0, 1.0, 0.25))
 
 
 func _window(at: Vector2, window: Rect2) -> Rect2:

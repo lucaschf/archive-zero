@@ -15,5 +15,5 @@ func _ready() -> void:
 
 
 func _on_new_game() -> void:
-	Level.clear_progress()
+	Level.new_game()
 	get_tree().change_scene_to_file(NEW_GAME_SCENE)
