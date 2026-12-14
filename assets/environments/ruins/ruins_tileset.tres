@@ -26,10 +26,18 @@ texture_region_size = Vector2i(128, 128)
 3:1/0 = 0
 3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, -40, -64, -40)
 3:1/0/physics_layer_0/polygon_0/one_way = true
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
 
 [resource]
 tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_fcvcd")
-metadata/tile_names = PackedStringArray("ground_top=0,0", "ground_fill=1,0", "wall=2,0", "wall_broken=3,0", "slab_left=0,1", "slab_mid=1,1", "slab_right=2,1", "girder=3,1")
+metadata/tile_names = PackedStringArray("ground_top=0,0", "ground_fill=1,0", "wall=2,0", "wall_broken=3,0", "slab_left=0,1", "slab_mid=1,1", "slab_right=2,1", "girder=3,1", "ground_top_v_crack=0,2", "ground_top_v_stripe=1,2", "ground_top_v_manhole=2,2", "ground_top_v_rebar=3,2")

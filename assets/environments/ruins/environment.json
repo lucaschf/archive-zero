@@ -6,7 +6,7 @@
       "file": "ruins_tiles.png",
       "tile_size": 128,
       "columns": 4,
-      "rows": 2,
+      "rows": 3,
       "tiles": [
         {
           "name": "ground_top",
@@ -87,6 +87,46 @@
           "kind": "platform",
           "seam_x": 10.4,
           "seam_y": 31.0
+        },
+        {
+          "name": "ground_top_v_crack",
+          "cell": [
+            0,
+            2
+          ],
+          "kind": "opaque",
+          "seam_x": 19.6,
+          "seam_y": 73.8
+        },
+        {
+          "name": "ground_top_v_stripe",
+          "cell": [
+            1,
+            2
+          ],
+          "kind": "opaque",
+          "seam_x": 21.2,
+          "seam_y": 73.9
+        },
+        {
+          "name": "ground_top_v_manhole",
+          "cell": [
+            2,
+            2
+          ],
+          "kind": "opaque",
+          "seam_x": 19.7,
+          "seam_y": 74.7
+        },
+        {
+          "name": "ground_top_v_rebar",
+          "cell": [
+            3,
+            2
+          ],
+          "kind": "opaque",
+          "seam_x": 20.1,
+          "seam_y": 73.4
         }
       ]
     },

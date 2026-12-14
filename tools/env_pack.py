@@ -65,22 +65,44 @@ def preview(img: np.ndarray, path: Path, repeat: int = 2) -> None:
     cv2.imwrite(str(path), (tiled[:, :, :3] * a + bg * (1 - a)).astype(np.uint8))
 
 
-def pack_tiles(src: Path, spec: dict, out: Path, warnings: list[str]) -> dict:
-    bgra = chroma_key(cv2.imread(str(src), cv2.IMREAD_COLOR), HARD, SOFT)
+def _sheet_figures(path: Path) -> tuple[np.ndarray, list]:
+    bgra = chroma_key(cv2.imread(str(path), cv2.IMREAD_COLOR), HARD, SOFT)
     _, figs = find_figures(bgra[:, :, 3], 0.15, 40)
-    figs = order_rows(figs)
+    return bgra, order_rows(figs)
+
+
+def pack_tiles(src: Path, spec: dict, out: Path, warnings: list[str]) -> dict:
+    """Tiles come from the main sheet in order; a tile with "source" comes from that
+    extra sheet instead (in order within it), e.g. a sheet of ground variations."""
     tiles_spec: list[dict] = spec["tiles"]
-    if len(figs) != len(tiles_spec):
-        warnings.append(f"{spec['name']}: expected {len(tiles_spec)} tiles, found {len(figs)}")
+    sheets: dict[str, tuple[np.ndarray, list]] = {}
+    by_source: dict[str, list[int]] = {}
+    for i, ts in enumerate(tiles_spec):
+        by_source.setdefault(ts.get("source", spec["source"]), []).append(i)
+    picks: dict[int, tuple[str, list]] = {}
+    for name, idxs in by_source.items():
+        sheets[name] = _sheet_figures(src.parent / name)
+        figs = sheets[name][1]
+        if len(figs) != len(idxs):
+            warnings.append(f"{spec['name']}/{name}: expected {len(idxs)} tiles, found {len(figs)}")
+        for i, fig in zip(idxs, figs):
+            picks[i] = (name, fig)
     size = int(spec["tile_size"])
     cols = int(spec["columns"])
     rows = (len(tiles_spec) + cols - 1) // cols
     atlas = np.zeros((rows * size, cols * size, 4), np.uint8)
     report = []
-    # Source size of one tile square, from the tiles that fill their square.
-    full = [f[2] for f, ts in zip(figs, tiles_spec) if ts.get("kind", "opaque") == "opaque"]
-    src_tile = float(np.median(full)) if full else float(max(f[2] for f in figs))
-    for i, (fig, ts) in enumerate(zip(figs, tiles_spec)):
+    by_name: dict[str, np.ndarray] = {}
+    # Source size of one tile square per sheet, from the tiles that fill their square.
+    src_tile: dict[str, float] = {}
+    for name, (_, figs) in sheets.items():
+        full = [picks[i][1][2] for i in by_source[name] if i in picks and tiles_spec[i].get("kind", "opaque") == "opaque"]
+        src_tile[name] = float(np.median(full)) if full else float(max(f[2] for f in figs))
+    for i, ts in enumerate(tiles_spec):
+        if i not in picks:
+            continue
+        name, fig = picks[i]
+        bgra = sheets[name][0]
         x, y, w, h = fig[:4]
         inset = max(2, int(min(w, h) * 0.01))  # drop the keyed fringe on the border
         crop = bgra[y + inset:y + h - inset, x + inset:x + w - inset].copy()
@@ -106,7 +128,7 @@ def pack_tiles(src: Path, spec: dict, out: Path, warnings: list[str]) -> dict:
             crop = wrap_y(crop, 0.12)
         if kind == "platform":
             # Same scale as the full tiles, top-aligned; ends hug the side facing the middle.
-            k = size / src_tile
+            k = size / src_tile[name]
             pw = min(size, max(1, round(crop.shape[1] * k)))
             if "x" in seam:
                 pw = size  # repeating piece: fill the width exactly
@@ -118,6 +140,18 @@ def pack_tiles(src: Path, spec: dict, out: Path, warnings: list[str]) -> dict:
             tile[:ph, x0:x0 + pw] = piece
         else:
             tile = cv2.resize(crop, (size, size), interpolation=cv2.INTER_AREA)
+        base_name = ts.get("edge_match")
+        if base_name:
+            # Variation: fade the left/right bands into the base tile so it can sit next
+            # to the base or any other variation without a seam.
+            base = by_name[base_name].astype(np.float32)
+            band = max(4, size // 8)
+            t = np.linspace(0.0, 1.0, band, dtype=np.float32)[None, :, None]
+            f = tile.astype(np.float32)
+            f[:, :band] = base[:, :band] * (1 - t) + f[:, :band] * t
+            f[:, -band:] = base[:, -band:] * t[:, ::-1] + f[:, -band:] * (1 - t[:, ::-1])
+            tile = np.clip(f + 0.5, 0, 255).astype(np.uint8)
+        by_name[ts["name"]] = tile
         r, c = divmod(i, cols)
         atlas[r * size:(r + 1) * size, c * size:(c + 1) * size] = tile
         ex, ey = seam_error(tile)

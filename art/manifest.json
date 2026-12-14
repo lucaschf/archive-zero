@@ -577,6 +577,34 @@
               "name": "girder",
               "kind": "platform",
               "seamless": "x"
+            },
+            {
+              "name": "ground_top_v_crack",
+              "kind": "opaque",
+              "source": "ruins_ground_variants.jpg",
+              "seamless": "",
+              "edge_match": "ground_top"
+            },
+            {
+              "name": "ground_top_v_stripe",
+              "kind": "opaque",
+              "source": "ruins_ground_variants.jpg",
+              "seamless": "",
+              "edge_match": "ground_top"
+            },
+            {
+              "name": "ground_top_v_manhole",
+              "kind": "opaque",
+              "source": "ruins_ground_variants.jpg",
+              "seamless": "",
+              "edge_match": "ground_top"
+            },
+            {
+              "name": "ground_top_v_rebar",
+              "kind": "opaque",
+              "source": "ruins_ground_variants.jpg",
+              "seamless": "",
+              "edge_match": "ground_top"
             }
           ]
         },
