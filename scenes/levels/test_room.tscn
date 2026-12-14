@@ -1,6 +1,6 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://scripts/ui/hud_status.gd" id="hud_status"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="11_hud"]
 [ext_resource type="Script" path="res://scripts/levels/test_room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="10_touch"]
 [ext_resource type="PackedScene" path="res://scenes/levels/ruins_background.tscn" id="1_anjkr"]
@@ -496,46 +496,7 @@ process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0
 
-[node name="Hud" type="CanvasLayer" parent="." unique_id=1649191464]
-
-[node name="Status" type="Control" parent="Hud"]
-mouse_filter = 2
-offset_left = 30.0
-offset_top = 24.0
-offset_right = 700.0
-offset_bottom = 230.0
-script = ExtResource("hud_status")
-
-[node name="AlertLabel" type="Label" parent="Hud" unique_id=668554351]
-visible = false
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -300.0
-offset_top = 30.0
-offset_right = 300.0
-offset_bottom = 110.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 64
-theme_override_colors/font_color = Color(1, 0.25, 0.2, 1)
-text = "HUD_ALERT"
-horizontal_alignment = 1
-
-[node name="TakedownPrompt" type="Label" parent="Hud" unique_id=1136617949]
-auto_translate_mode = 2
-visible = false
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -500.0
-offset_top = -130.0
-offset_right = 500.0
-offset_bottom = -60.0
-grow_horizontal = 2
-grow_vertical = 0
-horizontal_alignment = 1
+[node name="Hud" parent="." instance=ExtResource("11_hud")]
 
 [node name="LedgeGrab" type="Marker2D" parent="." unique_id=307405100 groups=["ledge"]]
 position = Vector2(3328, 644)
