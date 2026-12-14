@@ -48,3 +48,19 @@ Later batches, one per act: drones, tunnel tiles and Swarm (II); elite soldier, 
 | Weapon | limited-ammo pistol, unlimited mechanical-arm melee |
 | Stealth | hybrid with alarm (see CLAUDE.md) |
 | Languages | English (source) and Brazilian Portuguese |
+
+## Boss: Hauler (end of Act I)
+
+The Hauler's armour ignores every attack. The fight combines the arena and Kaia's two weapons:
+
+1. **Hauler attacks.** Charges across the arena, throws debris, slams the ground with its arm.
+2. **Kaia uses the arena.** Cargo containers hang from cranes over the arena. One pistol shot on a crane hook drops the container. If it lands on the Hauler, it is stunned for about 3 s and its armour cracks open, exposing the core.
+3. **Punch window.** While stunned, a mechanical-arm hit on the exposed core is the only damage that counts.
+
+Three phases, one per broken core, each more aggressive:
+
+- **Phase 1:** predictable charges only, to teach the loop.
+- **Phase 2:** adds debris throws; one container falls on its own, so Kaia must lure the Hauler under the others.
+- **Phase 3:** calls two soldier reinforcements (alarm system); fewer containers left, ammo must be spent carefully.
+
+Ammo crates in the arena respawn so the player never soft-locks without bullets. The exposed core needs its own art (chest open, glowing).
