@@ -17,8 +17,8 @@ const SOUND_CLOSE: AudioStream = preload("res://assets/audio/sfx/radio_close.wav
 const SOUND_BEEP: AudioStream = preload("res://assets/audio/sfx/radio_beep.wav")
 const SOUND_STATIC: AudioStream = preload("res://assets/audio/sfx/radio_static_loop.wav")
 ## Static under the talk: Echo comes through a weak signal, Kaia's own mic is clean.
-const STATIC_ECHO_DB: float = -14.0
-const STATIC_KAIA_DB: float = -30.0
+const STATIC_ECHO_DB: float = -26.0
+const STATIC_KAIA_DB: float = -40.0
 const STATIC_FADE: float = 0.25
 const CHARS_PER_SECOND: float = 45.0
 const SLIDE: float = 0.3
@@ -120,7 +120,7 @@ func _next() -> void:
 		return
 	_line = _queue.pop_front()
 	var echo: bool = _line.speaker == RadioLine.Speaker.ECHO
-	Sfx.play_ui(SOUND_BEEP, -6.0)
+	Sfx.play_ui(SOUND_BEEP, -18.0)
 	create_tween().tween_property(_static_player, "volume_db", STATIC_ECHO_DB if echo else STATIC_KAIA_DB, STATIC_FADE)
 	_kaia.modulate = SILENT if echo else Color.WHITE
 	_echo.modulate = Color.WHITE if echo else SILENT
@@ -147,7 +147,7 @@ func _refresh_prompt() -> void:
 func _open() -> void:
 	get_tree().paused = true
 	visible = true
-	Sfx.play_ui(SOUND_OPEN, -4.0)
+	Sfx.play_ui(SOUND_OPEN, -16.0)
 	_static_player.volume_db = -80.0
 	_static_player.play()
 	started.emit()
@@ -166,7 +166,7 @@ func _open() -> void:
 
 func _close() -> void:
 	_line = null
-	Sfx.play_ui(SOUND_CLOSE, -4.0)
+	Sfx.play_ui(SOUND_CLOSE, -16.0)
 	create_tween().tween_property(_static_player, "volume_db", -80.0, SLIDE)
 	var tween: Tween = create_tween().set_parallel()
 	tween.tween_property(_top, "size:y", 0.0, SLIDE)

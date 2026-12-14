@@ -46,6 +46,8 @@ func _test_intro() -> void:
 	var caption: Label = intro.get_node("%Caption")
 	_check(intro.get_node("%Picture").texture != null, "illustration is loaded")
 	_check(caption.text == tr("INTRO_CAPTION_01"), "starts on the first caption")
+	var music: AudioStreamPlayer = intro.get_node("%Music")
+	_check(music.playing and (music.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD, "intro theme plays and loops")
 	await tree.create_timer(4.0).timeout
 	_check(caption.text == tr("INTRO_CAPTION_01"), "a caption waits for the player")
 	await _press_advance()

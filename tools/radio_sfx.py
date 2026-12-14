@@ -74,8 +74,8 @@ def radio_open() -> np.ndarray:
     t = np.arange(n) / RATE
     hiss = band(rng.uniform(-1, 1, n), 500, 5000) * np.exp(-t * 7) * 0.8
     out = hiss + crackles(n, 40) * 0.5
-    out[: int(0.03 * RATE)] += squelch_click(int(0.03 * RATE)) * 1.2
-    return fade(out, 0.0, 0.08)
+    out[: int(0.03 * RATE)] += squelch_click(int(0.03 * RATE)) * 0.5
+    return fade(out, 0.015, 0.12)
 
 
 def radio_close() -> np.ndarray:

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/illustration_scene.gd" id="1_scene"]
 [ext_resource type="Texture2D" path="res://assets/illustrations/opening.jpg" id="2_opening"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/intro_theme.wav" id="3_theme"]
 
 [node name="Intro" type="Control"]
 layout_mode = 3
@@ -118,3 +119,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_theme")
+volume_db = -80.0
