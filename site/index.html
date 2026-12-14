@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Archive Zero</title>
+<title>Archive Zero (in development)</title>
 <meta name="description" content="Archive Zero: a 2D side-scrolling action and stealth game in the ruined city of Halden. Play in the browser or download for Windows and Android.">
 <meta property="og:title" content="Archive Zero">
 <meta property="og:image" content="shot-street.webp">
@@ -46,6 +46,8 @@ h2{font-size:clamp(28px,4vw,40px);margin:0 0 18px;color:var(--sun);text-transfor
 table{border-collapse:collapse;width:100%;font-size:15px}
 td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
 th{color:var(--mute);font-weight:700}
+.badge{display:inline-block;margin-bottom:18px;padding:6px 14px;border-radius:999px;background:rgba(20,12,8,.8);border:1px solid var(--sun2);color:#ffc49a;font:800 13px system-ui;letter-spacing:.12em;text-transform:uppercase}
+.notice{margin:18px 0 0;color:var(--mute);font-size:15px}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
 </style>
 </head>
@@ -57,6 +59,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
 </div></nav>
 
 <header class="hero"><div class="wrap">
+  <span class="badge" data-i18n="badge">In development</span>
   <h1 data-i18n="title">Archive Zero</h1>
   <p data-i18n="tagline">Kaia Voss crosses the ruins of Halden to reach the archive the Concord wants buried. Stay unseen, or fight your way through.</p>
   <div class="ctas">
@@ -84,6 +87,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
     <div class="card"><h3 data-i18n="browser">Browser</h3><p data-i18n="dl_web">Runs on desktop and phone browsers, with touch controls on phones.</p>
       <a class="btn ghost" href="play/" data-i18n="cta_play">Play in the browser</a></div>
   </div>
+  <p class="notice" data-i18n="dl_notice">These are early development builds: one test level, placeholder menus, and things will change or break between versions.</p>
 </div></section>
 
 <section id="controls"><div class="wrap">
@@ -103,7 +107,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
 
 <script>
 const PT = {
-  title: "Arquivo Zero", nav_play: "Jogar", nav_download: "Baixar", nav_controls: "Controles",
+  title: "Arquivo Zero", badge: "Em desenvolvimento",
+  dl_notice: "Estas são versões de desenvolvimento: uma fase de teste, menus provisórios, e muita coisa vai mudar ou quebrar entre uma versão e outra.", nav_play: "Jogar", nav_download: "Baixar", nav_controls: "Controles",
   tagline: "Kaia Voss atravessa as ruínas de Halden para chegar ao arquivo que a Concordata quer enterrado. Passe sem ser vista ou abra caminho na força.",
   cta_play: "Jogar no navegador", cta_download: "Baixar", shots: "Halden",
   cap_office: "Escritórios em ruínas, lajes penduradas e escadas de incêndio.",
