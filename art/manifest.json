@@ -172,6 +172,26 @@
           ]
         },
         {
+          "source": "kaia_crouch_down.png",
+          "expected": 4,
+          "status": "ok",
+          "notes": "standing to crouch, played backwards for standing up; scarf reads as head in the low frames, head_ratio matches frame 0 to the idle height",
+          "animations": [
+            {
+              "name": "crouch_down",
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 16,
+              "loop": false
+            }
+          ],
+          "head_ratio": 3.75
+        },
+        {
           "source": "kaia_wall_cover.png",
           "expected": 2,
           "anchor": "feet",

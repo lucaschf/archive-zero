@@ -43,8 +43,11 @@ func _run() -> void:
 	await _ticks(20)
 
 	Input.action_press(&"crouch")
-	await _ticks(5)
-	_check(_kaia.state == Kaia.State.CROUCH and not _kaia.crouch_shape.disabled, "crouches with short shape")
+	await _ticks(3)
+	_check(_kaia.state == Kaia.State.CROUCH_DOWN and _kaia.sprite.animation == &"crouch_down"
+		and not _kaia.crouch_shape.disabled, "lowers into the crouch with short shape")
+	await _ticks(25)
+	_check(_kaia.state == Kaia.State.CROUCH, "settles into the crouch")
 	Input.action_press(&"move_right")
 	await _ticks(10)
 	_check(_kaia.state == Kaia.State.CROUCH_WALK, "crouch walk")
@@ -55,8 +58,10 @@ func _run() -> void:
 	await _ticks(40)
 	_check(_kaia.state == Kaia.State.CROUCH, "back to crouch after shot")
 	Input.action_release(&"crouch")
-	await _ticks(5)
-	_check(_kaia.state == Kaia.State.IDLE, "stands up")
+	await _ticks(3)
+	_check(_kaia.state == Kaia.State.STAND_UP and _kaia.stand_shape.disabled == false, "stands up through the reversed animation")
+	await _ticks(25)
+	_check(_kaia.state == Kaia.State.IDLE, "back to idle")
 
 	await _tap(&"punch")
 	_check(_kaia.state == Kaia.State.PUNCH, "punch")

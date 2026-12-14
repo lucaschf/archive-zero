@@ -10,7 +10,7 @@ signal shot_fired(origin: Vector2, direction: float)
 signal died
 
 enum State { IDLE, RUN, JUMP_TAKEOFF, AIR, LAND, CROUCH, CROUCH_WALK, PUNCH, KICK, SHOOT, HURT, DEATH, TAKEDOWN,
-	CLIMB, LEDGE_HANG, LEDGE_CLIMB }
+	CLIMB, LEDGE_HANG, LEDGE_CLIMB, CROUCH_DOWN, STAND_UP }
 
 const RUN_SPEED: float = 520.0
 const CROUCH_SPEED: float = 220.0
@@ -74,7 +74,7 @@ var _regrab: float = 0.0
 
 ## True while crouched (standing still or walking), when the body is shorter.
 func is_crouched() -> bool:
-	return state == State.CROUCH or state == State.CROUCH_WALK
+	return state in [State.CROUCH, State.CROUCH_WALK, State.CROUCH_DOWN]
 
 
 func _ready() -> void:
@@ -106,19 +106,35 @@ func _physics_process(delta: float) -> void:
 				if not on_floor:
 					_enter(State.AIR)
 				elif _crouch_held():
-					_enter(State.CROUCH)
+					# Moving: straight into the crouch walk; standing still: the lowering animation.
+					_enter(State.CROUCH_WALK if dir != 0.0 else State.CROUCH_DOWN)
 				elif state != State.LAND or dir != 0.0:
 					_enter(State.RUN if dir != 0.0 else State.IDLE)
-		State.CROUCH, State.CROUCH_WALK:
+		State.CROUCH, State.CROUCH_WALK, State.CROUCH_DOWN:
 			_ground_move(dir, CROUCH_SPEED, delta)
 			if _pressed(&"shoot"):
 				_try_shoot()
 			elif not on_floor:
 				_enter(State.AIR)
 			elif not _crouch_held() and _can_stand():
-				_enter(State.RUN if dir != 0.0 else State.IDLE)
-			else:
-				_enter(State.CROUCH_WALK if dir != 0.0 else State.CROUCH)
+				if dir != 0.0:
+					_enter(State.RUN)
+				else:
+					_stand_up()
+			elif dir != 0.0:
+				_enter(State.CROUCH_WALK)
+			elif state != State.CROUCH_DOWN:
+				_enter(State.CROUCH)
+		State.STAND_UP:
+			_ground_move(dir, RUN_SPEED, delta)
+			if not on_floor:
+				_enter(State.AIR)
+			elif _crouch_held():
+				_crouch_down_from(sprite.frame)
+			elif _try_ground_actions(on_floor):
+				pass
+			elif dir != 0.0:
+				_enter(State.RUN)
 		State.JUMP_TAKEOFF, State.AIR:
 			_ground_move(dir, RUN_SPEED * AIR_CONTROL, delta)
 			if velocity.y < 0.0 and not _held(&"jump"):
@@ -364,10 +380,26 @@ func add_ammo(amount: int) -> void:
 	ammo_changed.emit(ammo)
 
 
+## Plays crouch_down backwards: the same frames read as standing up.
+func _stand_up() -> void:
+	var from: int = sprite.frame if state == State.CROUCH_DOWN else -1
+	_enter(State.STAND_UP)
+	sprite.play_backwards(&"crouch_down")
+	if from >= 0:
+		sprite.frame = from  # reverse from wherever the lowering got to
+	_apply_offset()
+
+
+## Lowers again from a frame of crouch_down (used when crouch is pressed mid stand-up).
+func _crouch_down_from(frame: int) -> void:
+	_enter(State.CROUCH_DOWN)
+	sprite.frame = frame
+
+
 func _enter(new_state: State, anim_override: StringName = &"") -> void:
 	var previous: State = state
 	state = new_state
-	var crouched: bool = new_state in [State.CROUCH, State.CROUCH_WALK] \
+	var crouched: bool = new_state in [State.CROUCH, State.CROUCH_WALK, State.CROUCH_DOWN] \
 		or (new_state == State.SHOOT and anim_override == &"shoot_crouch")
 	stand_shape.set_deferred(&"disabled", crouched)
 	crouch_shape.set_deferred(&"disabled", not crouched)
@@ -390,6 +422,7 @@ func _anim_for(s: State) -> StringName:
 		State.LAND: return &"land"
 		State.CROUCH: return &"crouch_idle"
 		State.CROUCH_WALK: return &"crouch_walk"
+		State.CROUCH_DOWN, State.STAND_UP: return &"crouch_down"
 		State.PUNCH: return &"punch"
 		State.KICK: return &"kick"
 		State.HURT: return &"hurt"
@@ -437,6 +470,10 @@ func _on_animation_finished() -> void:
 			_enter(State.CROUCH if sprite.animation == &"shoot_crouch" else State.IDLE)
 		State.LEDGE_CLIMB:
 			_finish_ledge_climb()
+		State.CROUCH_DOWN:
+			_enter(State.CROUCH)
+		State.STAND_UP:
+			_enter(State.IDLE)
 
 
 func _can_stand() -> bool:

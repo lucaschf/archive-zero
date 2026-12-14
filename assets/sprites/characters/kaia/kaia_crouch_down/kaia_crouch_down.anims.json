@@ -1,0 +1,33 @@
+{
+  "character": "kaia",
+  "sheet": "kaia_crouch_down_sheet.png",
+  "frame_size": [
+    146,
+    277
+  ],
+  "pivot": {
+    "x": 70,
+    "y": 269,
+    "note": "y is the feet baseline"
+  },
+  "src_bottom": [
+    275.77,
+    275.37,
+    275.37,
+    275.37
+  ],
+  "status": "ok",
+  "animations": [
+    {
+      "name": "crouch_down",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 16,
+      "loop": false
+    }
+  ]
+}
