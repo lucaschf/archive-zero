@@ -1,0 +1,35 @@
+{
+  "character": "kaia",
+  "sheet": "kaia_punch_sheet.png",
+  "frame_size": [
+    241,
+    269
+  ],
+  "pivot": {
+    "x": 130,
+    "y": 261,
+    "note": "y is the feet baseline"
+  },
+  "src_bottom": [
+    296.65,
+    297.55,
+    297.55,
+    297.55,
+    297.55
+  ],
+  "status": "ok",
+  "animations": [
+    {
+      "name": "punch",
+      "frames": [
+        1,
+        2,
+        3,
+        4,
+        0
+      ],
+      "fps": 18,
+      "loop": false
+    }
+  ]
+}

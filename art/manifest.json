@@ -111,20 +111,31 @@
           "head_ratio": 4.0
         },
         {
-          "source": "kaia_melee.png",
-          "expected": 6,
+          "source": "kaia_punch.png",
+          "expected": 5,
           "status": "ok",
+          "notes": "ChatGPT: guard, wind-up, strike, impact, recovery (mechanical left arm); played wind-up, strike, impact, recovery, guard; hit lands on the impact frame (index 2); head_ratio because the scarf inflates the head ruler",
           "animations": [
             {
               "name": "punch",
               "frames": [
-                0,
                 1,
-                2
+                2,
+                3,
+                4,
+                0
               ],
-              "fps": 14,
+              "fps": 18,
               "loop": false
-            },
+            }
+          ],
+          "head_ratio": 3.8
+        },
+        {
+          "source": "kaia_melee.png",
+          "expected": 6,
+          "status": "ok",
+          "animations": [
             {
               "name": "kick",
               "frames": [
@@ -135,7 +146,8 @@
               "fps": 12,
               "loop": false
             }
-          ]
+          ],
+          "notes": "punch moved to kaia_punch.png"
         },
         {
           "source": "kaia_shoot.png",

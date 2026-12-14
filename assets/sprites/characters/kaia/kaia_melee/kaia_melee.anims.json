@@ -21,16 +21,6 @@
   "status": "ok",
   "animations": [
     {
-      "name": "punch",
-      "frames": [
-        0,
-        1,
-        2
-      ],
-      "fps": 14,
-      "loop": false
-    },
-    {
       "name": "kick",
       "frames": [
         3,

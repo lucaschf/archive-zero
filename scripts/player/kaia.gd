@@ -28,7 +28,8 @@ const HURT_KNOCKBACK: Vector2 = Vector2(380.0, -420.0)
 const PUNCH_DAMAGE: int = 1
 const KICK_DAMAGE: int = 1
 const MELEE_BOX: Rect2 = Rect2(20.0, -210.0, 130.0, 150.0)  # facing right, origin = feet
-const MELEE_ACTIVE_FRAME: int = 1
+const PUNCH_ACTIVE_FRAME: int = 2  # impact frame of punch (wind-up, strike, impact, recovery, guard)
+const KICK_ACTIVE_FRAME: int = 1
 ## Gunshots are loud: soldiers within this radius come to look.
 const SHOT_NOISE_RADIUS: float = 1100.0
 ## Takedown: where Kaia stands relative to the soldier (behind him).
@@ -354,11 +355,9 @@ func _start_takedown(target: ConcordSoldier) -> void:
 
 
 func _on_frame_changed() -> void:
-	if sprite.frame != MELEE_ACTIVE_FRAME:
-		return
-	if state == State.PUNCH:
+	if state == State.PUNCH and sprite.frame == PUNCH_ACTIVE_FRAME:
 		_melee_hit(PUNCH_DAMAGE)
-	elif state == State.KICK:
+	elif state == State.KICK and sprite.frame == KICK_ACTIVE_FRAME:
 		_melee_hit(KICK_DAMAGE)
 
 

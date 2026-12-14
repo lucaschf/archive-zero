@@ -1,0 +1,60 @@
+{
+  "name": "kaia_punch",
+  "source": "kaia_punch.png",
+  "frame_size": [
+    241,
+    269
+  ],
+  "frame_count": 5,
+  "pivot": {
+    "x": 130,
+    "y": 261,
+    "note": "y is the feet baseline"
+  },
+  "scale_from_source": 0.45014,
+  "fps": 10,
+  "facing": "right",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 241,
+      "h": 269,
+      "src_bottom": 296.65
+    },
+    {
+      "index": 1,
+      "x": 241,
+      "y": 0,
+      "w": 241,
+      "h": 269,
+      "src_bottom": 297.55
+    },
+    {
+      "index": 2,
+      "x": 482,
+      "y": 0,
+      "w": 241,
+      "h": 269,
+      "src_bottom": 297.55
+    },
+    {
+      "index": 3,
+      "x": 723,
+      "y": 0,
+      "w": 241,
+      "h": 269,
+      "src_bottom": 297.55
+    },
+    {
+      "index": 4,
+      "x": 964,
+      "y": 0,
+      "w": 241,
+      "h": 269,
+      "src_bottom": 297.55
+    }
+  ],
+  "warnings": []
+}
