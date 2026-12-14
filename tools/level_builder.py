@@ -20,7 +20,10 @@ BACK_SCALE = 0.85
 BACK_RISE = 14  # back props stand a little up the street surface, as if further away
 WALL_W, WALL_H = 437, 443  # interior wall section
 LADDER_W, LADDER_H = 139, 265  # interior ladder section
-LADDER_TOP_RAIL = 50  # rails stick out this far above the floor they lead to
+LADDER_TOP_RAIL = 50
+STOREY = 660  # floor to floor inside a building: a 372 px slab and 288 px of headroom
+SLAB_DEPTH = 372
+PLUG_H = 425  # interior column art  # rails stick out this far above the floor they lead to
 
 
 def v(x: float, y: float) -> str:
@@ -111,39 +114,45 @@ class Level:
 
     def interior(self, x0: float, columns: int, bricks: tuple[int, ...], broken: tuple[int, ...],
                  name: str = "Interior", walls: tuple[list[str], list[str]] | None = None,
-                 wall_h: float = WALL_H, modulate: str | None = None) -> None:
-        """Two rows of interior wall sections from x0 to the right, edged on both sides.
-        Columns in `broken` have a broken upper row with the sky showing above.
+                 wall_h: float = WALL_H, modulate: str | None = None, rows: int = 2) -> None:
+        """`rows` rows of interior wall sections from x0 to the right, edged on both sides.
+        Columns in `broken` have a broken top row with the sky showing above.
         `walls` gives each column's (lower, upper) texture instead of the plain ruins walls;
-        those are WALL_W wide and `wall_h` tall, and are not mirrored."""
+        those are WALL_W wide and `wall_h` tall, and are not mirrored. Rows above the second
+        reuse the upper textures, shifted one column per row so the storeys don't repeat."""
         self.node(name, type_="Node2D", z_index="-4")
-        rows = [GROUND - wall_h, GROUND - 2 * wall_h + 4]  # rows overlap 4 px: no seam
+        ys = [GROUND - (r + 1) * wall_h + 4 * r for r in range(rows)]  # rows overlap 4 px: no seam
         edge = "ruins_interior/interior_wall_edge"
-        edge_ys = [rows[0]] if wall_h == WALL_H else [rows[0], GROUND - 444]  # edges are 444 tall
-        top_ys = [rows[1]] if wall_h == WALL_H else [rows[1], rows[0] + 4 - 444]
+
+        def row_name(r: int) -> str:
+            return "" if r == 0 else "Top" if r == rows - 1 else f"Row{r}"
 
         def edges(side: str, ex: float, flip: bool, col: int) -> None:
-            ys = edge_ys + ([] if col in broken else top_ys)
-            for k, y in enumerate(ys):
-                suffix = ("", "Low", "Top", "TopLow")[k] if wall_h != WALL_H else ("", "Top")[k]
-                self.sprite(f"Edge{side}{suffix}", edge, ex, y, name, corner=True, flip=flip)
+            for r, y in enumerate(ys):
+                if r == rows - 1 and col in broken:
+                    break
+                stack = [y] if wall_h == WALL_H else [y, y + wall_h - 444]  # edges are 444 tall
+                for k, ey in enumerate(stack):
+                    self.sprite(f"Edge{side}{row_name(r)}{'Low' if k else ''}", edge, ex, ey, name,
+                                corner=True, flip=flip)
 
         edges("Left", x0 - 258, True, 0)
         for c in range(columns):
             x = x0 + c * (WALL_W - 4)  # overlap hides the keyed fringe
-            if walls:
-                self.sprite(f"Wall{c}", walls[0][c], x, rows[0], name, corner=True, modulate=modulate)
-            else:
-                lower = "interior_wall_bricks" if c in bricks else "interior_wall"
-                self.sprite(f"Wall{c}", f"ruins_interior/{lower}", x, rows[0], name, corner=True, flip=c % 2 == 1)
-            if c in broken:
-                self.sprite(f"WallTop{c}", "ruins_interior/interior_wall_broken", x, rows[0] - 276, name,
-                            corner=True, flip=c == columns - 1)
-            elif walls:
-                self.sprite(f"WallTop{c}", walls[1][c], x, rows[1], name, corner=True, modulate=modulate)
-            else:
-                self.sprite(f"WallTop{c}", "ruins_interior/interior_wall", x, rows[1], name, corner=True,
-                            flip=c % 2 == 0)
+            for r, y in enumerate(ys):
+                node = f"Wall{c}" if r == 0 else f"WallTop{c}" if r == rows - 1 else f"WallRow{r}_{c}"
+                if r == rows - 1 and c in broken:
+                    self.sprite(node, "ruins_interior/interior_wall_broken", x, ys[r - 1] - 276, name,
+                                corner=True, flip=c == columns - 1)
+                elif walls:
+                    tex = walls[0][c] if r == 0 else walls[1][(c + r - 1) % columns]
+                    self.sprite(node, tex, x, y, name, corner=True, modulate=modulate)
+                elif r == 0:
+                    lower = "interior_wall_bricks" if c in bricks else "interior_wall"
+                    self.sprite(node, f"ruins_interior/{lower}", x, y, name, corner=True, flip=c % 2 == 1)
+                else:
+                    tex = "interior_wall_bricks" if r > 1 and (c + r) % 3 == 0 else "interior_wall"
+                    self.sprite(node, f"ruins_interior/{tex}", x, y, name, corner=True, flip=(c + r) % 2 == 1)
         edges("Right", x0 + columns * (WALL_W - 4) - 4, False, columns - 1)
 
     def ground(self) -> None:
@@ -177,6 +186,17 @@ class Level:
             y += LADDER_H - 6
             i += 1
 
+    def plug(self, name: str, x: float, floor: float, ceiling: float, parent: str = "Geometry") -> None:
+        """A collapsed column wedged between a floor and the slab above it (`ceiling` is that
+        slab's underside): a solid wall from floor to ceiling, with no ledge to climb, so the
+        only way past is another floor. Add it before the slab above so the slab hides its top."""
+        h = floor - ceiling
+        self.node(name, parent, "StaticBody2D", position=v(x, floor))
+        self.node("Sprite", f"{parent}/{name}", "Sprite2D", position=v(-100.5, -PLUG_H),
+                  texture=self.res("Texture2D", TEX.format("ruins_interior/interior_column")), centered="false")
+        self.node("Shape", f"{parent}/{name}", "CollisionShape2D", position=v(0, -h / 2),
+                  shape=self.rect(f"Shape_{name.lower()}", 199, h))
+
     def prop_piece(self, name: str, kind: str, x: float, floor: float = GROUND, solid: bool = False,
                    parent: str = "Geometry") -> None:
         """A prop Kaia can stand on (its piece scene from env_scenes.py), placed like a prop:
@@ -203,27 +223,40 @@ class Level:
         for name, x, y in items:
             self.node(name, "Props", instance=scene, position=v(x, y))
 
-    def soldiers(self, items: list[tuple[str, float, float, float, int]], spawns: list[tuple[str, float]]) -> None:
-        """(name, x, floor y, patrol half-width, facing) and reinforcement spawn points."""
+    def soldiers(self, items: list[tuple[str, float, float, float, int]], spawns: list[tuple]) -> None:
+        """(name, x, floor y, patrol half-width, facing) and reinforcement spawn points
+        (name, x[, floor y]): a spawn inside a building can put reinforcements on an upper floor."""
         self.node("Enemies", type_="Node2D")
         scene = self.res("PackedScene", "res://scenes/enemies/concord_soldier.tscn")
         for name, x, y, half, facing in items:
             self.node(name, "Enemies", instance=scene, position=v(x, y), patrol_left=f"{-half:g}.0",
                       patrol_right=f"{half:g}.0", start_facing=str(facing))
-        for name, x in spawns:
-            self.node(name, "Enemies", "Marker2D", position=v(x, GROUND), groups=["reinforcement_spawn"])
+        for name, x, *floor in spawns:
+            self.node(name, "Enemies", "Marker2D", position=v(x, floor[0] if floor else GROUND),
+                      groups=["reinforcement_spawn"])
 
     def flow(self) -> None:
         self.node("Flow", type_="Node2D")
 
-    def hints(self, items: list[tuple[str, float, float, str, list[str]]]) -> None:
+    def hints(self, items: list[tuple]) -> None:
+        """(name, x from, x to, text key, actions[, floor y]): the area covers 700 px above the floor."""
         script = self.res("Script", "res://scripts/levels/hint_area.gd")
-        for name, a, b, key, actions in items:
+        for name, a, b, key, actions, *floor in items:
             acts = "Array[StringName]([" + ", ".join(f'&"{x}"' for x in actions) + "])"
-            self.node(name, "Flow", "Area2D", position=v((a + b) / 2, GROUND), collision_layer="0",
+            self.node(name, "Flow", "Area2D", position=v((a + b) / 2, floor[0] if floor else GROUND), collision_layer="0",
                       collision_mask="2", script=script, text_key=f'"{key}"', actions=acts)
             self.node("Shape", f"Flow/{name}", "CollisionShape2D", position=v(0, -350),
                       shape=self.rect(f"Shape_{name}", b - a, 700))
+
+    def look_down(self, name: str, x0: float, x1: float, floor: float, landing: float) -> None:
+        """Near a hole: from x0 to x1 the camera eases down so the floor at `landing` shows
+        before Kaia drops from `floor`. The area runs down the fall and stops just above her
+        head once she stands on the floor below, so the camera settles back when she lands."""
+        script = self.res("Script", "res://scripts/levels/look_down_area.gd")
+        top, bottom = floor - 300, landing - 262
+        self.node(name, "Flow", "Area2D", position=v((x0 + x1) / 2, (top + bottom) / 2), collision_layer="0",
+                  collision_mask="2", script=script)
+        self.node("Shape", f"Flow/{name}", "CollisionShape2D", shape=self.rect(f"Shape_{name}", x1 - x0, bottom - top))
 
     def radio(self, name: str, x: float, conversation: str, height: float = 700) -> None:
         script = self.res("Script", "res://scripts/levels/radio_trigger.gd")

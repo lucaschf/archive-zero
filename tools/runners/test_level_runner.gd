@@ -24,10 +24,12 @@ func _run() -> void:
 	await _test_seen_through_hatch()
 	await _test_ammo_pickup()
 	await _test_medkit_pickup()
+	await _test_level1_building()
 	await _test_checkpoint_and_respawn()
 	await _test_exit()
 	await _test_level2_start()
 	await _test_level2_routes()
+	await _test_level2_building()
 	await _test_level2_exit()
 	print("TESTS %s (%d failed)" % ["PASSED" if _fails == 0 else "FAILED", _fails])
 	get_tree().quit(1 if _fails else 0)
@@ -313,7 +315,7 @@ func _test_level2_start() -> void:
 	_check(_kaia.is_on_floor(), "Kaia starts on the ground")
 	_check(_level.hud.toast_label.text == tr("ACT1_LEVEL2_TITLE"), "level title shown")
 	_check(_level.music != null, "Act I ambient music")
-	_check(get_tree().get_nodes_in_group(&"checkpoint").size() == 3, "three checkpoints")
+	_check(get_tree().get_nodes_in_group(&"checkpoint").size() == 4, "four checkpoints")
 	for node: Node in _level.get_node("Enemies").get_children():
 		var soldier: ConcordSoldier = node as ConcordSoldier
 		if soldier:
@@ -334,18 +336,13 @@ func _test_level2_routes() -> void:
 	_kaia.health = 99
 	var chains: Array = [
 		["", "StreetSlab", "StreetSlabHigh", "StreetGirder", "StreetCatwalk", "Roof1", "RoofHanging", "RoofGirder", "RoofCatwalk", "Roof2", "BuildHatch"],
-		["BuildUpper1", "BuildUpper2"],
-		["", "BuildPillar", "YardScaffold", "BusStop", "Bus", "YardGirder"],
+		["", "YardScaffold", "BusStop", "Bus", "YardGirder"],
 	]
 	for chain: Array in chains:
 		for i: int in range(1, chain.size()):
 			await _hop(chain[i - 1], chain[i])
-	# The street runs under the rooftops and through the building's ground floor.
-	_place(Vector2(3300.0, 899.0))
-	Input.action_press(&"move_right")
-	await _ticks(700)
-	Input.action_release(&"move_right")
-	_check(_kaia.global_position.x > 8700.0, "street walkable under the roofs and the building (x %.0f)" % _kaia.global_position.x)
+	# The street runs under the rooftops up to the building's collapsed ground floor.
+	await _walk_into_plug(Vector2(3300.0, 899.0), "GroundPlug", 700)
 	var ladder: Node2D = _level.get_node("Ladder")
 	_place(Vector2(ladder.global_position.x, 899.0))
 	Input.action_press(&"move_up")
@@ -353,6 +350,103 @@ func _test_level2_routes() -> void:
 	Input.action_release(&"move_up")
 	await _ticks(20)
 	_check(_kaia.is_on_floor() and absf(_kaia.global_position.y - 240.0) < 4.0, "ladder up to the building's upper floor (y %.0f)" % _kaia.global_position.y)
+
+
+## Level 1's building, floor by floor (docs/vertical_buildings.md): the plug walls off the
+## ground and first floors, two ladders lead to the second floor, two holes back down.
+func _test_level1_building() -> void:
+	print("level 1: building, up two floors and back down")
+	await _load_level()
+	_freeze_enemies()
+	_kaia.health = 99
+	await _walk_into_plug(Vector2(5300.0, 899.0), "GroundPlug")
+	await _walk_into_plug(Vector2(5600.0, 239.0), "UpperPlug")
+	await _climb("LadderTop", -420.0)
+	var camera: Camera2D = _kaia.get_node("Camera")
+	_check(is_zero_approx(camera.offset.y), "camera framed as usual away from the holes")
+	var broken: Node2D = _level.get_node("Geometry/TopBroken")
+	_place(Vector2(broken.global_position.x + _half_width(broken) - 60.0, -421.0))
+	await _ticks(45)
+	_check(camera.offset.y > 250.0 and camera.zoom.x < 0.9,
+		"by the hole the camera looks down at the floor below (offset %.0f, zoom %.2f)" % [camera.offset.y, camera.zoom.x])
+	_place(Vector2(broken.global_position.x - 300.0, -421.0))
+	await _ticks(45)
+	_check(camera.offset.y < 5.0 and camera.zoom.x > 0.99, "and back once she walks away (offset %.0f)" % camera.offset.y)
+	await _drop_off("TopBroken", "UpperFar")
+	await _drop_off("UpperFar", "")
+	_check(_kaia.global_position.x > 6400.0, "back on the street past the plug (x %.0f)" % _kaia.global_position.x)
+
+
+## Level 2's building: ladders up the left side to the roof, holes down the light well.
+func _test_level2_building() -> void:
+	print("level 2: building, up to the roof and down the light well")
+	await _load_level(LEVEL2)
+	_freeze_enemies()
+	for trigger: Node in get_tree().get_nodes_in_group(&"radio_trigger"):
+		(trigger as Area2D).set_deferred(&"monitoring", false)
+	_kaia.health = 99
+	await _walk_into_plug(Vector2(7400.0, 239.0), "UpperPlug")
+	await _climb("LadderSecond", -420.0)
+	await _walk_into_plug(Vector2(8200.0, -421.0), "SecondPlug")
+	await _climb("LadderRoof", -1080.0)
+	var roof_end: Node2D = _level.get_node("Geometry/RoofBroken")
+	_place(Vector2(roof_end.global_position.x + _half_width(roof_end) - 60.0, -1081.0))
+	await _ticks(45)
+	var look: Camera2D = _kaia.get_node("Camera")
+	_check(look.offset.y > 250.0, "at the roof's hole the camera looks down (offset %.0f)" % look.offset.y)
+	await _drop_off("RoofBroken", "SecondFar")
+	await _drop_off("SecondFar", "UpperFar2")
+	await _drop_off("UpperFar2", "")
+	_check(_kaia.global_position.x > 9900.0, "out of the building's ground floor (x %.0f)" % _kaia.global_position.x)
+	var camera: Camera2D = _kaia.get_node("Camera")
+	_check(camera.limit_top <= -1780, "camera can rise to the roof (limit %d)" % camera.limit_top)
+
+
+## Walks right from `start`: the plug must stop her short of it.
+func _walk_into_plug(start: Vector2, plug_name: String, ticks: int = 200) -> void:
+	var plug: Node2D = _level.get_node("Geometry/" + plug_name)
+	_place(start)
+	Input.action_press(&"move_right")
+	await _ticks(ticks)
+	Input.action_release(&"move_right")
+	await _ticks(5)
+	var x: float = _kaia.global_position.x
+	_check(x < plug.global_position.x - 100.0 and absf(_kaia.global_position.y - start.y) < 4.0,
+		"%s stops her on her floor (Kaia at %s)" % [plug_name, _kaia.global_position.round()])
+
+
+## Climbs a ladder from its foot to the floor at `top`.
+func _climb(ladder_name: String, top: float) -> void:
+	var ladder: Node2D = _level.get_node(ladder_name)
+	var shape: CollisionShape2D = ladder.get_node("Shape")
+	var bottom: float = ladder.global_position.y + (shape.shape as RectangleShape2D).size.y * 0.5
+	_place(Vector2(ladder.global_position.x, bottom - 1.0))
+	await _ticks(3)
+	Input.action_press(&"move_up")
+	await _ticks(200)
+	Input.action_release(&"move_up")
+	await _ticks(20)
+	_check(_kaia.is_on_floor() and absf(_kaia.global_position.y - top) < 4.0,
+		"%s up to y %d (Kaia at %s, %s)" % [ladder_name, top, _kaia.global_position.round(), Kaia.State.keys()[_kaia.state]])
+
+
+## Walks right off a piece's edge and checks she lands on `onto` (or on the street when "").
+func _drop_off(from_name: String, onto: String) -> void:
+	var from: Node2D = _level.get_node("Geometry/" + from_name)
+	_place(Vector2(from.global_position.x + _half_width(from) - 120.0, from.global_position.y - 1.0))
+	await _ticks(3)
+	Input.action_press(&"move_right")
+	for i: int in 30:
+		await _ticks(1)
+		if not _kaia.is_on_floor():
+			break
+	Input.action_release(&"move_right")  # off the edge: let her fall straight down
+	await _ticks(90)
+	var target_y: float = 900.0
+	if onto != "":
+		target_y = (_level.get_node("Geometry/" + onto) as Node2D).global_position.y
+	_check(_kaia.is_on_floor() and absf(_kaia.global_position.y - target_y) < 4.0,
+		"%s drops onto %s (Kaia at %s)" % [from_name, onto if onto != "" else "the street", _kaia.global_position.round()])
 
 
 func _hop(from_name: String, to_name: String) -> void:
