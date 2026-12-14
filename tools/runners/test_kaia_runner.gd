@@ -16,6 +16,9 @@ func _run() -> void:
 	var room: Node = (load(ROOM) as PackedScene).instantiate()
 	get_tree().root.add_child(room)
 	_kaia = room.get_node("Kaia")
+	# Movement only: soldiers would hear the shots and come for her (see test_soldier).
+	for enemy: Node in get_tree().get_nodes_in_group(&"enemies"):
+		enemy.queue_free()
 	await _ticks(40)
 	_check(_kaia.is_on_floor() and _kaia.state == Kaia.State.IDLE, "starts idle on the floor")
 

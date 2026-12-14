@@ -1,168 +1,189 @@
 [gd_resource type="SpriteFrames" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/concord_soldier/concord_soldier_alert/concord_soldier_alert_sheet.png" id="1_p2wn8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/concord_soldier/concord_soldier_hurt_death/concord_soldier_hurt_death_sheet.png" id="2_3agxj"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/concord_soldier/concord_soldier_idle/concord_soldier_idle_sheet.png" id="3_t6rih"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/concord_soldier/concord_soldier_knocked_down/concord_soldier_knocked_down_sheet.png" id="4_jkpmv"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/concord_soldier/concord_soldier_patrol/concord_soldier_patrol_sheet.png" id="5_haia3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/concord_soldier/concord_soldier_search/concord_soldier_search_sheet.png" id="6_75pn2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/concord_soldier/concord_soldier_shoot/concord_soldier_shoot_sheet.png" id="7_trrde"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/concord_soldier/concord_soldier_suspicious/concord_soldier_suspicious_sheet.png" id="8_6tlat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/concord_soldier/concord_soldier_alert/concord_soldier_alert_sheet.png" id="1_3agxj"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/concord_soldier/concord_soldier_hurt_death/concord_soldier_hurt_death_sheet.png" id="2_t6rih"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/concord_soldier/concord_soldier_idle/concord_soldier_idle_sheet.png" id="3_jkpmv"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/concord_soldier/concord_soldier_knocked_down/concord_soldier_knocked_down_sheet.png" id="4_haia3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/concord_soldier/concord_soldier_melee/concord_soldier_melee_sheet.png" id="5_75pn2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/concord_soldier/concord_soldier_patrol/concord_soldier_patrol_sheet.png" id="6_trrde"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/concord_soldier/concord_soldier_search/concord_soldier_search_sheet.png" id="7_6tlat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/concord_soldier/concord_soldier_shoot/concord_soldier_shoot_sheet.png" id="8_q1l1c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/concord_soldier/concord_soldier_suspicious/concord_soldier_suspicious_sheet.png" id="9_0rs5t"]
 
 [sub_resource type="AtlasTexture" id="alert_alert_00"]
-atlas = ExtResource("1_p2wn8")
+atlas = ExtResource("1_3agxj")
 region = Rect2(0, 0, 190, 280)
 
 [sub_resource type="AtlasTexture" id="alert_alert_01"]
-atlas = ExtResource("1_p2wn8")
+atlas = ExtResource("1_3agxj")
 region = Rect2(190, 0, 190, 280)
 
 [sub_resource type="AtlasTexture" id="alert_alert_02"]
-atlas = ExtResource("1_p2wn8")
+atlas = ExtResource("1_3agxj")
 region = Rect2(380, 0, 190, 280)
 
 [sub_resource type="AtlasTexture" id="death_hurt_death_00"]
-atlas = ExtResource("2_3agxj")
+atlas = ExtResource("2_t6rih")
 region = Rect2(546, 0, 273, 280)
 
 [sub_resource type="AtlasTexture" id="death_hurt_death_01"]
-atlas = ExtResource("2_3agxj")
+atlas = ExtResource("2_t6rih")
 region = Rect2(819, 0, 273, 280)
 
 [sub_resource type="AtlasTexture" id="death_hurt_death_02"]
-atlas = ExtResource("2_3agxj")
+atlas = ExtResource("2_t6rih")
 region = Rect2(1092, 0, 273, 280)
 
 [sub_resource type="AtlasTexture" id="death_hurt_death_03"]
-atlas = ExtResource("2_3agxj")
+atlas = ExtResource("2_t6rih")
 region = Rect2(1365, 0, 273, 280)
 
 [sub_resource type="AtlasTexture" id="hurt_hurt_death_00"]
-atlas = ExtResource("2_3agxj")
+atlas = ExtResource("2_t6rih")
 region = Rect2(0, 0, 273, 280)
 
 [sub_resource type="AtlasTexture" id="hurt_hurt_death_01"]
-atlas = ExtResource("2_3agxj")
+atlas = ExtResource("2_t6rih")
 region = Rect2(273, 0, 273, 280)
 
 [sub_resource type="AtlasTexture" id="idle_idle_00"]
-atlas = ExtResource("3_t6rih")
+atlas = ExtResource("3_jkpmv")
 region = Rect2(0, 0, 144, 280)
 
 [sub_resource type="AtlasTexture" id="idle_idle_01"]
-atlas = ExtResource("3_t6rih")
+atlas = ExtResource("3_jkpmv")
 region = Rect2(144, 0, 144, 280)
 
 [sub_resource type="AtlasTexture" id="idle_idle_02"]
-atlas = ExtResource("3_t6rih")
+atlas = ExtResource("3_jkpmv")
 region = Rect2(288, 0, 144, 280)
 
 [sub_resource type="AtlasTexture" id="idle_idle_03"]
-atlas = ExtResource("3_t6rih")
+atlas = ExtResource("3_jkpmv")
 region = Rect2(432, 0, 144, 280)
 
 [sub_resource type="AtlasTexture" id="knocked_down_knocked_down_00"]
-atlas = ExtResource("4_jkpmv")
+atlas = ExtResource("4_haia3")
 region = Rect2(0, 0, 301, 280)
 
 [sub_resource type="AtlasTexture" id="knocked_down_knocked_down_01"]
-atlas = ExtResource("4_jkpmv")
+atlas = ExtResource("4_haia3")
 region = Rect2(301, 0, 301, 280)
 
 [sub_resource type="AtlasTexture" id="knocked_down_knocked_down_02"]
-atlas = ExtResource("4_jkpmv")
+atlas = ExtResource("4_haia3")
 region = Rect2(602, 0, 301, 280)
 
 [sub_resource type="AtlasTexture" id="knocked_down_knocked_down_03"]
-atlas = ExtResource("4_jkpmv")
+atlas = ExtResource("4_haia3")
 region = Rect2(903, 0, 301, 280)
 
+[sub_resource type="AtlasTexture" id="melee_melee_00"]
+atlas = ExtResource("5_75pn2")
+region = Rect2(0, 0, 206, 280)
+
+[sub_resource type="AtlasTexture" id="melee_melee_01"]
+atlas = ExtResource("5_75pn2")
+region = Rect2(206, 0, 206, 280)
+
+[sub_resource type="AtlasTexture" id="melee_melee_02"]
+atlas = ExtResource("5_75pn2")
+region = Rect2(412, 0, 206, 280)
+
+[sub_resource type="AtlasTexture" id="melee_melee_03"]
+atlas = ExtResource("5_75pn2")
+region = Rect2(618, 0, 206, 280)
+
+[sub_resource type="AtlasTexture" id="melee_melee_04"]
+atlas = ExtResource("5_75pn2")
+region = Rect2(824, 0, 206, 280)
+
 [sub_resource type="AtlasTexture" id="patrol_patrol_00"]
-atlas = ExtResource("5_haia3")
+atlas = ExtResource("6_trrde")
 region = Rect2(0, 0, 145, 280)
 
 [sub_resource type="AtlasTexture" id="patrol_patrol_01"]
-atlas = ExtResource("5_haia3")
+atlas = ExtResource("6_trrde")
 region = Rect2(145, 0, 145, 280)
 
 [sub_resource type="AtlasTexture" id="patrol_patrol_02"]
-atlas = ExtResource("5_haia3")
+atlas = ExtResource("6_trrde")
 region = Rect2(290, 0, 145, 280)
 
 [sub_resource type="AtlasTexture" id="patrol_patrol_03"]
-atlas = ExtResource("5_haia3")
+atlas = ExtResource("6_trrde")
 region = Rect2(435, 0, 145, 280)
 
 [sub_resource type="AtlasTexture" id="patrol_patrol_04"]
-atlas = ExtResource("5_haia3")
+atlas = ExtResource("6_trrde")
 region = Rect2(580, 0, 145, 280)
 
 [sub_resource type="AtlasTexture" id="patrol_patrol_05"]
-atlas = ExtResource("5_haia3")
+atlas = ExtResource("6_trrde")
 region = Rect2(725, 0, 145, 280)
 
 [sub_resource type="AtlasTexture" id="patrol_patrol_06"]
-atlas = ExtResource("5_haia3")
+atlas = ExtResource("6_trrde")
 region = Rect2(870, 0, 145, 280)
 
 [sub_resource type="AtlasTexture" id="patrol_patrol_07"]
-atlas = ExtResource("5_haia3")
+atlas = ExtResource("6_trrde")
 region = Rect2(1015, 0, 145, 280)
 
 [sub_resource type="AtlasTexture" id="search_search_00"]
-atlas = ExtResource("6_75pn2")
+atlas = ExtResource("7_6tlat")
 region = Rect2(0, 0, 193, 280)
 
 [sub_resource type="AtlasTexture" id="search_search_01"]
-atlas = ExtResource("6_75pn2")
+atlas = ExtResource("7_6tlat")
 region = Rect2(193, 0, 193, 280)
 
 [sub_resource type="AtlasTexture" id="search_search_02"]
-atlas = ExtResource("6_75pn2")
+atlas = ExtResource("7_6tlat")
 region = Rect2(386, 0, 193, 280)
 
 [sub_resource type="AtlasTexture" id="search_search_03"]
-atlas = ExtResource("6_75pn2")
+atlas = ExtResource("7_6tlat")
 region = Rect2(579, 0, 193, 280)
 
 [sub_resource type="AtlasTexture" id="search_search_04"]
-atlas = ExtResource("6_75pn2")
+atlas = ExtResource("7_6tlat")
 region = Rect2(772, 0, 193, 280)
 
 [sub_resource type="AtlasTexture" id="search_search_05"]
-atlas = ExtResource("6_75pn2")
+atlas = ExtResource("7_6tlat")
 region = Rect2(965, 0, 193, 280)
 
 [sub_resource type="AtlasTexture" id="shoot_shoot_00"]
-atlas = ExtResource("7_trrde")
+atlas = ExtResource("8_q1l1c")
 region = Rect2(0, 0, 217, 280)
 
 [sub_resource type="AtlasTexture" id="shoot_shoot_01"]
-atlas = ExtResource("7_trrde")
+atlas = ExtResource("8_q1l1c")
 region = Rect2(217, 0, 217, 280)
 
 [sub_resource type="AtlasTexture" id="shoot_shoot_02"]
-atlas = ExtResource("7_trrde")
+atlas = ExtResource("8_q1l1c")
 region = Rect2(434, 0, 217, 280)
 
 [sub_resource type="AtlasTexture" id="shoot_shoot_03"]
-atlas = ExtResource("7_trrde")
+atlas = ExtResource("8_q1l1c")
 region = Rect2(651, 0, 217, 280)
 
 [sub_resource type="AtlasTexture" id="suspicious_suspicious_00"]
-atlas = ExtResource("8_6tlat")
+atlas = ExtResource("9_0rs5t")
 region = Rect2(0, 0, 166, 280)
 
 [sub_resource type="AtlasTexture" id="suspicious_suspicious_01"]
-atlas = ExtResource("8_6tlat")
+atlas = ExtResource("9_0rs5t")
 region = Rect2(166, 0, 166, 280)
 
 [sub_resource type="AtlasTexture" id="suspicious_suspicious_02"]
-atlas = ExtResource("8_6tlat")
+atlas = ExtResource("9_0rs5t")
 region = Rect2(332, 0, 166, 280)
 
 [sub_resource type="AtlasTexture" id="suspicious_suspicious_03"]
-atlas = ExtResource("8_6tlat")
+atlas = ExtResource("9_0rs5t")
 region = Rect2(498, 0, 166, 280)
 
 [resource]
@@ -241,6 +262,26 @@ animations = [{
 }],
 "loop": 0,
 "name": &"knocked_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("melee_melee_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("melee_melee_01")
+}, {
+"duration": 1.0,
+"texture": SubResource("melee_melee_02")
+}, {
+"duration": 1.0,
+"texture": SubResource("melee_melee_03")
+}, {
+"duration": 1.0,
+"texture": SubResource("melee_melee_04")
+}],
+"loop": 0,
+"name": &"melee",
 "speed": 8.0
 }, {
 "frames": [{
@@ -354,6 +395,11 @@ metadata/anim_info = {
 "offset": Vector2(-178, -272),
 "pivot": "feet",
 "width": 301.0
+},
+&"melee": {
+"offset": Vector2(-96, -272),
+"pivot": "feet",
+"width": 206.0
 },
 &"patrol": {
 "offset": Vector2(-69, -272),

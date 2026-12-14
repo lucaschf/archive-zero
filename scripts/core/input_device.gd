@@ -26,6 +26,17 @@ const NINTENDO_NAMES: Dictionary = {
 	JOY_BUTTON_LEFT_SHOULDER: "L", JOY_BUTTON_RIGHT_SHOULDER: "R",
 	JOY_BUTTON_START: "+", JOY_BUTTON_BACK: "-",
 }
+## D-pad buttons have no glyph in every font: they get translated names.
+const DPAD_KEYS: Dictionary = {
+	JOY_BUTTON_DPAD_UP: "PAD_DPAD_UP", JOY_BUTTON_DPAD_DOWN: "PAD_DPAD_DOWN",
+	JOY_BUTTON_DPAD_LEFT: "PAD_DPAD_LEFT", JOY_BUTTON_DPAD_RIGHT: "PAD_DPAD_RIGHT",
+}
+## Virtual actions for hints: a pair of directions shown as one label.
+## On a gamepad they read "stick or D-pad"; on a keyboard, both keys.
+const PAIRS: Dictionary = {
+	&"move": [&"move_left", &"move_right"],
+	&"climb": [&"move_up", &"move_down"],
+}
 const STICK_THRESHOLD: float = 0.5
 
 var using_gamepad: bool = false
@@ -87,6 +98,11 @@ static func family_of(device: int) -> Family:
 
 ## Label of the first binding of `action` for the device in use ("E", "X", "□"...).
 func label(action: StringName) -> String:
+	if PAIRS.has(action):
+		var pair: Array = PAIRS[action]
+		if using_gamepad and not using_touch:
+			return tr("PAD_STICK_OR_DPAD")
+		return "%s %s" % [label(pair[0]), label(pair[1])]
 	if using_touch:
 		var key: String = "TOUCH_" + String(action).to_upper()
 		if TranslationServer.translate(key) != key:
@@ -101,7 +117,10 @@ func label(action: StringName) -> String:
 					names = PLAYSTATION_NAMES
 				elif family == Family.NINTENDO:
 					names = NINTENDO_NAMES
-				return str(names.get(button.button_index, "?"))
+				if names.has(button.button_index):
+					return str(names[button.button_index])
+				if DPAD_KEYS.has(button.button_index):
+					return tr(DPAD_KEYS[button.button_index])
 	for ev: InputEvent in events:
 		var key: InputEventKey = ev as InputEventKey
 		if key:

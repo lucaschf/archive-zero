@@ -15,11 +15,14 @@ func _ready() -> void:
 
 func _run() -> void:
 	await _test_start()
+	_test_hint_labels()
 	await _test_intro()
 	await _test_radio()
 	await _test_ledge_climb()
 	await _test_ladder()
+	await _test_seen_through_hatch()
 	await _test_ammo_pickup()
+	await _test_medkit_pickup()
 	await _test_checkpoint_and_respawn()
 	await _test_exit()
 	print("TESTS %s (%d failed)" % ["PASSED" if _fails == 0 else "FAILED", _fails])
@@ -34,6 +37,25 @@ func _test_start() -> void:
 	_check(_level.hud.toast_label.visible and _level.hud.toast_label.text == tr("ACT1_LEVEL1_TITLE"), "level title shown")
 	_check(_level.hud.hint_label.visible, "movement hint shown at the start")
 	_check(not Alarm.active, "no alarm at the start")
+
+
+func _test_hint_labels() -> void:
+	print("hint labels on every device")
+	var device: Node = get_tree().root.get_node(^"InputDevice")
+	for pad: bool in [false, true]:
+		device.set(&"using_gamepad", pad)
+		for family: int in [0, 1, 2]:
+			device.set(&"family", family)
+			var bad: Array[String] = []
+			for action: StringName in [&"move", &"climb", &"jump", &"move_up", &"crouch", &"interact", &"shoot", &"pause"]:
+				var text: String = device.call(&"label", action)
+				if text.is_empty() or "?" in text:
+					bad.append("%s=%s" % [action, text])
+			_check(bad.is_empty(), "%s family %d: every hint action has a name %s" % ["gamepad" if pad else "keyboard", family, bad])
+			if not pad:
+				break
+	device.set(&"using_gamepad", false)
+	device.set(&"family", 0)
 
 
 func _test_intro() -> void:
@@ -177,6 +199,31 @@ func _test_ladder() -> void:
 	_check(_kaia.state != Kaia.State.CLIMB, "steps off the ladder")
 
 
+func _test_seen_through_hatch() -> void:
+	print("soldier on alert notices Kaia climbing out of the hatch")
+	await _load_level()
+	var soldier: ConcordSoldier = _level.get_node("Enemies/SoldierUpper")
+	var ladder: Node2D = _level.get_node("Ladder")
+	_freeze_enemies()
+	_place(Vector2(ladder.global_position.x, 899.0))
+	_kaia.health = 99
+	Input.action_press(&"move_up")
+	for i: int in 400:
+		await _ticks(1)
+		if _kaia.global_position.y < 240.0 + 185.0:
+			break
+	Input.action_release(&"move_up")
+	_check(_kaia.state == Kaia.State.CLIMB, "Kaia on the ladder, head above the upper floor (feet y %d)" % _kaia.global_position.y)
+	soldier.global_position = Vector2(ladder.global_position.x + 110.0, 239.0)
+	soldier.facing = 1  # looking away from the hatch
+	soldier.process_mode = Node.PROCESS_MODE_INHERIT
+	_level.get_node("Enemies").process_mode = Node.PROCESS_MODE_INHERIT
+	soldier.start_search(soldier.global_position)
+	await _ticks(10)
+	_check(soldier.sees_player, "he notices her (state %s)" % ConcordSoldier.State.keys()[soldier.state])
+	_check(soldier.facing == -1, "and turns to her")
+
+
 func _test_ammo_pickup() -> void:
 	print("ammo pickup")
 	await _load_level()
@@ -189,6 +236,28 @@ func _test_ammo_pickup() -> void:
 	Input.action_release(&"move_right")
 	_check(_kaia.ammo == 8, "picks up 6 rounds (ammo %d)" % _kaia.ammo)
 	_check(not is_instance_valid(box), "box is gone")
+	_check(_sfx_playing("ammo_pickup"), "plays the ammo pickup sound")
+
+
+func _test_medkit_pickup() -> void:
+	print("medkit pickup")
+	await _load_level()
+	_freeze_enemies()
+	var kit: Node2D = _level.get_node("Props/Medkit1")
+	_kaia.health = _kaia.max_health
+	_place(kit.global_position + Vector2(-200.0, -1.0))
+	Input.action_press(&"move_right")
+	await _ticks(40)
+	Input.action_release(&"move_right")
+	_check(is_instance_valid(kit), "left on the floor while Kaia is unhurt")
+	_kaia.health = 2
+	_place(kit.global_position + Vector2(-200.0, -1.0))
+	Input.action_press(&"move_right")
+	await _ticks(40)
+	Input.action_release(&"move_right")
+	_check(_kaia.health == 4, "heals 2 (health %d)" % _kaia.health)
+	_check(not is_instance_valid(kit), "medkit is gone")
+	_check(_sfx_playing("medkit_pickup"), "plays the medkit pickup sound")
 
 
 func _test_checkpoint_and_respawn() -> void:
@@ -261,6 +330,14 @@ func _freeze_enemies() -> void:
 	enemies.process_mode = Node.PROCESS_MODE_DISABLED
 	for node: Node in enemies.get_children():
 		node.remove_from_group(&"enemies")
+
+
+func _sfx_playing(sound: String) -> bool:
+	for p: Node in get_tree().root.get_node(^"Sfx").get_children():
+		var player: AudioStreamPlayer2D = p as AudioStreamPlayer2D
+		if player and player.stream and sound in player.stream.resource_path:
+			return true
+	return false
 
 
 func _place(pos: Vector2) -> void:
