@@ -1,0 +1,44 @@
+{
+  "character": "hauler",
+  "sheet": "hauler_charge_sheet.png",
+  "frame_size": [
+    485,
+    466
+  ],
+  "pivot": {
+    "x": 241,
+    "y": 458,
+    "note": "y is the feet baseline"
+  },
+  "src_bottom": [
+    922.32,
+    922.32,
+    920.54,
+    908.93,
+    918.75,
+    909.82
+  ],
+  "status": "ok",
+  "animations": [
+    {
+      "name": "charge_windup",
+      "frames": [
+        0,
+        1
+      ],
+      "fps": 4,
+      "loop": false
+    },
+    {
+      "name": "charge",
+      "frames": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 12,
+      "loop": true
+    }
+  ]
+}

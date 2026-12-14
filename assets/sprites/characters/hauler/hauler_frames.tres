@@ -1,0 +1,399 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/hauler/hauler_charge/hauler_charge_sheet.png" id="1_whpst"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/hauler/hauler_stunned/hauler_stunned_sheet.png" id="2_h5vb0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/hauler/hauler_destroyed/hauler_destroyed_sheet.png" id="3_t5th4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/hauler/hauler_idle/hauler_idle_sheet.png" id="4_mhard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/hauler/hauler_slam/hauler_slam_sheet.png" id="5_7rwif"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/hauler/hauler_throw/hauler_throw_sheet.png" id="6_ca024"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/hauler/hauler_walk/hauler_walk_sheet.png" id="7_mk8i4"]
+
+[sub_resource type="AtlasTexture" id="charge_charge_00"]
+atlas = ExtResource("1_whpst")
+region = Rect2(970, 0, 485, 466)
+
+[sub_resource type="AtlasTexture" id="charge_charge_01"]
+atlas = ExtResource("1_whpst")
+region = Rect2(1455, 0, 485, 466)
+
+[sub_resource type="AtlasTexture" id="charge_charge_02"]
+atlas = ExtResource("1_whpst")
+region = Rect2(1940, 0, 485, 466)
+
+[sub_resource type="AtlasTexture" id="charge_charge_03"]
+atlas = ExtResource("1_whpst")
+region = Rect2(2425, 0, 485, 466)
+
+[sub_resource type="AtlasTexture" id="charge_windup_charge_00"]
+atlas = ExtResource("1_whpst")
+region = Rect2(0, 0, 485, 466)
+
+[sub_resource type="AtlasTexture" id="charge_windup_charge_01"]
+atlas = ExtResource("1_whpst")
+region = Rect2(485, 0, 485, 466)
+
+[sub_resource type="AtlasTexture" id="core_hit_stunned_00"]
+atlas = ExtResource("2_h5vb0")
+region = Rect2(548, 0, 274, 536)
+
+[sub_resource type="AtlasTexture" id="core_hit_stunned_01"]
+atlas = ExtResource("2_h5vb0")
+region = Rect2(274, 0, 274, 536)
+
+[sub_resource type="AtlasTexture" id="core_hit_stunned_02"]
+atlas = ExtResource("2_h5vb0")
+region = Rect2(548, 0, 274, 536)
+
+[sub_resource type="AtlasTexture" id="core_hit_stunned_03"]
+atlas = ExtResource("2_h5vb0")
+region = Rect2(274, 0, 274, 536)
+
+[sub_resource type="AtlasTexture" id="destroyed_destroyed_00"]
+atlas = ExtResource("3_t5th4")
+region = Rect2(0, 0, 418, 486)
+
+[sub_resource type="AtlasTexture" id="destroyed_destroyed_01"]
+atlas = ExtResource("3_t5th4")
+region = Rect2(418, 0, 418, 486)
+
+[sub_resource type="AtlasTexture" id="destroyed_destroyed_02"]
+atlas = ExtResource("3_t5th4")
+region = Rect2(836, 0, 418, 486)
+
+[sub_resource type="AtlasTexture" id="destroyed_destroyed_03"]
+atlas = ExtResource("3_t5th4")
+region = Rect2(1254, 0, 418, 486)
+
+[sub_resource type="AtlasTexture" id="destroyed_destroyed_04"]
+atlas = ExtResource("3_t5th4")
+region = Rect2(1672, 0, 418, 486)
+
+[sub_resource type="AtlasTexture" id="destroyed_destroyed_05"]
+atlas = ExtResource("3_t5th4")
+region = Rect2(2090, 0, 418, 486)
+
+[sub_resource type="AtlasTexture" id="idle_idle_00"]
+atlas = ExtResource("4_mhard")
+region = Rect2(0, 0, 291, 536)
+
+[sub_resource type="AtlasTexture" id="idle_idle_01"]
+atlas = ExtResource("4_mhard")
+region = Rect2(291, 0, 291, 536)
+
+[sub_resource type="AtlasTexture" id="idle_idle_02"]
+atlas = ExtResource("4_mhard")
+region = Rect2(582, 0, 291, 536)
+
+[sub_resource type="AtlasTexture" id="idle_idle_03"]
+atlas = ExtResource("4_mhard")
+region = Rect2(873, 0, 291, 536)
+
+[sub_resource type="AtlasTexture" id="slam_slam_00"]
+atlas = ExtResource("5_7rwif")
+region = Rect2(0, 0, 386, 616)
+
+[sub_resource type="AtlasTexture" id="slam_slam_01"]
+atlas = ExtResource("5_7rwif")
+region = Rect2(386, 0, 386, 616)
+
+[sub_resource type="AtlasTexture" id="slam_slam_02"]
+atlas = ExtResource("5_7rwif")
+region = Rect2(772, 0, 386, 616)
+
+[sub_resource type="AtlasTexture" id="slam_slam_03"]
+atlas = ExtResource("5_7rwif")
+region = Rect2(1158, 0, 386, 616)
+
+[sub_resource type="AtlasTexture" id="slam_slam_04"]
+atlas = ExtResource("5_7rwif")
+region = Rect2(1544, 0, 386, 616)
+
+[sub_resource type="AtlasTexture" id="slam_slam_05"]
+atlas = ExtResource("5_7rwif")
+region = Rect2(1930, 0, 386, 616)
+
+[sub_resource type="AtlasTexture" id="stunned_stunned_00"]
+atlas = ExtResource("2_h5vb0")
+region = Rect2(0, 0, 274, 536)
+
+[sub_resource type="AtlasTexture" id="stunned_stunned_01"]
+atlas = ExtResource("2_h5vb0")
+region = Rect2(274, 0, 274, 536)
+
+[sub_resource type="AtlasTexture" id="stunned_stunned_02"]
+atlas = ExtResource("2_h5vb0")
+region = Rect2(548, 0, 274, 536)
+
+[sub_resource type="AtlasTexture" id="stunned_stunned_03"]
+atlas = ExtResource("2_h5vb0")
+region = Rect2(822, 0, 274, 536)
+
+[sub_resource type="AtlasTexture" id="throw_throw_00"]
+atlas = ExtResource("6_ca024")
+region = Rect2(0, 0, 511, 646)
+
+[sub_resource type="AtlasTexture" id="throw_throw_01"]
+atlas = ExtResource("6_ca024")
+region = Rect2(511, 0, 511, 646)
+
+[sub_resource type="AtlasTexture" id="throw_throw_02"]
+atlas = ExtResource("6_ca024")
+region = Rect2(1022, 0, 511, 646)
+
+[sub_resource type="AtlasTexture" id="throw_throw_03"]
+atlas = ExtResource("6_ca024")
+region = Rect2(1533, 0, 511, 646)
+
+[sub_resource type="AtlasTexture" id="throw_throw_04"]
+atlas = ExtResource("6_ca024")
+region = Rect2(2044, 0, 511, 646)
+
+[sub_resource type="AtlasTexture" id="throw_throw_05"]
+atlas = ExtResource("6_ca024")
+region = Rect2(2555, 0, 511, 646)
+
+[sub_resource type="AtlasTexture" id="walk_walk_00"]
+atlas = ExtResource("7_mk8i4")
+region = Rect2(0, 0, 360, 526)
+
+[sub_resource type="AtlasTexture" id="walk_walk_01"]
+atlas = ExtResource("7_mk8i4")
+region = Rect2(360, 0, 360, 526)
+
+[sub_resource type="AtlasTexture" id="walk_walk_02"]
+atlas = ExtResource("7_mk8i4")
+region = Rect2(720, 0, 360, 526)
+
+[sub_resource type="AtlasTexture" id="walk_walk_03"]
+atlas = ExtResource("7_mk8i4")
+region = Rect2(1080, 0, 360, 526)
+
+[sub_resource type="AtlasTexture" id="walk_walk_04"]
+atlas = ExtResource("7_mk8i4")
+region = Rect2(1440, 0, 360, 526)
+
+[sub_resource type="AtlasTexture" id="walk_walk_05"]
+atlas = ExtResource("7_mk8i4")
+region = Rect2(1800, 0, 360, 526)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("charge_charge_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("charge_charge_01")
+}, {
+"duration": 1.0,
+"texture": SubResource("charge_charge_02")
+}, {
+"duration": 1.0,
+"texture": SubResource("charge_charge_03")
+}],
+"loop": 1,
+"name": &"charge",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("charge_windup_charge_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("charge_windup_charge_01")
+}],
+"loop": 0,
+"name": &"charge_windup",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("core_hit_stunned_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("core_hit_stunned_01")
+}, {
+"duration": 1.0,
+"texture": SubResource("core_hit_stunned_02")
+}, {
+"duration": 1.0,
+"texture": SubResource("core_hit_stunned_03")
+}],
+"loop": 0,
+"name": &"core_hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("destroyed_destroyed_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("destroyed_destroyed_01")
+}, {
+"duration": 1.0,
+"texture": SubResource("destroyed_destroyed_02")
+}, {
+"duration": 1.0,
+"texture": SubResource("destroyed_destroyed_03")
+}, {
+"duration": 1.0,
+"texture": SubResource("destroyed_destroyed_04")
+}, {
+"duration": 1.0,
+"texture": SubResource("destroyed_destroyed_05")
+}],
+"loop": 0,
+"name": &"destroyed",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("idle_idle_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_idle_01")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_idle_02")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_idle_03")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("slam_slam_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("slam_slam_01")
+}, {
+"duration": 1.0,
+"texture": SubResource("slam_slam_02")
+}, {
+"duration": 1.0,
+"texture": SubResource("slam_slam_03")
+}, {
+"duration": 1.0,
+"texture": SubResource("slam_slam_04")
+}, {
+"duration": 1.0,
+"texture": SubResource("slam_slam_05")
+}],
+"loop": 0,
+"name": &"slam",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stunned_stunned_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("stunned_stunned_01")
+}, {
+"duration": 1.0,
+"texture": SubResource("stunned_stunned_02")
+}, {
+"duration": 1.0,
+"texture": SubResource("stunned_stunned_03")
+}],
+"loop": 1,
+"name": &"stunned",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("throw_throw_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("throw_throw_01")
+}, {
+"duration": 1.0,
+"texture": SubResource("throw_throw_02")
+}, {
+"duration": 1.0,
+"texture": SubResource("throw_throw_03")
+}, {
+"duration": 1.0,
+"texture": SubResource("throw_throw_04")
+}, {
+"duration": 1.0,
+"texture": SubResource("throw_throw_05")
+}],
+"loop": 0,
+"name": &"throw",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("walk_walk_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_walk_01")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_walk_02")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_walk_03")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_walk_04")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_walk_05")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
+metadata/anim_info = {
+&"charge": {
+"offset": Vector2(-241, -458),
+"pivot": "feet",
+"width": 485.0
+},
+&"charge_windup": {
+"offset": Vector2(-241, -458),
+"pivot": "feet",
+"width": 485.0
+},
+&"core_hit": {
+"offset": Vector2(-151, -528),
+"pivot": "feet",
+"width": 274.0
+},
+&"destroyed": {
+"offset": Vector2(-222, -478),
+"pivot": "feet",
+"width": 418.0
+},
+&"idle": {
+"offset": Vector2(-153, -528),
+"pivot": "feet",
+"width": 291.0
+},
+&"slam": {
+"offset": Vector2(-178, -608),
+"pivot": "feet",
+"width": 386.0
+},
+&"stunned": {
+"offset": Vector2(-151, -528),
+"pivot": "feet",
+"width": 274.0
+},
+&"throw": {
+"offset": Vector2(-246, -638),
+"pivot": "feet",
+"width": 511.0
+},
+&"walk": {
+"offset": Vector2(-174, -518),
+"pivot": "feet",
+"width": 360.0
+}
+}
+metadata/redo_sheets = PackedStringArray()

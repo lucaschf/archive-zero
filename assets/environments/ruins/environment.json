@@ -658,6 +658,54 @@
           ]
         }
       }
+    },
+    "ruins_freight_yard": {
+      "type": "sprites",
+      "scale": 0.55,
+      "sprites": {
+        "crane_tower": {
+          "file": "ruins_freight_yard/crane_tower.png",
+          "size": [
+            1146,
+            1126
+          ]
+        },
+        "winch": {
+          "file": "ruins_freight_yard/winch.png",
+          "size": [
+            171,
+            111
+          ]
+        },
+        "container_hanging": {
+          "file": "ruins_freight_yard/container_hanging.png",
+          "size": [
+            421,
+            308
+          ]
+        },
+        "container_wreck": {
+          "file": "ruins_freight_yard/container_wreck.png",
+          "size": [
+            400,
+            200
+          ]
+        },
+        "container_stack": {
+          "file": "ruins_freight_yard/container_stack.png",
+          "size": [
+            403,
+            356
+          ]
+        },
+        "arena_gate": {
+          "file": "ruins_freight_yard/arena_gate.png",
+          "size": [
+            602,
+            418
+          ]
+        }
+      }
     }
   }
 }

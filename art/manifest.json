@@ -610,6 +610,187 @@
           "notes": "Rifle strike: 0 ready, 1 wind-up, 2 strike, 3 follow-through, 4 recover. The hit lands on frame 2 (ConcordSoldier.MELEE_WINDUP)."
         }
       ]
+    },
+    "hauler": {
+      "source_dir": "art/source/characters/hauler",
+      "output_dir": "assets/sprites/characters/hauler",
+      "sheets": [
+        {
+          "source": "hauler_idle.jpg",
+          "expected": 4,
+          "scale_by": "max",
+          "height": 520,
+          "anchor": "feet",
+          "status": "ok",
+          "animations": [
+            {
+              "name": "idle",
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "source": "hauler_walk.jpg",
+          "expected": 6,
+          "scale_by": "max",
+          "height": 510,
+          "anchor": "torso",
+          "status": "ok",
+          "animations": [
+            {
+              "name": "walk",
+              "frames": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "fps": 8,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "source": "hauler_charge.jpg",
+          "expected": 6,
+          "scale_by": "max",
+          "height": 450,
+          "anchor": "torso",
+          "status": "ok",
+          "animations": [
+            {
+              "name": "charge_windup",
+              "frames": [
+                0,
+                1
+              ],
+              "fps": 4,
+              "loop": false
+            },
+            {
+              "name": "charge",
+              "frames": [
+                2,
+                3,
+                4,
+                5
+              ],
+              "fps": 12,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "source": "hauler_slam.jpg",
+          "expected": 6,
+          "scale_by": "max",
+          "height": 600,
+          "anchor": "feet",
+          "status": "ok",
+          "animations": [
+            {
+              "name": "slam",
+              "frames": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "fps": 8,
+              "loop": false
+            }
+          ]
+        },
+        {
+          "source": "hauler_throw.jpg",
+          "expected": 6,
+          "scale_by": "max",
+          "height": 630,
+          "anchor": "feet",
+          "status": "ok",
+          "animations": [
+            {
+              "name": "throw",
+              "frames": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          ]
+        },
+        {
+          "source": "hauler_stunned.jpg",
+          "expected": 4,
+          "scale_by": "max",
+          "height": 520,
+          "anchor": "feet",
+          "status": "ok",
+          "animations": [
+            {
+              "name": "stunned",
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 6,
+              "loop": true
+            },
+            {
+              "name": "core_hit",
+              "frames": [
+                2,
+                1,
+                2,
+                1
+              ],
+              "fps": 10,
+              "loop": false
+            }
+          ]
+        },
+        {
+          "source": "hauler_destroyed.jpg",
+          "expected": 6,
+          "scale_by": "max",
+          "height": 470,
+          "anchor": "feet",
+          "status": "ok",
+          "animations": [
+            {
+              "name": "destroyed",
+              "frames": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "fps": 6,
+              "loop": false
+            }
+          ]
+        }
+      ]
     }
   },
   "environments": {
@@ -985,6 +1166,38 @@
             },
             {
               "name": "apt_wall_kids"
+            }
+          ]
+        },
+        {
+          "name": "ruins_freight_yard",
+          "type": "sprites",
+          "source": "ruins_freight_yard.jpg",
+          "scale": 0.55,
+          "sprites": [
+            {
+              "name": "crane_tower",
+              "scale": 1.25
+            },
+            {
+              "name": "winch",
+              "scale": 0.27
+            },
+            {
+              "name": "container_hanging",
+              "scale": 0.55
+            },
+            {
+              "name": "container_wreck",
+              "scale": 0.5
+            },
+            {
+              "name": "container_stack",
+              "scale": 0.6
+            },
+            {
+              "name": "arena_gate",
+              "scale": 0.75
             }
           ]
         }

@@ -1,0 +1,68 @@
+{
+  "name": "hauler_walk",
+  "source": "hauler_walk.jpg",
+  "frame_size": [
+    360,
+    526
+  ],
+  "frame_count": 6,
+  "pivot": {
+    "x": 174,
+    "y": 518,
+    "note": "y is the feet baseline"
+  },
+  "scale_from_source": 0.7511,
+  "fps": 10,
+  "facing": "right",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 526,
+      "src_bottom": 832.22
+    },
+    {
+      "index": 1,
+      "x": 360,
+      "y": 0,
+      "w": 360,
+      "h": 526,
+      "src_bottom": 832.97
+    },
+    {
+      "index": 2,
+      "x": 720,
+      "y": 0,
+      "w": 360,
+      "h": 526,
+      "src_bottom": 832.22
+    },
+    {
+      "index": 3,
+      "x": 1080,
+      "y": 0,
+      "w": 360,
+      "h": 526,
+      "src_bottom": 832.22
+    },
+    {
+      "index": 4,
+      "x": 1440,
+      "y": 0,
+      "w": 360,
+      "h": 526,
+      "src_bottom": 832.97
+    },
+    {
+      "index": 5,
+      "x": 1800,
+      "y": 0,
+      "w": 360,
+      "h": 526,
+      "src_bottom": 832.22
+    }
+  ],
+  "warnings": []
+}

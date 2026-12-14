@@ -1,0 +1,44 @@
+{
+  "character": "hauler",
+  "sheet": "hauler_stunned_sheet.png",
+  "frame_size": [
+    274,
+    536
+  ],
+  "pivot": {
+    "x": 151,
+    "y": 528,
+    "note": "y is the feet baseline"
+  },
+  "src_bottom": [
+    564.01,
+    564.01,
+    564.01,
+    564.01
+  ],
+  "status": "ok",
+  "animations": [
+    {
+      "name": "stunned",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 6,
+      "loop": true
+    },
+    {
+      "name": "core_hit",
+      "frames": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "fps": 10,
+      "loop": false
+    }
+  ]
+}
