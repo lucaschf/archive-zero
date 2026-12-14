@@ -59,12 +59,13 @@ func _run() -> void:
 	kaia.global_position = Vector2(level.get_node("Flow/RadioFirstContact").global_position.x, 899.0)
 	kaia.reset_physics_interpolation()
 	camera.reset_smoothing()
-	for pair: Array in [[2.5, "echo"], [4.5, "kaia"]]:
-		await get_tree().create_timer(pair[0]).timeout
+	for speaker: String in ["echo", "kaia"]:
+		await get_tree().create_timer(2.5).timeout
 		var shot: Image = get_viewport().get_texture().get_image()
-		var radio_path: String = "%s/act1_level1_radio_%s.png" % [OUT_DIR, pair[1]]
+		var radio_path: String = "%s/act1_level1_radio_%s.png" % [OUT_DIR, speaker]
 		shot.save_png(ProjectSettings.globalize_path(radio_path))
 		print("saved ", radio_path)
+		level.hud.radio.advance()  # the line is fully typed: go to the next one
 	get_tree().quit(0)
 
 

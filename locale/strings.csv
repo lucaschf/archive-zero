@@ -41,3 +41,5 @@ DLG_ECHO_FIRST_CONTACT_02,"That's what the Concord told you. You came anyway.","
 DLG_KAIA_FIRST_CONTACT_02,"Your broadcast said the truth is under the city. Archive Zero.","Sua transmissão disse que a verdade está debaixo da cidade. No Arquivo Zero."
 DLG_ECHO_FIRST_CONTACT_03,"Then keep heading east. Call me Echo. And stay out of the patrols' sight.","Então siga para o leste. Pode me chamar de Eco. E fique longe da vista das patrulhas."
 DLG_KAIA_FIRST_CONTACT_03,"A voice in the static, giving orders. Great.","Uma voz na estática dando ordens. Ótimo."
+PROMPT_CONTINUE,{key} Continue ▶,{key} Continuar ▶
+PROMPT_CONTINUE_TOUCH,Tap to continue ▶,Toque para continuar ▶

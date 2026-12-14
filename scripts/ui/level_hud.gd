@@ -15,6 +15,17 @@ extends CanvasLayer
 var _toast_tween: Tween = null
 
 
+func _ready() -> void:
+	radio.started.connect(_set_cutscene.bind(true))
+	radio.finished.connect(_set_cutscene.bind(false))
+
+
+## While the radio plays, the rest of the HUD steps aside for the letterbox bars.
+func _set_cutscene(on: bool) -> void:
+	for node: CanvasItem in [status, alert_label, takedown_prompt, hint_label, toast_label]:
+		node.self_modulate.a = 0.0 if on else 1.0
+
+
 func set_hint(text: String) -> void:
 	hint_label.text = text
 	hint_label.visible = text != ""

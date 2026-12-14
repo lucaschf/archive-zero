@@ -101,6 +101,10 @@ func _on_radio_triggered(trigger: RadioTrigger) -> void:
 	if _radio_played.has(id) or trigger.conversation == null:
 		return
 	_radio_played[id] = true
+	var touch: CanvasLayer = get_node_or_null(^"TouchControls") as CanvasLayer
+	if touch and not hud.radio.is_playing():
+		touch.hide()
+		hud.radio.finished.connect(touch.show, CONNECT_ONE_SHOT)
 	hud.radio.play(trigger.conversation)
 
 
