@@ -41,6 +41,20 @@ const ALARM_DELAY: float = 5.0
 const LOSE_SIGHT_TIME: float = 2.5
 ## When he loses her he runs on this far in the direction she was heading.
 const CHASE_LEAD: float = 320.0
+## Combat footwork: he starts closing in only when she is this much past his
+## preferred distance, and stops this much inside it, so he does not stutter.
+const ADVANCE_MARGIN: float = 90.0
+const STOP_MARGIN: float = 40.0
+## Walk animations play faster when he moves faster than they were drawn for.
+const WALK_ANIM_SPEED: Dictionary = {&"patrol": WALK_SPEED, &"search": 130.0}
+## He must stand still this long before the walk animation gives way to a standing one.
+const STILL_ANIM_DELAY: float = 0.2
+## Standing and walking poses stay on screen at least this long, so one-frame
+## flashes between them do not read as glitches.
+const POSE_HOLD: float = 0.18
+const POSES: Array[StringName] = [&"idle", &"alert", &"patrol", &"search"]
+## Kaia must be this far to one side before he turns to face her.
+const TURN_DEADZONE: float = 30.0
 ## In combat or search he notices Kaia this close in any direction (not through walls).
 const AWARE_RADIUS: float = 380.0
 const AWARE_RADIUS_CROUCHED: float = 220.0
@@ -117,6 +131,9 @@ var _look_timer: float = 0.0
 var _shoot_anim: float = 0.0
 var _anim_info: Dictionary = {}
 var _burst_left: int = 0
+var _advancing: bool = false
+var _still_time: float = 0.0
+var _pose_time: float = 0.0
 ## Set after he finds a body or takes a hit: he stays quicker to spot Kaia.
 var _alerted: bool = false
 var _body_check: float = 0.0
@@ -189,6 +206,8 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	_shoot_anim = maxf(_shoot_anim - delta, 0.0)
+	_still_time = 0.0 if absf(velocity.x) > 10.0 else _still_time + delta
+	_pose_time += delta
 	_update_sprite()
 	queue_redraw()
 
@@ -327,11 +346,12 @@ func _combat(player: Kaia, delta: float) -> void:
 			return
 		var dist: float = absf(player.global_position.x - global_position.x)
 		var max_dist: float = lerpf(PREFERRED_DISTANCE.y, CLOSE_IN_DISTANCE, clampf(combat_time / CLOSE_IN_TIME, 0.0, 1.0))
-		var move: float = 0.0
-		if dist > max_dist:
-			move = float(facing)
-		elif dist < PREFERRED_DISTANCE.x:
-			move = -float(facing)
+		if dist > max_dist + ADVANCE_MARGIN:
+			_advancing = true
+		elif dist < max_dist - STOP_MARGIN:
+			_advancing = false
+		var firing: bool = _burst_left > 0 or _shoot_anim > 0.0 or _aim > 0.0
+		var move: float = float(facing) if _advancing and not firing else 0.0
 		velocity.x = move * CHASE_SPEED if (move == 0.0 or _floor_ahead(int(signf(move)))) else 0.0
 		_cooldown -= delta
 		if _cooldown <= 0.0:
@@ -520,7 +540,7 @@ func _enter(new_state: State) -> void:
 
 ## Animation for the current state; walking states fall back to idle when standing still.
 func _anim_for(s: State) -> StringName:
-	var moving: bool = absf(velocity.x) > 10.0
+	var moving: bool = _still_time < STILL_ANIM_DELAY
 	match s:
 		State.PATROL, State.RETURN: return &"patrol" if moving else &"idle"
 		State.SUSPICIOUS: return &"suspicious"
@@ -544,8 +564,14 @@ func _update_sprite(state_changed_now: bool = false) -> void:
 	var anim: StringName = _anim_for(state)
 	if not sprite_frames.has_animation(anim):
 		anim = &"idle"
+	if anim != sprite.animation and anim in POSES and sprite.animation in POSES and _pose_time < POSE_HOLD:
+		anim = sprite.animation
 	if anim != sprite.animation or state_changed_now and anim in [&"alert", &"suspicious", &"shoot", &"melee"]:
 		sprite.play(anim)
+		_pose_time = 0.0
+	sprite.speed_scale = 1.0
+	if WALK_ANIM_SPEED.has(anim) and absf(velocity.x) > 10.0:
+		sprite.speed_scale = clampf(absf(velocity.x) / float(WALK_ANIM_SPEED[anim]), 1.0, 2.2)
 	sprite.flip_h = facing < 0
 	var info: Dictionary = _anim_info.get(anim, {})
 	if not info.is_empty():
@@ -572,7 +598,7 @@ func _walk_to(x: float, speed: float) -> bool:
 
 
 func _set_facing(target_x: float) -> void:
-	if absf(target_x - global_position.x) > 2.0:
+	if absf(target_x - global_position.x) > TURN_DEADZONE:
 		facing = 1 if target_x > global_position.x else -1
 
 

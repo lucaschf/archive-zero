@@ -901,7 +901,7 @@
           "name": "ruins_medkit",
           "type": "sprites",
           "source": "ruins_medkit.jpg",
-          "scale": 0.13,
+          "scale": 0.095,
           "sprites": [
             {
               "name": "medkit"

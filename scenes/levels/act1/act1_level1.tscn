@@ -428,10 +428,10 @@ position = Vector2(6050, 900)
 position = Vector2(8450, 520)
 
 [node name="Medkit1" parent="Props" instance=ExtResource("35_medkit_pickup")]
-position = Vector2(6560, 900)
+position = Vector2(6330, 240)
 
 [node name="Medkit2" parent="Props" instance=ExtResource("35_medkit_pickup")]
-position = Vector2(7600, 900)
+position = Vector2(8050, 680)
 
 [node name="Enemies" type="Node2D" parent="."]
 
