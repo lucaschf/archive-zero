@@ -87,6 +87,7 @@ jobs:
           cp -r build/web _site/play
 
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
         with:
           path: _site
 
@@ -100,6 +101,8 @@ jobs:
 
   pages:
     needs: build
+    # The github-pages environment only accepts main; tags are cut from main, already published.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
