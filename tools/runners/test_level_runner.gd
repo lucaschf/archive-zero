@@ -210,6 +210,7 @@ func _test_ammo_pickup() -> void:
 	Input.action_release(&"move_right")
 	_check(_kaia.ammo == 8, "picks up 6 rounds (ammo %d)" % _kaia.ammo)
 	_check(not is_instance_valid(box), "box is gone")
+	_check(_sfx_playing("ammo_pickup"), "plays the ammo pickup sound")
 
 
 func _test_medkit_pickup() -> void:
@@ -230,6 +231,7 @@ func _test_medkit_pickup() -> void:
 	Input.action_release(&"move_right")
 	_check(_kaia.health == 4, "heals 2 (health %d)" % _kaia.health)
 	_check(not is_instance_valid(kit), "medkit is gone")
+	_check(_sfx_playing("medkit_pickup"), "plays the medkit pickup sound")
 
 
 func _test_checkpoint_and_respawn() -> void:
@@ -302,6 +304,14 @@ func _freeze_enemies() -> void:
 	enemies.process_mode = Node.PROCESS_MODE_DISABLED
 	for node: Node in enemies.get_children():
 		node.remove_from_group(&"enemies")
+
+
+func _sfx_playing(sound: String) -> bool:
+	for p: Node in get_tree().root.get_node(^"Sfx").get_children():
+		var player: AudioStreamPlayer2D = p as AudioStreamPlayer2D
+		if player and player.stream and sound in player.stream.resource_path:
+			return true
+	return false
 
 
 func _place(pos: Vector2) -> void:
