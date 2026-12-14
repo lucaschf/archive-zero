@@ -2,57 +2,65 @@
 
 [ext_resource type="Script" path="res://scripts/levels/level.gd" id="1_level"]
 [ext_resource type="PackedScene" path="res://scenes/levels/ruins_background.tscn" id="2_ruins_background"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_walls_2/wall_office.png" id="3_wall_office"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_residential_walls/wall_apartments.png" id="3_wall_apartments"]
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_walls/wall_a.png" id="4_wall_a"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_walls_2/wall_shop.png" id="5_wall_shop"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_walls/wall_b.png" id="6_wall_b"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_residential_walls/wall_school.png" id="5_wall_school"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_residential_walls/wall_sheared.png" id="6_wall_sheared"]
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_walls_2/wall_brick.png" id="7_wall_brick"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_interior/interior_wall_edge.png" id="8_interior_wall_edge"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_interior/interior_wall.png" id="9_interior_wall"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_interior/interior_wall_bricks.png" id="10_interior_wall_bricks"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_interior/interior_wall_broken.png" id="11_interior_wall_broken"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_props/ground_floor.png" id="12_ground_floor"]
-[ext_resource type="PackedScene" path="res://scenes/levels/ruins/slab_short.tscn" id="13_slab_short"]
-[ext_resource type="PackedScene" path="res://scenes/levels/ruins/slab_medium.tscn" id="14_slab_medium"]
-[ext_resource type="PackedScene" path="res://scenes/levels/ruins/girder_bridge.tscn" id="15_girder_bridge"]
-[ext_resource type="PackedScene" path="res://scenes/levels/ruins/catwalk.tscn" id="16_catwalk"]
-[ext_resource type="PackedScene" path="res://scenes/levels/ruins/slab_medium_solid.tscn" id="17_slab_medium_solid"]
-[ext_resource type="PackedScene" path="res://scenes/levels/ruins/hanging_slab_solid.tscn" id="18_hanging_slab_solid"]
-[ext_resource type="PackedScene" path="res://scenes/levels/ruins/girder_bridge_solid.tscn" id="19_girder_bridge_solid"]
-[ext_resource type="PackedScene" path="res://scenes/levels/ruins/catwalk_solid.tscn" id="20_catwalk_solid"]
-[ext_resource type="PackedScene" path="res://scenes/levels/ruins/slab_long_solid.tscn" id="21_slab_long_solid"]
-[ext_resource type="PackedScene" path="res://scenes/levels/ruins/interior_slab.tscn" id="22_interior_slab"]
-[ext_resource type="PackedScene" path="res://scenes/levels/ruins/interior_slab_solid.tscn" id="23_interior_slab_solid"]
-[ext_resource type="PackedScene" path="res://scenes/levels/ruins/interior_slab_broken_solid.tscn" id="24_interior_slab_broken_solid"]
-[ext_resource type="PackedScene" path="res://scenes/levels/ruins/interior_column_solid.tscn" id="25_interior_column_solid"]
-[ext_resource type="PackedScene" path="res://scenes/levels/ruins/scaffold.tscn" id="26_scaffold"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_interior/interior_ladder.png" id="27_interior_ladder"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/car_wreck.png" id="28_car_wreck"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/streetlamp.png" id="29_streetlamp"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_props/crate.png" id="30_crate"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_props/rubble.png" id="31_rubble"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/sandbags.png" id="32_sandbags"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_props/oil_drum.png" id="33_oil_drum"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/trash_heap.png" id="34_trash_heap"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/fallen_pillar.png" id="35_fallen_pillar"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/drum_stack.png" id="36_drum_stack"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/dead_tree.png" id="37_dead_tree"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/checkpoint_gate.png" id="38_checkpoint_gate"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_left_behind/sneakers.png" id="39_sneakers"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_left_behind/school_bag.png" id="40_school_bag"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_left_behind/teddy_bear.png" id="41_teddy_bear"]
-[ext_resource type="PackedScene" path="res://scenes/levels/common/ammo_pickup.tscn" id="42_ammo_pickup"]
-[ext_resource type="PackedScene" path="res://scenes/levels/common/medkit_pickup.tscn" id="43_medkit_pickup"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/concord_soldier.tscn" id="44_concord_soldier"]
-[ext_resource type="Script" path="res://scripts/levels/radio_trigger.gd" id="45_radio_trigger"]
-[ext_resource type="Resource" path="res://scenes/levels/act1/radio/echo_rooftops.tres" id="46_echo_rooftops"]
-[ext_resource type="Resource" path="res://scenes/levels/act1/radio/kaia_school_bag.tres" id="47_kaia_school_bag"]
-[ext_resource type="PackedScene" path="res://scenes/levels/common/checkpoint.tscn" id="48_checkpoint"]
-[ext_resource type="PackedScene" path="res://scenes/levels/common/level_exit.tscn" id="49_level_exit"]
-[ext_resource type="PackedScene" path="res://scenes/player/kaia.tscn" id="50_kaia"]
-[ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="51_level_hud"]
-[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="52_touch_controls"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/act1_ambient.wav" id="53_act1_ambient"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_walls/wall_b.png" id="8_wall_b"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_walls_2/wall_office.png" id="9_wall_office"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_interior/interior_wall_edge.png" id="10_interior_wall_edge"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_apartment_interior/apt_wall_door.png" id="11_apt_wall_door"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_apartment_interior/apt_wall_kids.png" id="12_apt_wall_kids"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_apartment_interior/apt_wall_kitchen.png" id="13_apt_wall_kitchen"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_apartment_interior/apt_wall_window.png" id="14_apt_wall_window"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_interior/interior_wall_broken.png" id="15_interior_wall_broken"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_props/ground_floor.png" id="16_ground_floor"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/slab_short.tscn" id="17_slab_short"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/slab_medium.tscn" id="18_slab_medium"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/girder_bridge.tscn" id="19_girder_bridge"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/catwalk.tscn" id="20_catwalk"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/slab_medium_solid.tscn" id="21_slab_medium_solid"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/hanging_slab_solid.tscn" id="22_hanging_slab_solid"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/girder_bridge_solid.tscn" id="23_girder_bridge_solid"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/catwalk_solid.tscn" id="24_catwalk_solid"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/slab_long_solid.tscn" id="25_slab_long_solid"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/interior_slab.tscn" id="26_interior_slab"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/interior_slab_solid.tscn" id="27_interior_slab_solid"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/interior_slab_broken_solid.tscn" id="28_interior_slab_broken_solid"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/interior_column_solid.tscn" id="29_interior_column_solid"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/scaffold.tscn" id="30_scaffold"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_interior/interior_ladder.png" id="31_interior_ladder"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_residential_dressing/slide.png" id="32_slide"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_residential_dressing/swing_set.png" id="33_swing_set"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/car_wreck.png" id="34_car_wreck"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/streetlamp.png" id="35_streetlamp"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_props/crate.png" id="36_crate"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_props/rubble.png" id="37_rubble"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/sandbags.png" id="38_sandbags"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_props/oil_drum.png" id="39_oil_drum"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/trash_heap.png" id="40_trash_heap"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_residential_dressing/bus_stop.png" id="41_bus_stop"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_residential_dressing/bus.png" id="42_bus"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/drum_stack.png" id="43_drum_stack"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_residential_dressing/billboard.png" id="44_billboard"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/dead_tree.png" id="45_dead_tree"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_dressing/checkpoint_gate.png" id="46_checkpoint_gate"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_left_behind/sneakers.png" id="47_sneakers"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_left_behind/school_bag.png" id="48_school_bag"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_left_behind/teddy_bear.png" id="49_teddy_bear"]
+[ext_resource type="PackedScene" path="res://scenes/levels/common/ammo_pickup.tscn" id="50_ammo_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/levels/common/medkit_pickup.tscn" id="51_medkit_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/concord_soldier.tscn" id="52_concord_soldier"]
+[ext_resource type="Script" path="res://scripts/levels/radio_trigger.gd" id="53_radio_trigger"]
+[ext_resource type="Resource" path="res://scenes/levels/act1/radio/echo_rooftops.tres" id="54_echo_rooftops"]
+[ext_resource type="Resource" path="res://scenes/levels/act1/radio/kaia_school_bag.tres" id="55_kaia_school_bag"]
+[ext_resource type="PackedScene" path="res://scenes/levels/common/checkpoint.tscn" id="56_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/levels/common/level_exit.tscn" id="57_level_exit"]
+[ext_resource type="PackedScene" path="res://scenes/player/kaia.tscn" id="58_kaia"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="59_level_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="60_touch_controls"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/act1_ambient.wav" id="61_act1_ambient"]
 
 [sub_resource type="RectangleShape2D" id="Shape_ground"]
 size = Vector2(12900, 200)
@@ -75,17 +83,18 @@ size = Vector2(100, 700)
 [node name="Act1Level2" type="Node2D"]
 script = ExtResource("1_level")
 title_key = "ACT1_LEVEL2_TITLE"
-music = ExtResource("53_act1_ambient")
+music = ExtResource("61_act1_ambient")
 
 [node name="RuinsBackground" parent="." instance=ExtResource("2_ruins_background")]
+modulate = Color(0.8, 0.72, 0.88, 1)
 
 [node name="BackWalls" type="Node2D" parent="."]
 z_index = -5
 
 [node name="Facade0" type="Sprite2D" parent="BackWalls"]
 modulate = Color(0.5, 0.4, 0.38, 1)
-position = Vector2(-120, 84)
-texture = ExtResource("3_wall_office")
+position = Vector2(-120, 11)
+texture = ExtResource("3_wall_apartments")
 centered = false
 
 [node name="Facade1" type="Sprite2D" parent="BackWalls"]
@@ -97,14 +106,14 @@ flip_h = true
 
 [node name="Facade2" type="Sprite2D" parent="BackWalls"]
 modulate = Color(0.5, 0.4, 0.38, 1)
-position = Vector2(1130, 83)
-texture = ExtResource("5_wall_shop")
+position = Vector2(1120, 26)
+texture = ExtResource("5_wall_school")
 centered = false
 
 [node name="Facade3" type="Sprite2D" parent="BackWalls"]
 modulate = Color(0.5, 0.4, 0.38, 1)
-position = Vector2(1640, 49)
-texture = ExtResource("6_wall_b")
+position = Vector2(1700, 24)
+texture = ExtResource("6_wall_sheared")
 centered = false
 flip_h = true
 
@@ -116,54 +125,54 @@ centered = false
 
 [node name="Facade5" type="Sprite2D" parent="BackWalls"]
 modulate = Color(0.5, 0.4, 0.38, 1)
-position = Vector2(2900, 49)
-texture = ExtResource("4_wall_a")
+position = Vector2(2900, 11)
+texture = ExtResource("3_wall_apartments")
 centered = false
 flip_h = true
 
 [node name="Facade6" type="Sprite2D" parent="BackWalls"]
 modulate = Color(0.5, 0.4, 0.38, 1)
-position = Vector2(3630, 84)
-texture = ExtResource("3_wall_office")
+position = Vector2(3620, 26)
+texture = ExtResource("5_wall_school")
 centered = false
 
 [node name="Facade7" type="Sprite2D" parent="BackWalls"]
 modulate = Color(0.5, 0.4, 0.38, 1)
 position = Vector2(4150, 49)
-texture = ExtResource("6_wall_b")
+texture = ExtResource("8_wall_b")
 centered = false
 flip_h = true
 
 [node name="Facade8" type="Sprite2D" parent="BackWalls"]
 modulate = Color(0.5, 0.4, 0.38, 1)
-position = Vector2(4900, 84)
-texture = ExtResource("7_wall_brick")
+position = Vector2(4900, 24)
+texture = ExtResource("6_wall_sheared")
 centered = false
 
 [node name="Facade9" type="Sprite2D" parent="BackWalls"]
 modulate = Color(0.5, 0.4, 0.38, 1)
-position = Vector2(5410, 49)
-texture = ExtResource("4_wall_a")
+position = Vector2(5460, 11)
+texture = ExtResource("3_wall_apartments")
 centered = false
 flip_h = true
 
 [node name="Facade10" type="Sprite2D" parent="BackWalls"]
 modulate = Color(0.5, 0.4, 0.38, 1)
-position = Vector2(6140, 83)
-texture = ExtResource("5_wall_shop")
+position = Vector2(6140, 84)
+texture = ExtResource("7_wall_brick")
 centered = false
 
 [node name="Facade11" type="Sprite2D" parent="BackWalls"]
 modulate = Color(0.5, 0.4, 0.38, 1)
 position = Vector2(9150, 49)
-texture = ExtResource("6_wall_b")
+texture = ExtResource("8_wall_b")
 centered = false
 flip_h = true
 
 [node name="Facade12" type="Sprite2D" parent="BackWalls"]
 modulate = Color(0.5, 0.4, 0.38, 1)
 position = Vector2(9900, 84)
-texture = ExtResource("3_wall_office")
+texture = ExtResource("9_wall_office")
 centered = false
 
 [node name="Facade13" type="Sprite2D" parent="BackWalls"]
@@ -176,13 +185,13 @@ flip_h = true
 [node name="Facade14" type="Sprite2D" parent="BackWalls"]
 modulate = Color(0.5, 0.4, 0.38, 1)
 position = Vector2(11150, 84)
-texture = ExtResource("7_wall_brick")
+texture = ExtResource("9_wall_office")
 centered = false
 
 [node name="Facade15" type="Sprite2D" parent="BackWalls"]
 modulate = Color(0.5, 0.4, 0.38, 1)
 position = Vector2(11660, 49)
-texture = ExtResource("6_wall_b")
+texture = ExtResource("8_wall_b")
 centered = false
 flip_h = true
 
@@ -190,79 +199,106 @@ flip_h = true
 z_index = -4
 
 [node name="EdgeLeft" type="Sprite2D" parent="Interior"]
-position = Vector2(6642, 457)
-texture = ExtResource("8_interior_wall_edge")
+position = Vector2(6642, 378)
+texture = ExtResource("10_interior_wall_edge")
+centered = false
+flip_h = true
+
+[node name="EdgeLeftLow" type="Sprite2D" parent="Interior"]
+position = Vector2(6642, 456)
+texture = ExtResource("10_interior_wall_edge")
 centered = false
 flip_h = true
 
 [node name="EdgeLeftTop" type="Sprite2D" parent="Interior"]
-position = Vector2(6642, 18)
-texture = ExtResource("8_interior_wall_edge")
+position = Vector2(6642, -140)
+texture = ExtResource("10_interior_wall_edge")
+centered = false
+flip_h = true
+
+[node name="EdgeLeftTopLow" type="Sprite2D" parent="Interior"]
+position = Vector2(6642, -62)
+texture = ExtResource("10_interior_wall_edge")
 centered = false
 flip_h = true
 
 [node name="Wall0" type="Sprite2D" parent="Interior"]
-position = Vector2(6900, 457)
-texture = ExtResource("9_interior_wall")
+modulate = Color(0.7, 0.6, 0.55, 1)
+position = Vector2(6900, 378)
+texture = ExtResource("11_apt_wall_door")
 centered = false
 
 [node name="WallTop0" type="Sprite2D" parent="Interior"]
-position = Vector2(6900, 18)
-texture = ExtResource("9_interior_wall")
+modulate = Color(0.7, 0.6, 0.55, 1)
+position = Vector2(6900, -140)
+texture = ExtResource("12_apt_wall_kids")
 centered = false
-flip_h = true
 
 [node name="Wall1" type="Sprite2D" parent="Interior"]
-position = Vector2(7333, 457)
-texture = ExtResource("10_interior_wall_bricks")
+modulate = Color(0.7, 0.6, 0.55, 1)
+position = Vector2(7333, 378)
+texture = ExtResource("13_apt_wall_kitchen")
 centered = false
-flip_h = true
 
 [node name="WallTop1" type="Sprite2D" parent="Interior"]
-position = Vector2(7333, 18)
-texture = ExtResource("9_interior_wall")
+modulate = Color(0.7, 0.6, 0.55, 1)
+position = Vector2(7333, -140)
+texture = ExtResource("14_apt_wall_window")
 centered = false
 
 [node name="Wall2" type="Sprite2D" parent="Interior"]
-position = Vector2(7766, 457)
-texture = ExtResource("9_interior_wall")
+modulate = Color(0.7, 0.6, 0.55, 1)
+position = Vector2(7766, 378)
+texture = ExtResource("14_apt_wall_window")
 centered = false
 
 [node name="WallTop2" type="Sprite2D" parent="Interior"]
-position = Vector2(7766, 181)
-texture = ExtResource("11_interior_wall_broken")
+position = Vector2(7766, 102)
+texture = ExtResource("15_interior_wall_broken")
 centered = false
 
 [node name="Wall3" type="Sprite2D" parent="Interior"]
-position = Vector2(8199, 457)
-texture = ExtResource("10_interior_wall_bricks")
+modulate = Color(0.7, 0.6, 0.55, 1)
+position = Vector2(8199, 378)
+texture = ExtResource("11_apt_wall_door")
 centered = false
-flip_h = true
 
 [node name="WallTop3" type="Sprite2D" parent="Interior"]
-position = Vector2(8199, 18)
-texture = ExtResource("9_interior_wall")
+modulate = Color(0.7, 0.6, 0.55, 1)
+position = Vector2(8199, -140)
+texture = ExtResource("13_apt_wall_kitchen")
 centered = false
 
 [node name="Wall4" type="Sprite2D" parent="Interior"]
-position = Vector2(8632, 457)
-texture = ExtResource("9_interior_wall")
+modulate = Color(0.7, 0.6, 0.55, 1)
+position = Vector2(8632, 378)
+texture = ExtResource("13_apt_wall_kitchen")
 centered = false
 
 [node name="WallTop4" type="Sprite2D" parent="Interior"]
-position = Vector2(8632, 18)
-texture = ExtResource("9_interior_wall")
+modulate = Color(0.7, 0.6, 0.55, 1)
+position = Vector2(8632, -140)
+texture = ExtResource("14_apt_wall_window")
 centered = false
-flip_h = true
 
 [node name="EdgeRight" type="Sprite2D" parent="Interior"]
-position = Vector2(9061, 457)
-texture = ExtResource("8_interior_wall_edge")
+position = Vector2(9061, 378)
+texture = ExtResource("10_interior_wall_edge")
+centered = false
+
+[node name="EdgeRightLow" type="Sprite2D" parent="Interior"]
+position = Vector2(9061, 456)
+texture = ExtResource("10_interior_wall_edge")
 centered = false
 
 [node name="EdgeRightTop" type="Sprite2D" parent="Interior"]
-position = Vector2(9061, 18)
-texture = ExtResource("8_interior_wall_edge")
+position = Vector2(9061, -140)
+texture = ExtResource("10_interior_wall_edge")
+centered = false
+
+[node name="EdgeRightTopLow" type="Sprite2D" parent="Interior"]
+position = Vector2(9061, -62)
+texture = ExtResource("10_interior_wall_edge")
 centered = false
 
 [node name="Ground" type="StaticBody2D" parent="."]
@@ -281,7 +317,7 @@ color = Color(0.3, 0.15, 0.08, 1)
 [node name="Sprite" type="Sprite2D" parent="Ground"]
 texture_repeat = 2
 position = Vector2(-6450, -137)
-texture = ExtResource("12_ground_floor")
+texture = ExtResource("16_ground_floor")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 12900, 133)
@@ -300,52 +336,52 @@ shape = SubResource("Shape_WallRight")
 
 [node name="Geometry" type="Node2D" parent="."]
 
-[node name="StreetSlab" parent="Geometry" instance=ExtResource("13_slab_short")]
+[node name="StreetSlab" parent="Geometry" instance=ExtResource("17_slab_short")]
 position = Vector2(1850, 700)
 
-[node name="StreetSlabHigh" parent="Geometry" instance=ExtResource("14_slab_medium")]
+[node name="StreetSlabHigh" parent="Geometry" instance=ExtResource("18_slab_medium")]
 position = Vector2(2350, 560)
 
-[node name="StreetGirder" parent="Geometry" instance=ExtResource("15_girder_bridge")]
+[node name="StreetGirder" parent="Geometry" instance=ExtResource("19_girder_bridge")]
 position = Vector2(2900, 510)
 
-[node name="StreetCatwalk" parent="Geometry" instance=ExtResource("16_catwalk")]
+[node name="StreetCatwalk" parent="Geometry" instance=ExtResource("20_catwalk")]
 position = Vector2(3350, 500)
 
-[node name="Roof1" parent="Geometry" instance=ExtResource("17_slab_medium_solid")]
+[node name="Roof1" parent="Geometry" instance=ExtResource("21_slab_medium_solid")]
 position = Vector2(3950, 470)
 
-[node name="RoofHanging" parent="Geometry" instance=ExtResource("18_hanging_slab_solid")]
+[node name="RoofHanging" parent="Geometry" instance=ExtResource("22_hanging_slab_solid")]
 position = Vector2(4480, 420)
 
-[node name="RoofGirder" parent="Geometry" instance=ExtResource("19_girder_bridge_solid")]
+[node name="RoofGirder" parent="Geometry" instance=ExtResource("23_girder_bridge_solid")]
 position = Vector2(4950, 400)
 
-[node name="RoofCatwalk" parent="Geometry" instance=ExtResource("20_catwalk_solid")]
+[node name="RoofCatwalk" parent="Geometry" instance=ExtResource("24_catwalk_solid")]
 position = Vector2(5450, 430)
 
-[node name="Roof2" parent="Geometry" instance=ExtResource("21_slab_long_solid")]
+[node name="Roof2" parent="Geometry" instance=ExtResource("25_slab_long_solid")]
 position = Vector2(6200, 400)
 
-[node name="BuildHatch" parent="Geometry" instance=ExtResource("22_interior_slab")]
+[node name="BuildHatch" parent="Geometry" instance=ExtResource("26_interior_slab")]
 position = Vector2(7020, 240)
 
-[node name="BuildUpper1" parent="Geometry" instance=ExtResource("23_interior_slab_solid")]
+[node name="BuildUpper1" parent="Geometry" instance=ExtResource("27_interior_slab_solid")]
 position = Vector2(7451, 240)
 
-[node name="BuildUpper2" parent="Geometry" instance=ExtResource("23_interior_slab_solid")]
+[node name="BuildUpper2" parent="Geometry" instance=ExtResource("27_interior_slab_solid")]
 position = Vector2(8100, 240)
 
-[node name="BuildUpperBroken" parent="Geometry" instance=ExtResource("24_interior_slab_broken_solid")]
+[node name="BuildUpperBroken" parent="Geometry" instance=ExtResource("28_interior_slab_broken_solid")]
 position = Vector2(8461, 240)
 
-[node name="BuildPillar" parent="Geometry" instance=ExtResource("25_interior_column_solid")]
+[node name="BuildPillar" parent="Geometry" instance=ExtResource("29_interior_column_solid")]
 position = Vector2(8950, 475)
 
-[node name="YardScaffold" parent="Geometry" instance=ExtResource("26_scaffold")]
+[node name="YardScaffold" parent="Geometry" instance=ExtResource("30_scaffold")]
 position = Vector2(10250, 721)
 
-[node name="YardGirder" parent="Geometry" instance=ExtResource("19_girder_bridge_solid")]
+[node name="YardGirder" parent="Geometry" instance=ExtResource("23_girder_bridge_solid")]
 position = Vector2(10750, 520)
 
 [node name="Ladder" type="Area2D" parent="." groups=["ladder"]]
@@ -358,180 +394,194 @@ shape = SubResource("Shape_ladder")
 
 [node name="Visual0" type="Sprite2D" parent="Ladder"]
 position = Vector2(0, -247.5)
-texture = ExtResource("27_interior_ladder")
+texture = ExtResource("31_interior_ladder")
 
 [node name="Visual1" type="Sprite2D" parent="Ladder"]
 position = Vector2(0, 11.5)
-texture = ExtResource("27_interior_ladder")
+texture = ExtResource("31_interior_ladder")
 
 [node name="Visual2" type="Sprite2D" parent="Ladder"]
 position = Vector2(0, 234)
-texture = ExtResource("27_interior_ladder")
+texture = ExtResource("31_interior_ladder")
 region_enabled = true
 region_rect = Rect2(0, 0, 139, 192)
 
 [node name="Props" type="Node2D" parent="."]
 
+[node name="Slide" type="Sprite2D" parent="Props"]
+position = Vector2(330, 900)
+texture = ExtResource("32_slide")
+offset = Vector2(0, -153)
+
+[node name="Swings" type="Sprite2D" parent="Props"]
+position = Vector2(760, 900)
+texture = ExtResource("33_swing_set")
+offset = Vector2(0, -167.5)
+
 [node name="Car" type="Sprite2D" parent="Props"]
 position = Vector2(1150, 900)
-texture = ExtResource("28_car_wreck")
+texture = ExtResource("34_car_wreck")
 offset = Vector2(0, -100)
 flip_h = true
 
 [node name="Lamp" type="Sprite2D" parent="Props"]
 position = Vector2(1550, 900)
-texture = ExtResource("29_streetlamp")
+texture = ExtResource("35_streetlamp")
 offset = Vector2(0, -241)
 
 [node name="Crate" type="Sprite2D" parent="Props"]
 position = Vector2(2600, 900)
-texture = ExtResource("30_crate")
+texture = ExtResource("36_crate")
 offset = Vector2(0, -65.5)
 
 [node name="Rubble" type="Sprite2D" parent="Props"]
 position = Vector2(3350, 900)
-texture = ExtResource("31_rubble")
+texture = ExtResource("37_rubble")
 offset = Vector2(0, -47.5)
 
 [node name="Bags" type="Sprite2D" parent="Props"]
 position = Vector2(4850, 900)
-texture = ExtResource("32_sandbags")
+texture = ExtResource("38_sandbags")
 offset = Vector2(0, -79.5)
 
 [node name="Drum" type="Sprite2D" parent="Props"]
 position = Vector2(5800, 900)
-texture = ExtResource("33_oil_drum")
+texture = ExtResource("39_oil_drum")
 offset = Vector2(0, -52)
 
 [node name="Trash" type="Sprite2D" parent="Props"]
 position = Vector2(7650, 900)
-texture = ExtResource("34_trash_heap")
+texture = ExtResource("40_trash_heap")
 offset = Vector2(0, -79.5)
 
 [node name="Crate2" type="Sprite2D" parent="Props"]
 position = Vector2(8450, 900)
-texture = ExtResource("30_crate")
+texture = ExtResource("36_crate")
 offset = Vector2(0, -65.5)
 
-[node name="Pillar" type="Sprite2D" parent="Props"]
-position = Vector2(9450, 900)
-texture = ExtResource("35_fallen_pillar")
-offset = Vector2(0, -75)
+[node name="BusStop" type="Sprite2D" parent="Props"]
+position = Vector2(9470, 900)
+texture = ExtResource("41_bus_stop")
+offset = Vector2(0, -171.5)
 
-[node name="Bags2" type="Sprite2D" parent="Props"]
-position = Vector2(9950, 900)
-texture = ExtResource("32_sandbags")
-offset = Vector2(0, -79.5)
-flip_h = true
+[node name="Bus" type="Sprite2D" parent="Props"]
+position = Vector2(10050, 900)
+texture = ExtResource("42_bus")
+offset = Vector2(0, -164)
 
 [node name="Drums" type="Sprite2D" parent="Props"]
-position = Vector2(10450, 900)
-texture = ExtResource("36_drum_stack")
+position = Vector2(10800, 900)
+texture = ExtResource("43_drum_stack")
 offset = Vector2(0, -140.5)
 
 [node name="Bags3" type="Sprite2D" parent="Props"]
-position = Vector2(11450, 900)
-texture = ExtResource("32_sandbags")
+position = Vector2(11000, 900)
+texture = ExtResource("38_sandbags")
 offset = Vector2(0, -79.5)
 flip_h = true
 
+[node name="Billboard" type="Sprite2D" parent="Props"]
+position = Vector2(11420, 900)
+texture = ExtResource("44_billboard")
+offset = Vector2(0, -183.5)
+
 [node name="Tree" type="Sprite2D" parent="Props"]
 position = Vector2(11750, 900)
-texture = ExtResource("37_dead_tree")
+texture = ExtResource("45_dead_tree")
 offset = Vector2(0, -190.5)
 
 [node name="Gate" type="Sprite2D" parent="Props"]
 position = Vector2(12150, 900)
-texture = ExtResource("38_checkpoint_gate")
+texture = ExtResource("46_checkpoint_gate")
 offset = Vector2(0, -84.5)
 
 [node name="Sneakers" type="Sprite2D" parent="Props"]
 position = Vector2(1500, 900)
-texture = ExtResource("39_sneakers")
+texture = ExtResource("47_sneakers")
 offset = Vector2(0, -14.5)
 
 [node name="SchoolBag" type="Sprite2D" parent="Props"]
 position = Vector2(6720, 900)
-texture = ExtResource("40_school_bag")
+texture = ExtResource("48_school_bag")
 offset = Vector2(0, -35)
 
 [node name="TeddyBear" type="Sprite2D" parent="Props"]
 position = Vector2(7180, 240)
-texture = ExtResource("41_teddy_bear")
+texture = ExtResource("49_teddy_bear")
 offset = Vector2(0, -34)
 
-[node name="Ammo1" parent="Props" instance=ExtResource("42_ammo_pickup")]
+[node name="Ammo1" parent="Props" instance=ExtResource("50_ammo_pickup")]
 position = Vector2(2350, 560)
 
-[node name="Ammo2" parent="Props" instance=ExtResource("42_ammo_pickup")]
+[node name="Ammo2" parent="Props" instance=ExtResource("50_ammo_pickup")]
 position = Vector2(7300, 900)
 
-[node name="Ammo3" parent="Props" instance=ExtResource("42_ammo_pickup")]
+[node name="Ammo3" parent="Props" instance=ExtResource("50_ammo_pickup")]
 position = Vector2(10850, 520)
 
-[node name="Medkit1" parent="Props" instance=ExtResource("43_medkit_pickup")]
+[node name="Medkit1" parent="Props" instance=ExtResource("51_medkit_pickup")]
 position = Vector2(5450, 430)
 
-[node name="Medkit2" parent="Props" instance=ExtResource("43_medkit_pickup")]
+[node name="Medkit2" parent="Props" instance=ExtResource("51_medkit_pickup")]
 position = Vector2(8460, 240)
 
 [node name="Enemies" type="Node2D" parent="."]
 
-[node name="SoldierPairA" parent="Enemies" instance=ExtResource("44_concord_soldier")]
+[node name="SoldierPairA" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(2850, 900)
 patrol_left = -160.0
 patrol_right = 160.0
 start_facing = 1
 
-[node name="SoldierPairB" parent="Enemies" instance=ExtResource("44_concord_soldier")]
+[node name="SoldierPairB" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(3400, 900)
 patrol_left = -120.0
 patrol_right = 120.0
 start_facing = -1
 
-[node name="SoldierNest" parent="Enemies" instance=ExtResource("44_concord_soldier")]
+[node name="SoldierNest" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(4700, 900)
 patrol_left = 0.0
 patrol_right = 0.0
 start_facing = -1
 
-[node name="SoldierRoof" parent="Enemies" instance=ExtResource("44_concord_soldier")]
+[node name="SoldierRoof" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(4950, 400)
 patrol_left = -110.0
 patrol_right = 110.0
 start_facing = 1
 
-[node name="SoldierStreet" parent="Enemies" instance=ExtResource("44_concord_soldier")]
+[node name="SoldierStreet" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(5700, 900)
 patrol_left = -300.0
 patrol_right = 300.0
 start_facing = 1
 
-[node name="SoldierBuildUpper" parent="Enemies" instance=ExtResource("44_concord_soldier")]
+[node name="SoldierBuildUpper" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(7500, 240)
 patrol_left = -180.0
 patrol_right = 180.0
 start_facing = 1
 
-[node name="SoldierBuildGround" parent="Enemies" instance=ExtResource("44_concord_soldier")]
+[node name="SoldierBuildGround" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(7900, 900)
 patrol_left = -350.0
 patrol_right = 350.0
 start_facing = -1
 
-[node name="SoldierGirder" parent="Enemies" instance=ExtResource("44_concord_soldier")]
+[node name="SoldierGirder" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(10750, 520)
 patrol_left = -110.0
 patrol_right = 110.0
 start_facing = -1
 
-[node name="SoldierGateA" parent="Enemies" instance=ExtResource("44_concord_soldier")]
+[node name="SoldierGateA" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(11050, 900)
 patrol_left = -250.0
 patrol_right = 250.0
 start_facing = -1
 
-[node name="SoldierGateB" parent="Enemies" instance=ExtResource("44_concord_soldier")]
+[node name="SoldierGateB" parent="Enemies" instance=ExtResource("52_concord_soldier")]
 position = Vector2(11900, 900)
 patrol_left = -150.0
 patrol_right = 150.0
@@ -555,8 +605,8 @@ position = Vector2(12400, 900)
 position = Vector2(650, 900)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("45_radio_trigger")
-conversation = ExtResource("46_echo_rooftops")
+script = ExtResource("53_radio_trigger")
+conversation = ExtResource("54_echo_rooftops")
 
 [node name="Shape" type="CollisionShape2D" parent="Flow/RadioRooftops"]
 position = Vector2(0, -350)
@@ -566,29 +616,29 @@ shape = SubResource("Shape_RadioRooftops")
 position = Vector2(6750, 900)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("45_radio_trigger")
-conversation = ExtResource("47_kaia_school_bag")
+script = ExtResource("53_radio_trigger")
+conversation = ExtResource("55_kaia_school_bag")
 
 [node name="Shape" type="CollisionShape2D" parent="Flow/RadioSchoolBag"]
 position = Vector2(0, -350)
 shape = SubResource("Shape_RadioSchoolBag")
 
-[node name="Checkpoint1" parent="Flow" instance=ExtResource("48_checkpoint")]
+[node name="Checkpoint1" parent="Flow" instance=ExtResource("56_checkpoint")]
 position = Vector2(3250, 900)
 order = 1
 
-[node name="Checkpoint2" parent="Flow" instance=ExtResource("48_checkpoint")]
+[node name="Checkpoint2" parent="Flow" instance=ExtResource("56_checkpoint")]
 position = Vector2(6650, 900)
 order = 2
 
-[node name="Checkpoint3" parent="Flow" instance=ExtResource("48_checkpoint")]
+[node name="Checkpoint3" parent="Flow" instance=ExtResource("56_checkpoint")]
 position = Vector2(9300, 900)
 order = 3
 
-[node name="Exit" parent="Flow" instance=ExtResource("49_level_exit")]
+[node name="Exit" parent="Flow" instance=ExtResource("57_level_exit")]
 position = Vector2(12350, 900)
 
-[node name="Kaia" parent="." instance=ExtResource("50_kaia")]
+[node name="Kaia" parent="." instance=ExtResource("58_kaia")]
 position = Vector2(250, 900)
 
 [node name="Camera" type="Camera2D" parent="Kaia"]
@@ -601,6 +651,6 @@ process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0
 
-[node name="Hud" parent="." instance=ExtResource("51_level_hud")]
+[node name="Hud" parent="." instance=ExtResource("59_level_hud")]
 
-[node name="TouchControls" parent="." instance=ExtResource("52_touch_controls")]
+[node name="TouchControls" parent="." instance=ExtResource("60_touch_controls")]

@@ -9,6 +9,7 @@ const LEVEL2: String = "res://scenes/levels/act1/act1_level2.tscn"
 const OUT_DIR: String = "res://captures"
 const SPOTS2: Array = [
 	["start", Vector2(300, 899)],
+	["school", Vector2(1300, 899)],
 	["pair_guards", Vector2(2000, 899)],
 	["street_girder", Vector2(2900, 509)],
 	["roof1", Vector2(3950, 469)],
@@ -17,10 +18,10 @@ const SPOTS2: Array = [
 	["street_under_roofs", Vector2(5300, 899)],
 	["building_entry", Vector2(6600, 899)],
 	["teddy_bear", Vector2(7300, 239)],
-	["sneakers", Vector2(1300, 899)],
 	["building_upper", Vector2(7600, 239)],
 	["building_ground", Vector2(8000, 899)],
 	["pillar", Vector2(8950, 474)],
+	["bus", Vector2(9600, 899)],
 	["yard", Vector2(10100, 899)],
 	["yard_girder", Vector2(10700, 519)],
 	["gate", Vector2(11900, 899)],

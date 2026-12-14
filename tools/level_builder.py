@@ -78,8 +78,11 @@ class Level:
             props["flip_h"] = "true"
         self.node(name, parent, "Sprite2D", **props)
 
-    def background(self) -> None:
-        self.node("RuinsBackground", instance=self.res("PackedScene", "res://scenes/levels/ruins_background.tscn"))
+    def background(self, modulate: str | None = None) -> None:
+        """The shared sky and far city; `modulate` tints them for another time of day."""
+        extra = {"modulate": modulate} if modulate else {}
+        self.node("RuinsBackground", instance=self.res("PackedScene", "res://scenes/levels/ruins_background.tscn"),
+                  **extra)
 
     def facades(self, items: list[tuple[str, float, float]]) -> None:
         self.node("BackWalls", type_="Node2D", z_index="-5")
@@ -87,29 +90,41 @@ class Level:
             self.sprite(f"Facade{i}", tex, x, y, "BackWalls", corner=True, flip=i % 2 == 1, modulate=DIM)
 
     def interior(self, x0: float, columns: int, bricks: tuple[int, ...], broken: tuple[int, ...],
-                 name: str = "Interior") -> None:
+                 name: str = "Interior", walls: tuple[list[str], list[str]] | None = None,
+                 wall_h: float = WALL_H, modulate: str | None = None) -> None:
         """Two rows of interior wall sections from x0 to the right, edged on both sides.
-        Columns in `broken` have a broken upper row with the sky showing above."""
+        Columns in `broken` have a broken upper row with the sky showing above.
+        `walls` gives each column's (lower, upper) texture instead of the plain ruins walls;
+        those are WALL_W wide and `wall_h` tall, and are not mirrored."""
         self.node(name, type_="Node2D", z_index="-4")
-        rows = [GROUND - WALL_H, GROUND - 2 * WALL_H + 4]  # rows overlap 4 px: no seam
+        rows = [GROUND - wall_h, GROUND - 2 * wall_h + 4]  # rows overlap 4 px: no seam
         edge = "ruins_interior/interior_wall_edge"
-        self.sprite("EdgeLeft", edge, x0 - 258, rows[0], name, corner=True, flip=True)
-        if 0 not in broken:
-            self.sprite("EdgeLeftTop", edge, x0 - 258, rows[1], name, corner=True, flip=True)
+        edge_ys = [rows[0]] if wall_h == WALL_H else [rows[0], GROUND - 444]  # edges are 444 tall
+        top_ys = [rows[1]] if wall_h == WALL_H else [rows[1], rows[0] + 4 - 444]
+
+        def edges(side: str, ex: float, flip: bool, col: int) -> None:
+            ys = edge_ys + ([] if col in broken else top_ys)
+            for k, y in enumerate(ys):
+                suffix = ("", "Low", "Top", "TopLow")[k] if wall_h != WALL_H else ("", "Top")[k]
+                self.sprite(f"Edge{side}{suffix}", edge, ex, y, name, corner=True, flip=flip)
+
+        edges("Left", x0 - 258, True, 0)
         for c in range(columns):
             x = x0 + c * (WALL_W - 4)  # overlap hides the keyed fringe
-            lower = "interior_wall_bricks" if c in bricks else "interior_wall"
-            self.sprite(f"Wall{c}", f"ruins_interior/{lower}", x, rows[0], name, corner=True, flip=c % 2 == 1)
+            if walls:
+                self.sprite(f"Wall{c}", walls[0][c], x, rows[0], name, corner=True, modulate=modulate)
+            else:
+                lower = "interior_wall_bricks" if c in bricks else "interior_wall"
+                self.sprite(f"Wall{c}", f"ruins_interior/{lower}", x, rows[0], name, corner=True, flip=c % 2 == 1)
             if c in broken:
                 self.sprite(f"WallTop{c}", "ruins_interior/interior_wall_broken", x, rows[0] - 276, name,
                             corner=True, flip=c == columns - 1)
+            elif walls:
+                self.sprite(f"WallTop{c}", walls[1][c], x, rows[1], name, corner=True, modulate=modulate)
             else:
                 self.sprite(f"WallTop{c}", "ruins_interior/interior_wall", x, rows[1], name, corner=True,
                             flip=c % 2 == 0)
-        right = x0 + columns * (WALL_W - 4) - 4
-        self.sprite("EdgeRight", edge, right, rows[0], name, corner=True)
-        if columns - 1 not in broken:
-            self.sprite("EdgeRightTop", edge, right, rows[1], name, corner=True)
+        edges("Right", x0 + columns * (WALL_W - 4) - 4, False, columns - 1)
 
     def ground(self) -> None:
         end = self.end

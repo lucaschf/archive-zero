@@ -23,17 +23,24 @@ UPPER = 240  # building upper floor: its slabs are 372 px deep, so the ground fl
 BUILD_X0 = 6900  # building interior backdrop starts here (5 wall columns)
 
 lv = Level("Act1Level2", "ACT1_LEVEL2_TITLE", END)
-lv.background()
-lv.facades([("ruins_walls_2/wall_office", -120, 84), ("ruins_walls/wall_a", 400, 49),
-            ("ruins_walls_2/wall_shop", 1130, 83), ("ruins_walls/wall_b", 1640, 49),
-            ("ruins_walls_2/wall_brick", 2390, 84), ("ruins_walls/wall_a", 2900, 49),
-            ("ruins_walls_2/wall_office", 3630, 84), ("ruins_walls/wall_b", 4150, 49),
-            ("ruins_walls_2/wall_brick", 4900, 84), ("ruins_walls/wall_a", 5410, 49),
-            ("ruins_walls_2/wall_shop", 6140, 83),
+lv.background(modulate="Color(0.8, 0.72, 0.88, 1)")  # later in the day than level 1: dusk
+# A residential quarter (apartments, a school, a sheared block) giving way to Concord
+# offices near the checkpoint, so it does not look like level 1's shopping street.
+RES = "ruins_residential_walls/"
+lv.facades([(RES + "wall_apartments", -120, 11), ("ruins_walls/wall_a", 400, 49),
+            (RES + "wall_school", 1120, 26), (RES + "wall_sheared", 1700, 24),
+            ("ruins_walls_2/wall_brick", 2390, 84), (RES + "wall_apartments", 2900, 11),
+            (RES + "wall_school", 3620, 26), ("ruins_walls/wall_b", 4150, 49),
+            (RES + "wall_sheared", 4900, 24), (RES + "wall_apartments", 5460, 11),
+            ("ruins_walls_2/wall_brick", 6140, 84),
             ("ruins_walls/wall_b", 9150, 49), ("ruins_walls_2/wall_office", 9900, 84),
-            ("ruins_walls/wall_a", 10420, 49), ("ruins_walls_2/wall_brick", 11150, 84),
+            ("ruins_walls/wall_a", 10420, 49), ("ruins_walls_2/wall_office", 11150, 84),
             ("ruins_walls/wall_b", 11660, 49)])
-lv.interior(BUILD_X0, 5, bricks=(1, 3), broken=(2,))
+# The collapsed building is an apartment block: a child's room upstairs, where the teddy bear is.
+APT = "ruins_apartment_interior/apt_wall_"
+lv.interior(BUILD_X0, 5, bricks=(), broken=(2,), wall_h=522, modulate="Color(0.7, 0.6, 0.55, 1)",
+            walls=([APT + w for w in ("door", "kitchen", "window", "door", "kitchen")],
+                   [APT + w for w in ("kids", "window", "window", "kitchen", "window")]))
 lv.ground()
 
 lv.node("Geometry", type_="Node2D")
@@ -62,19 +69,23 @@ lv.piece("YardGirder", "girder_bridge_solid", 10750, 520)
 
 lv.ladder("Ladder", 6830, UPPER)
 
-lv.props([("Car", "ruins_dressing/car_wreck", 1150, 200), ("Lamp", "ruins_dressing/streetlamp", 1550, 482),
+DRESS = "ruins_residential_dressing/"
+lv.props([("Slide", DRESS + "slide", 330, 306), ("Swings", DRESS + "swing_set", 760, 335),
+          ("Car", "ruins_dressing/car_wreck", 1150, 200), ("Lamp", "ruins_dressing/streetlamp", 1550, 482),
           ("Crate", "ruins_props/crate", 2600, 131), ("Rubble", "ruins_props/rubble", 3350, 95),
           ("Bags", "ruins_dressing/sandbags", 4850, 159), ("Drum", "ruins_props/oil_drum", 5800, 104),
           ("Trash", "ruins_dressing/trash_heap", 7650, 159), ("Crate2", "ruins_props/crate", 8450, 131),
-          ("Pillar", "ruins_dressing/fallen_pillar", 9450, 150), ("Bags2", "ruins_dressing/sandbags", 9950, 159),
-          ("Drums", "ruins_dressing/drum_stack", 10450, 281), ("Bags3", "ruins_dressing/sandbags", 11450, 159),
+          # The evacuation bus that stopped at the checkpoint, and its stop.
+          ("BusStop", DRESS + "bus_stop", 9470, 343), ("Bus", DRESS + "bus", 10050, 328),
+          ("Drums", "ruins_dressing/drum_stack", 10800, 281), ("Bags3", "ruins_dressing/sandbags", 11000, 159),
+          ("Billboard", DRESS + "billboard", 11420, 367),
           ("Tree", "ruins_dressing/dead_tree", 11750, 381), ("Gate", "ruins_dressing/checkpoint_gate", 12150, 169),
           # Left behind when the city was sealed: the school bag Kaia finds on the radio,
           # sneakers by the street car, a teddy bear on the building's upper floor.
           ("Sneakers", "ruins_left_behind/sneakers", 1500, 29), ("SchoolBag", "ruins_left_behind/school_bag", 6720, 70),
           ("TeddyBear", "ruins_left_behind/teddy_bear", 7180, 68)],
          floor={"TeddyBear": UPPER},
-         flipped=("Car", "Bags2", "Bags3"))
+         flipped=("Car", "Bags3"))
 
 lv.pickups("ammo", [("Ammo1", 2350, 560), ("Ammo2", 7300, GROUND), ("Ammo3", 10850, 520)])
 lv.pickups("medkit", [("Medkit1", 5450, 430), ("Medkit2", 8460, UPPER)])
