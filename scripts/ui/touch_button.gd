@@ -3,17 +3,26 @@ extends Node2D
 ## One on-screen button for touchscreens. Holds its input action pressed while a
 ## finger is on it (multi-touch: each button tracks its own finger), and lets a
 ## finger slide from one button to another (useful for the d-pad).
+## Round buttons show an icon with a translated caption under it; d-pad buttons
+## (arrow set) draw a metal arrow pad turned to face their direction.
 
 @export var action: StringName = &""
 @export var radius: float = 70.0
-## Translation key shown in the middle, or empty to draw an arrow instead.
+## Translation key of the caption under the button, or empty for none.
 @export var label_key: String = ""
-## Arrow direction when label_key is empty (Vector2.LEFT, UP...).
+## Icon drawn on a round button.
+@export var icon: Texture2D
+## Arrow direction for a d-pad button (Vector2.LEFT, UP...). Zero = round button.
 @export var arrow: Vector2 = Vector2.ZERO
 
-const FILL: Color = Color(0.08, 0.05, 0.04, 0.55)
-const FILL_PRESSED: Color = Color(0.85, 0.42, 0.16, 0.6)
-const RING: Color = Color(1.0, 0.85, 0.7, 0.55)
+const BUTTON: Texture2D = preload("res://assets/ui/button.png")
+const BUTTON_PRESSED: Texture2D = preload("res://assets/ui/button_pressed.png")
+const ARROW_PAD: Texture2D = preload("res://assets/ui/dpad_arrow.png")
+const ARROW_PAD_PRESSED: Texture2D = preload("res://assets/ui/dpad_arrow_pressed.png")
+const ICON_SCALE: float = 0.62
+const CAPTION_SIZE: int = 24
+const TEXT: Color = Color(0.95, 0.88, 0.74)
+const OUTLINE: Color = Color(0.1, 0.06, 0.04)
 
 var _finger: int = -1
 
@@ -71,15 +80,27 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	draw_circle(Vector2.ZERO, radius, FILL_PRESSED if _finger != -1 else FILL)
-	draw_arc(Vector2.ZERO, radius, 0.0, TAU, 48, RING, 3.0, true)
+	var pressed: bool = _finger != -1
+	if arrow != Vector2.ZERO:
+		# The pad art points up; turn it to face its direction.
+		var pad: Texture2D = ARROW_PAD_PRESSED if pressed else ARROW_PAD
+		var h: float = radius * 1.5
+		var w: float = pad.get_width() * h / pad.get_height()
+		draw_set_transform(Vector2.ZERO, arrow.angle() + PI / 2.0)
+		draw_texture_rect(pad, Rect2(-w / 2.0, -h / 2.0, w, h), false)
+		draw_set_transform(Vector2.ZERO)
+		return
+	var d: float = radius * 2.2
+	draw_texture_rect(BUTTON_PRESSED if pressed else BUTTON, Rect2(-d / 2.0, -d / 2.0, d, d), false)
+	if icon != null:
+		var box: float = d * ICON_SCALE * 0.5
+		var k: float = box * 2.0 / maxf(icon.get_width(), icon.get_height())
+		var size: Vector2 = icon.get_size() * k
+		draw_texture_rect(icon, Rect2(-size / 2.0, size), false)
 	if label_key != "":
 		var font: Font = ThemeDB.fallback_font
-		var size: int = 30
-		var text: String = tr(label_key)
-		var w: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
-		draw_string(font, Vector2(-w / 2.0, size * 0.35), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, RING)
-	elif arrow != Vector2.ZERO:
-		var d: Vector2 = arrow.normalized() * radius * 0.45
-		var side: Vector2 = d.orthogonal() * 0.8
-		draw_colored_polygon(PackedVector2Array([d, -d * 0.5 + side, -d * 0.5 - side]), RING)
+		var text: String = tr(label_key).to_upper()
+		var w: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, CAPTION_SIZE).x
+		var at: Vector2 = Vector2(-w / 2.0, d / 2.0 + CAPTION_SIZE * 0.9)
+		draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, CAPTION_SIZE, 6, OUTLINE)
+		draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, CAPTION_SIZE, TEXT)

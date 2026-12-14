@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cut a VFX sheet (flat #00FF00 background, items in one row) into one PNG per item.
+"""Cut a VFX or UI sheet (flat #00FF00 background) into one PNG per item.
 
 Each item is keyed with the same chroma key as the character packer, cropped by its own
 mask (loose sparks are attached to the nearest item) and scaled so its largest side
@@ -8,6 +8,12 @@ matches the size given in the manifest.
 Manifest (art/manifest.json, "vfx"):
   {"source": "vfx/bullet_vfx.png", "items": [{"name": "bullet_kaia", "size": 110}, ...]}
 Items are listed left to right. Output: assets/vfx/<name>.png
+
+UI sheets (manifest "ui") use the same entry format plus:
+  "group_px": parts closer than this many px form one item (pause bars, icon sparks);
+              items are then read row by row, top to bottom, left to right
+  "out":      output folder under assets/ (default "ui")
+An item's "size" is the largest side of the output in px.
 
 Usage: python tools/vfx_pack.py
 """
@@ -19,20 +25,45 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from sprite_pack import chroma_key, crop_figure, find_figures
+from sprite_pack import chroma_key, crop_figure, find_figures, order_rows
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def pack_sheet(entry: dict) -> None:
+def group_figures(alpha: np.ndarray, group_px: int):
+    """Items = connected parts of the mask dilated by group_px, ordered in rows.
+    Returns (labels, figures) in the find_figures format."""
+    mask = (alpha > 32).astype(np.uint8)
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
+    grown = cv2.dilate(mask, np.ones((group_px, group_px), np.uint8))
+    gn, glabels = cv2.connectedComponents(grown, connectivity=8)
+    figs: dict[int, list] = {}
+    for i in range(1, n):
+        x, y, w, h, area = (int(v) for v in stats[i])
+        if area < 30:  # JPEG noise
+            continue
+        g = int(glabels[y + h // 2, x + w // 2]) or int(glabels[labels == i][0])
+        f = figs.setdefault(g, [x, y, w, h, []])
+        nx, ny = min(f[0], x), min(f[1], y)
+        f[2] = max(f[0] + f[2], x + w) - nx
+        f[3] = max(f[1] + f[3], y + h) - ny
+        f[0], f[1] = nx, ny
+        f[4].append(i)
+    return labels, order_rows(list(figs.values()))
+
+
+def pack_sheet(entry: dict, kind: str) -> None:
     src = ROOT / "art" / "source" / entry["source"]
     bgra = chroma_key(cv2.imread(str(src)), hard=int(entry.get("hard", 90)), soft=int(entry.get("soft", 40)))
-    labels, figs = find_figures(bgra[:, :, 3], min_frac=0.15, merge_px=int(entry.get("merge_px", 140)))
-    figs.sort(key=lambda f: f[0])
+    if "group_px" in entry:
+        labels, figs = group_figures(bgra[:, :, 3], int(entry["group_px"]))
+    else:
+        labels, figs = find_figures(bgra[:, :, 3], min_frac=0.15, merge_px=int(entry.get("merge_px", 140)))
+        figs.sort(key=lambda f: f[0])
     items = entry["items"]
     if len(figs) != len(items):
         raise SystemExit(f"{src.name}: found {len(figs)} items, manifest lists {len(items)}")
-    out_dir = ROOT / "assets" / "vfx"
+    out_dir = ROOT / "assets" / entry.get("out", kind)
     out_dir.mkdir(parents=True, exist_ok=True)
     for fig, item in zip(figs, items):
         crop = crop_figure(bgra, labels, fig)
@@ -46,8 +77,9 @@ def pack_sheet(entry: dict) -> None:
 
 def main() -> None:
     manifest = json.loads((ROOT / "art" / "manifest.json").read_text(encoding="utf-8"))
-    for entry in manifest.get("vfx", []):
-        pack_sheet(entry)
+    for kind in ("vfx", "ui"):
+        for entry in manifest.get(kind, []):
+            pack_sheet(entry, kind)
 
 
 if __name__ == "__main__":

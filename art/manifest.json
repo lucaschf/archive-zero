@@ -858,5 +858,93 @@
         }
       ]
     }
+  ],
+  "ui": [
+    {
+      "source": "ui/hud_pieces.png",
+      "notes": "Gemini: HUD pieces in the style of Lucas's HUD mockup",
+      "group_px": 12,
+      "items": [
+        {
+          "name": "portrait_frame",
+          "size": 200
+        },
+        {
+          "name": "health_frame",
+          "size": 440
+        },
+        {
+          "name": "health_cell_full",
+          "size": 96
+        },
+        {
+          "name": "health_cell_empty",
+          "size": 96
+        },
+        {
+          "name": "ammo_frame",
+          "size": 440
+        },
+        {
+          "name": "round_full",
+          "size": 64
+        },
+        {
+          "name": "round_empty",
+          "size": 64
+        }
+      ]
+    },
+    {
+      "source": "ui/touch_pieces.png",
+      "notes": "Gemini: touch controls, icon-only (labels come from translation keys)",
+      "group_px": 80,
+      "items": [
+        {
+          "name": "dpad_base",
+          "size": 420
+        },
+        {
+          "name": "dpad_arrow",
+          "size": 160
+        },
+        {
+          "name": "dpad_arrow_pressed",
+          "size": 160
+        },
+        {
+          "name": "button",
+          "size": 256
+        },
+        {
+          "name": "button_pressed",
+          "size": 256
+        },
+        {
+          "name": "icon_kick",
+          "size": 160
+        },
+        {
+          "name": "icon_shoot",
+          "size": 160
+        },
+        {
+          "name": "icon_interact",
+          "size": 160
+        },
+        {
+          "name": "icon_punch",
+          "size": 160
+        },
+        {
+          "name": "icon_jump",
+          "size": 160
+        },
+        {
+          "name": "icon_pause",
+          "size": 96
+        }
+      ]
+    }
   ]
 }

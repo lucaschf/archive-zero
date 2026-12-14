@@ -91,6 +91,17 @@ func _capture_soldier() -> void:
 	await _frames(20)
 	_save(_grab(), "soldier_patrol")
 
+	# HUD and touch controls (forced on, as on a phone) with part of the health and ammo spent.
+	var touch: CanvasLayer = room.get_node("TouchControls")
+	var status: HudStatus = room.get_node("Hud/Status")
+	touch.visible = true
+	status.set_health(2, kaia.max_health)
+	status.set_ammo(7, kaia.max_ammo)
+	await _frames(3)
+	_save(_grab(), "hud_touch")
+	touch.visible = false
+	status.set_health(kaia.max_health, kaia.max_health)
+
 	_teleport(kaia, top_soldier.global_position + Vector2(-90.0 * top_soldier.facing, -1.0))
 	await _frames(3)
 	kaia._start_takedown(top_soldier)

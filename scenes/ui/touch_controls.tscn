@@ -1,13 +1,21 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="1_tc"]
 [ext_resource type="Script" path="res://scripts/ui/touch_button.gd" id="2_tb"]
+[ext_resource type="Texture2D" path="res://assets/ui/dpad_base.png" id="3_dpad"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_jump.png" id="4_jump"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_punch.png" id="4_punch"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_kick.png" id="4_kick"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_shoot.png" id="4_shoot"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_interact.png" id="4_use"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_pause.png" id="4_pause"]
 
 [node name="TouchControls" type="CanvasLayer"]
 layer = 5
 script = ExtResource("1_tc")
 
 [node name="Root" type="Control" parent="."]
+modulate = Color(1, 1, 1, 0.8)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,6 +51,11 @@ anchor_right = 1.0
 grow_horizontal = 0
 mouse_filter = 2
 
+[node name="DpadBase" type="Sprite2D" parent="Root/Left"]
+position = Vector2(285, -230)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("3_dpad")
+
 [node name="MoveLeft" type="Node2D" parent="Root/Left"]
 position = Vector2(170, -230)
 script = ExtResource("2_tb")
@@ -72,43 +85,48 @@ radius = 75.0
 arrow = Vector2(0, 1)
 
 [node name="Jump" type="Node2D" parent="Root/Right"]
-position = Vector2(-160, -160)
+position = Vector2(-170, -185)
 script = ExtResource("2_tb")
 action = &"jump"
 radius = 95.0
 label_key = "TOUCH_JUMP"
+icon = ExtResource("4_jump")
 
 [node name="Punch" type="Node2D" parent="Root/Right"]
-position = Vector2(-380, -120)
+position = Vector2(-390, -150)
 script = ExtResource("2_tb")
 action = &"punch"
 radius = 78.0
 label_key = "TOUCH_PUNCH"
+icon = ExtResource("4_punch")
 
 [node name="Kick" type="Node2D" parent="Root/Right"]
-position = Vector2(-360, -320)
+position = Vector2(-385, -355)
 script = ExtResource("2_tb")
 action = &"kick"
 radius = 78.0
 label_key = "TOUCH_KICK"
+icon = ExtResource("4_kick")
 
 [node name="Shoot" type="Node2D" parent="Root/Right"]
-position = Vector2(-160, -390)
+position = Vector2(-175, -425)
 script = ExtResource("2_tb")
 action = &"shoot"
 radius = 78.0
 label_key = "TOUCH_SHOOT"
+icon = ExtResource("4_shoot")
 
 [node name="Interact" type="Node2D" parent="Root/Right"]
-position = Vector2(-570, -200)
+position = Vector2(-595, -235)
 script = ExtResource("2_tb")
 action = &"interact"
 radius = 70.0
 label_key = "TOUCH_INTERACT"
+icon = ExtResource("4_use")
 
 [node name="Pause" type="Node2D" parent="Root/TopRight"]
 position = Vector2(-90, 90)
 script = ExtResource("2_tb")
 action = &"pause"
 radius = 48.0
-label_key = "TOUCH_PAUSE"
+icon = ExtResource("4_pause")
