@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_residential_dressing/bus_stop.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="Shape_walk"]
+size = Vector2(467, 338)
+
+[node name="BusStopSolid" type="StaticBody2D"]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(-286.5, -5)
+texture = ExtResource("1_tex")
+centered = false
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, 169)
+shape = SubResource("Shape_walk")
+
+[node name="LedgeLeft" type="Marker2D" parent="." groups=["ledge"]]
+position = Vector2(-233.5, 0)
+
+[node name="LedgeRight" type="Marker2D" parent="." groups=["ledge"]]
+position = Vector2(233.5, 0)

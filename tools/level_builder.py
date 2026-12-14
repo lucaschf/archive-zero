@@ -7,13 +7,17 @@ the street floor is at GROUND.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GROUND = 900
 PIECE = "res://scenes/levels/ruins/{}.tscn"
 TEX = "res://assets/environments/ruins/{}.png"
-DIM = "Color(0.5, 0.4, 0.38, 1)"  # street facades behind the play area
+DIM = "Color(0.42, 0.34, 0.33, 1)"  # street facades behind the play area: dark, so their ledges don't read as platforms
+BACK = "Color(0.58, 0.48, 0.46, 1)"  # props pushed behind the play plane: nothing to stand on or use
+BACK_SCALE = 0.85
+BACK_RISE = 14  # back props stand a little up the street surface, as if further away
 WALL_W, WALL_H = 437, 443  # interior wall section
 LADDER_W, LADDER_H = 139, 265  # interior ladder section
 LADDER_TOP_RAIL = 50  # rails stick out this far above the floor they lead to
@@ -21,6 +25,17 @@ LADDER_TOP_RAIL = 50  # rails stick out this far above the floor they lead to
 
 def v(x: float, y: float) -> str:
     return f"Vector2({x:g}, {y:g})"
+
+
+def piece_metrics(kind: str) -> tuple[int, int, int, float]:
+    """(width, height, walk top, walk span center) of a walkable piece, from environment.json."""
+    meta = json.loads((ROOT / "assets/environments/ruins/environment.json").read_text(encoding="utf-8"))
+    for asset in meta["assets"].values():
+        entry = asset.get("sprites", {}).get(kind)
+        if entry and "walk_top" in entry:
+            x0, x1 = entry["walk_span"]
+            return entry["size"][0], entry["size"][1], entry["walk_top"], (x0 + x1) / 2
+    raise KeyError(f"{kind}: no walkable piece of that name")
 
 
 class Level:
@@ -66,10 +81,15 @@ class Level:
         self.node(name, parent, instance=self.res("PackedScene", PIECE.format(kind)), position=v(x, top))
 
     def sprite(self, name: str, tex: str, x: float, y: float, parent: str, h: float | None = None,
-               flip: bool = False, corner: bool = False, modulate: str | None = None) -> None:
+               flip: bool = False, corner: bool = False, modulate: str | None = None,
+               scale: float | None = None, z: int | None = None) -> None:
         props = {"position": v(x, y), "texture": self.res("Texture2D", TEX.format(tex))}
         if modulate:
             props = {"modulate": modulate, **props}
+        if z is not None:
+            props = {"z_index": str(z), **props}
+        if scale is not None:
+            props["scale"] = v(scale, scale)
         if corner:
             props["centered"] = "false"
         elif h is not None:
@@ -157,12 +177,26 @@ class Level:
             y += LADDER_H - 6
             i += 1
 
+    def prop_piece(self, name: str, kind: str, x: float, floor: float = GROUND, solid: bool = False,
+                   parent: str = "Geometry") -> None:
+        """A prop Kaia can stand on (its piece scene from env_scenes.py), placed like a prop:
+        `x` is the sprite's center and `floor` the ground it stands on. One-way pieces let her and
+        the soldiers walk past in front; solid ones block and have ledges at their top corners."""
+        w, h, top, cx = piece_metrics(kind)
+        self.piece(name, kind + ("_solid" if solid else ""), x + cx - w / 2, floor - h + top, parent)
+
     def props(self, items: list[tuple[str, str, float, float]], flipped: tuple[str, ...] = (),
-              floor: dict[str, float] | None = None) -> None:
+              floor: dict[str, float] | None = None, back: tuple[str, ...] = ()) -> None:
+        """Decorative sprites with their origin on the floor. Those named in `back` are pushed
+        behind the play plane (darker, smaller, under Kaia) so they don't promise a platform."""
         self.node("Props", type_="Node2D")
         for name, tex, x, h in items:
             y = (floor or {}).get(name, GROUND)
-            self.sprite(name, tex, x, y, "Props", h=h, flip=name in flipped)
+            if name in back:
+                self.sprite(name, tex, x, y - BACK_RISE, "Props", h=h, flip=name in flipped, modulate=BACK,
+                            scale=BACK_SCALE, z=-3)
+            else:
+                self.sprite(name, tex, x, y, "Props", h=h, flip=name in flipped)
 
     def pickups(self, kind: str, items: list[tuple[str, float, float]]) -> None:
         scene = self.res("PackedScene", f"res://scenes/levels/common/{kind}_pickup.tscn")

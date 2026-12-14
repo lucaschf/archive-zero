@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_props/crate.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="Shape_walk"]
+size = Vector2(120, 130)
+
+[node name="CrateSolid" type="StaticBody2D"]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(-73, -1)
+texture = ExtResource("1_tex")
+centered = false
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, 65)
+shape = SubResource("Shape_walk")
+
+[node name="LedgeLeft" type="Marker2D" parent="." groups=["ledge"]]
+position = Vector2(-60, 0)
+
+[node name="LedgeRight" type="Marker2D" parent="." groups=["ledge"]]
+position = Vector2(60, 0)
