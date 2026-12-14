@@ -95,7 +95,7 @@ $G --headless --path . --script res://tools/build_spriteframes.gd        # <char
 $G --headless --path . --script res://tools/build_tileset.gd             # <env>_tileset.tres with collision (deterministic)
 $G --headless --path . --export-release "Windows Desktop" build/windows/ArchiveZero.exe   # Windows build (templates in %APPDATA%\Godot\export_templates)
 $G --headless --path . --export-release "Web" build/web/index.html                       # browser build (single-threaded: works on GitHub Pages, no special headers)
-$G --headless --path . --export-release "Android" build/android/ArchiveZero.apk           # needs JDK 17 + Android SDK paths in Godot editor settings
+$G --headless --path . --export-debug "Android" build/android/ArchiveZero.apk             # debug-signed APK; JDK 17 in C:\Tools\jdk-17, SDK in C:\Tools\android-sdk (build-tools 36.1.0, platform 36), set in Godot editor settings
 $G --headless --path . --script res://tools/test_kaia.gd                 # state machine test, exit 1 on failure
 $G --headless --path . --script res://tools/test_soldier.gd              # soldier AI test (patrol, alarm, takedown...)
 $G --path . --script res://tools/capture.gd --position -4000,0 --resolution 1920x1080   # captures + metrics
