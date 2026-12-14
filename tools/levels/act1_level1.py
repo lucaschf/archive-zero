@@ -94,6 +94,9 @@ lv.hints([("HintMove", 0, 1000, "ACT1_L1_HINT_MOVE", ["move", "jump"]),
           ("HintShoot", 7500, 7850, "ACT1_L1_HINT_SHOOT", ["shoot"]),
           ("HintGrenade", 7075, 7425, "ACT1_L1_HINT_GRENADE", ["grenade"])])
 lv.radio("RadioFirstContact", 700, "res://scenes/levels/act1/radio/echo_first_contact.tres")
+# Holes in the building's floors: the camera looks down at the floor below before she drops.
+lv.look_down("LookDownTop", 6850, 7160, TOP, UPPER)
+lv.look_down("LookDownUpper", 7000, 7300, UPPER, GROUND)
 lv.checkpoints([(4700, GROUND), (7450, GROUND)])
 lv.exit(9750)
 

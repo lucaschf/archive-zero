@@ -148,6 +148,11 @@ lv.soldiers([("SoldierPairA", 2850, GROUND, 160, 1), ("SoldierPairB", 3400, GROU
 lv.flow()
 lv.radio("RadioRooftops", 650, "res://scenes/levels/act1/radio/echo_rooftops.tres")
 lv.radio("RadioSchoolBag", 6750, "res://scenes/levels/act1/radio/kaia_school_bag.tres")
+# Holes down the light well: the camera looks down at the floor below before she drops.
+lv.look_down("LookDownRoof", 9300, 9620, ROOFTOP, SECOND)
+lv.look_down("LookDownSecond", 9580, 9900, SECOND, UPPER)
+lv.look_down("LookDownUpperLeft", 8960, 9250, UPPER, GROUND)
+lv.look_down("LookDownUpperRight", 9700, 10000, UPPER, GROUND)
 # A checkpoint by the roof ladder, so a fall from up there doesn't cost the whole building.
 lv.checkpoints([(3250, GROUND), (6650, GROUND), (7450, SECOND), (9300 + SHIFT, GROUND)])
 lv.exit(12350 + SHIFT)

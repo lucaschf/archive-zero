@@ -90,6 +90,10 @@ F0   900  ===H====school bag===SoldierGround|plug|==============================
 - `player(top_limit)`: top floor minus 700 (`-1120` for level 1, `-1780` for level 2), so
   the camera (Kaia - 160, half a screen 540) shows the floor Kaia stands on and the slab
   above. Elsewhere nothing changes: the camera follows Kaia.
+- **Look-down areas** (`Level.look_down()`, `scripts/levels/look_down_area.gd`) at every hole:
+  while Kaia stands near the edge the camera eases 300 px down and zooms out to 0.85, so the
+  floor she would land on is on screen before she drops (playtest: without it the floor
+  below was off screen and the drops felt blind).
 - `interior()` gets a `rows` argument instead of the fixed two rows: enough rows of wall
   sections to cover from the street to ~300 px above the top floor (level 1: 4 rows of 443,
   level 2: 5 rows of 522). `broken` columns apply only to the top row (sky above).

@@ -131,6 +131,9 @@ func _run() -> void:
 		level.hud.radio.advance()
 		await _frames(2)
 	level.free()
+	# The radio pauses the tree while it plays: freeing the level mid-conversation left it
+	# paused, so level 2 ran without physics (no look-down areas, the camera trailing).
+	get_tree().paused = false
 	# Level 2: radio triggers off so no line pauses the walk.
 	var level2: Level = (load(LEVEL2) as PackedScene).instantiate()
 	get_tree().root.add_child(level2)
@@ -141,9 +144,6 @@ func _run() -> void:
 	level2.get_node("Enemies").process_mode = Node.PROCESS_MODE_DISABLED
 	var kaia2: Kaia = level2.get_node("Kaia")
 	var camera2: Camera2D = kaia2.get_node("Camera")
-	# The building's floors are far apart: with smoothing on, the camera still trailed from the
-	# previous spot in some shots.
-	camera2.position_smoothing_enabled = false
 	for i: int in SPOTS2.size():
 		kaia2.global_position = SPOTS2[i][1]
 		kaia2.velocity = Vector2.ZERO
@@ -153,7 +153,7 @@ func _run() -> void:
 		for f: int in 3:  # let the camera pick up the new position first
 			await get_tree().physics_frame
 		camera2.reset_smoothing()
-		await _frames(25)
+		await _frames(45)  # long enough for a look-down area to finish easing the camera
 		var path2: String = "%s/act1_level2_%02d_%s.png" % [OUT_DIR, i + 1, SPOTS2[i][0]]
 		get_viewport().get_texture().get_image().save_png(ProjectSettings.globalize_path(path2))
 		print("saved ", path2)

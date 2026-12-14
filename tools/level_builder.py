@@ -248,6 +248,16 @@ class Level:
             self.node("Shape", f"Flow/{name}", "CollisionShape2D", position=v(0, -350),
                       shape=self.rect(f"Shape_{name}", b - a, 700))
 
+    def look_down(self, name: str, x0: float, x1: float, floor: float, landing: float) -> None:
+        """Near a hole: from x0 to x1 the camera eases down so the floor at `landing` shows
+        before Kaia drops from `floor`. The area runs down the fall and stops just above her
+        head once she stands on the floor below, so the camera settles back when she lands."""
+        script = self.res("Script", "res://scripts/levels/look_down_area.gd")
+        top, bottom = floor - 300, landing - 262
+        self.node(name, "Flow", "Area2D", position=v((x0 + x1) / 2, (top + bottom) / 2), collision_layer="0",
+                  collision_mask="2", script=script)
+        self.node("Shape", f"Flow/{name}", "CollisionShape2D", shape=self.rect(f"Shape_{name}", x1 - x0, bottom - top))
+
     def radio(self, name: str, x: float, conversation: str, height: float = 700) -> None:
         script = self.res("Script", "res://scripts/levels/radio_trigger.gd")
         self.node(name, "Flow", "Area2D", position=v(x, GROUND), collision_layer="0", collision_mask="2",
