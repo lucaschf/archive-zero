@@ -544,7 +544,7 @@ func _update_sprite(state_changed_now: bool = false) -> void:
 	var anim: StringName = _anim_for(state)
 	if not sprite_frames.has_animation(anim):
 		anim = &"idle"
-	if anim != sprite.animation or state_changed_now and anim in [&"alert", &"suspicious", &"shoot"]:
+	if anim != sprite.animation or state_changed_now and anim in [&"alert", &"suspicious", &"shoot", &"melee"]:
 		sprite.play(anim)
 	sprite.flip_h = facing < 0
 	var info: Dictionary = _anim_info.get(anim, {})

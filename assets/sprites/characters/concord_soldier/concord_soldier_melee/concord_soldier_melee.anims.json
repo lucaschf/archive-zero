@@ -1,0 +1,35 @@
+{
+  "character": "concord_soldier",
+  "sheet": "concord_soldier_melee_sheet.png",
+  "frame_size": [
+    206,
+    280
+  ],
+  "pivot": {
+    "x": 96,
+    "y": 272,
+    "note": "y is the feet baseline"
+  },
+  "src_bottom": [
+    359.37,
+    359.37,
+    359.37,
+    359.37,
+    359.37
+  ],
+  "status": "ok",
+  "animations": [
+    {
+      "name": "melee",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "fps": 8,
+      "loop": false
+    }
+  ]
+}

@@ -20,6 +20,7 @@ func _run() -> void:
 	await _test_ledge_climb()
 	await _test_ladder()
 	await _test_ammo_pickup()
+	await _test_medkit_pickup()
 	await _test_checkpoint_and_respawn()
 	await _test_exit()
 	print("TESTS %s (%d failed)" % ["PASSED" if _fails == 0 else "FAILED", _fails])
@@ -189,6 +190,26 @@ func _test_ammo_pickup() -> void:
 	Input.action_release(&"move_right")
 	_check(_kaia.ammo == 8, "picks up 6 rounds (ammo %d)" % _kaia.ammo)
 	_check(not is_instance_valid(box), "box is gone")
+
+
+func _test_medkit_pickup() -> void:
+	print("medkit pickup")
+	await _load_level()
+	_freeze_enemies()
+	var kit: Node2D = _level.get_node("Props/Medkit1")
+	_kaia.health = _kaia.max_health
+	_place(kit.global_position + Vector2(-200.0, -1.0))
+	Input.action_press(&"move_right")
+	await _ticks(40)
+	Input.action_release(&"move_right")
+	_check(is_instance_valid(kit), "left on the floor while Kaia is unhurt")
+	_kaia.health = 2
+	_place(kit.global_position + Vector2(-200.0, -1.0))
+	Input.action_press(&"move_right")
+	await _ticks(40)
+	Input.action_release(&"move_right")
+	_check(_kaia.health == 4, "heals 2 (health %d)" % _kaia.health)
+	_check(not is_instance_valid(kit), "medkit is gone")
 
 
 func _test_checkpoint_and_respawn() -> void:

@@ -382,6 +382,13 @@ func _melee_hit(damage: int) -> void:
 			hit["collider"].take_damage(damage, global_position.x)
 
 
+func heal(amount: int) -> void:
+	if state == State.DEATH:
+		return
+	health = mini(health + amount, max_health)
+	health_changed.emit(health)
+
+
 func add_ammo(amount: int) -> void:
 	ammo = mini(ammo + amount, max_ammo)
 	ammo_changed.emit(ammo)

@@ -585,6 +585,29 @@
               "loop": false
             }
           ]
+        },
+        {
+          "source": "concord_soldier_melee.jpg",
+          "expected": 5,
+          "scale_by": "max",
+          "height": 264,
+          "anchor": "feet",
+          "status": "ok",
+          "animations": [
+            {
+              "name": "melee",
+              "frames": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "fps": 8,
+              "loop": false
+            }
+          ],
+          "notes": "Rifle strike: 0 ready, 1 wind-up, 2 strike, 3 follow-through, 4 recover. The hit lands on frame 2 (ConcordSoldier.MELEE_WINDUP)."
         }
       ]
     }
@@ -871,6 +894,20 @@
             },
             {
               "name": "interior_wall_broken"
+            }
+          ]
+        },
+        {
+          "name": "ruins_medkit",
+          "type": "sprites",
+          "source": "ruins_medkit.jpg",
+          "scale": 0.13,
+          "sprites": [
+            {
+              "name": "medkit"
+            },
+            {
+              "name": "medkit_open"
             }
           ]
         }

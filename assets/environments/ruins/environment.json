@@ -509,6 +509,26 @@
           ]
         }
       }
+    },
+    "ruins_medkit": {
+      "type": "sprites",
+      "scale": 0.13,
+      "sprites": {
+        "medkit": {
+          "file": "ruins_medkit/medkit.png",
+          "size": [
+            127,
+            110
+          ]
+        },
+        "medkit_open": {
+          "file": "ruins_medkit/medkit_open.png",
+          "size": [
+            129,
+            122
+          ]
+        }
+      }
     }
   }
 }
