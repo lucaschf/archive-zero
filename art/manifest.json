@@ -919,7 +919,12 @@
           "type": "layer",
           "source": "ruins_far_debris.jpg",
           "scale": 0.6,
-          "scroll": 0.3
+          "scroll": 0.3,
+          "crop_x": [
+            136,
+            3020
+          ],
+          "wrap": 0.03
         },
         {
           "name": "ruins_platforms",
@@ -1224,7 +1229,8 @@
             },
             {
               "name": "container_stack",
-              "scale": 0.6
+              "scale": 0.6,
+              "walk": true
             },
             {
               "name": "arena_gate",

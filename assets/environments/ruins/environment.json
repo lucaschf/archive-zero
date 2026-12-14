@@ -154,11 +154,11 @@
       "type": "layer",
       "file": "ruins_far_debris.png",
       "size": [
-        1616,
+        1679,
         400
       ],
       "scroll": 0.3,
-      "seam_x": 5.8
+      "seam_x": 5.5
     },
     "ruins_platforms": {
       "type": "sprites",
@@ -706,6 +706,11 @@
           "size": [
             403,
             356
+          ],
+          "walk_top": 3,
+          "walk_span": [
+            0,
+            403
           ]
         },
         "arena_gate": {
