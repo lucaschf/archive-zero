@@ -4,11 +4,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_crouch/kaia_crouch_sheet.png" id="2_lrdmr"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_hurt_death/kaia_hurt_death_sheet.png" id="3_80c7p"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_idle/kaia_idle_sheet.png" id="4_o26up"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_jump/kaia_jump_sheet.png" id="5_qv7hn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_jump_v2/kaia_jump_v2_sheet.png" id="5_qv7hn"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_melee/kaia_melee_sheet.png" id="6_xju4t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_ladder/kaia_ladder_sheet.png" id="7_cyyfe"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_ledge_climb/kaia_ledge_climb_sheet.png" id="8_uxkc8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_run/kaia_run_sheet.png" id="9_0mqli"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_run_v2/kaia_run_v2_sheet.png" id="9_0mqli"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_shoot/kaia_shoot_sheet.png" id="10_bf1uq"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_takedown/kaia_takedown_sheet.png" id="11_x5qid"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_wall_cover/kaia_wall_cover_sheet.png" id="12_jb4i6"]
@@ -97,25 +97,25 @@ region = Rect2(222, 0, 111, 290)
 atlas = ExtResource("4_o26up")
 region = Rect2(333, 0, 111, 290)
 
-[sub_resource type="AtlasTexture" id="jump_air_jump_00"]
+[sub_resource type="AtlasTexture" id="jump_air_jump_v2_00"]
 atlas = ExtResource("5_qv7hn")
-region = Rect2(168, 0, 168, 271)
+region = Rect2(177, 0, 177, 258)
 
-[sub_resource type="AtlasTexture" id="jump_air_jump_01"]
+[sub_resource type="AtlasTexture" id="jump_air_jump_v2_01"]
 atlas = ExtResource("5_qv7hn")
-region = Rect2(336, 0, 168, 271)
+region = Rect2(354, 0, 177, 258)
 
-[sub_resource type="AtlasTexture" id="jump_air_jump_02"]
+[sub_resource type="AtlasTexture" id="jump_air_jump_v2_02"]
 atlas = ExtResource("5_qv7hn")
-region = Rect2(504, 0, 168, 271)
+region = Rect2(531, 0, 177, 258)
 
-[sub_resource type="AtlasTexture" id="jump_takeoff_jump_00"]
+[sub_resource type="AtlasTexture" id="jump_takeoff_jump_v2_00"]
 atlas = ExtResource("5_qv7hn")
-region = Rect2(672, 0, 168, 271)
+region = Rect2(708, 0, 177, 258)
 
-[sub_resource type="AtlasTexture" id="jump_takeoff_jump_01"]
+[sub_resource type="AtlasTexture" id="jump_takeoff_jump_v2_01"]
 atlas = ExtResource("5_qv7hn")
-region = Rect2(0, 0, 168, 271)
+region = Rect2(0, 0, 177, 258)
 
 [sub_resource type="AtlasTexture" id="kick_melee_00"]
 atlas = ExtResource("6_xju4t")
@@ -149,9 +149,9 @@ atlas = ExtResource("7_cyyfe")
 region = Rect2(408, 0, 136, 323)
 margin = Rect2(0, 4, 0, 18)
 
-[sub_resource type="AtlasTexture" id="land_jump_00"]
+[sub_resource type="AtlasTexture" id="land_jump_v2_00"]
 atlas = ExtResource("5_qv7hn")
-region = Rect2(672, 0, 168, 271)
+region = Rect2(885, 0, 177, 258)
 
 [sub_resource type="AtlasTexture" id="ledge_climb_ledge_climb_00"]
 atlas = ExtResource("8_uxkc8")
@@ -189,37 +189,37 @@ region = Rect2(197, 0, 197, 257)
 atlas = ExtResource("6_xju4t")
 region = Rect2(394, 0, 197, 257)
 
-[sub_resource type="AtlasTexture" id="run_run_00"]
+[sub_resource type="AtlasTexture" id="run_run_v2_00"]
 atlas = ExtResource("9_0mqli")
-region = Rect2(0, 0, 187, 233)
+region = Rect2(0, 0, 180, 235)
 
-[sub_resource type="AtlasTexture" id="run_run_01"]
+[sub_resource type="AtlasTexture" id="run_run_v2_01"]
 atlas = ExtResource("9_0mqli")
-region = Rect2(187, 0, 187, 233)
+region = Rect2(180, 0, 180, 235)
 
-[sub_resource type="AtlasTexture" id="run_run_02"]
+[sub_resource type="AtlasTexture" id="run_run_v2_02"]
 atlas = ExtResource("9_0mqli")
-region = Rect2(374, 0, 187, 233)
+region = Rect2(360, 0, 180, 235)
 
-[sub_resource type="AtlasTexture" id="run_run_03"]
+[sub_resource type="AtlasTexture" id="run_run_v2_03"]
 atlas = ExtResource("9_0mqli")
-region = Rect2(561, 0, 187, 233)
+region = Rect2(540, 0, 180, 235)
 
-[sub_resource type="AtlasTexture" id="run_run_04"]
+[sub_resource type="AtlasTexture" id="run_run_v2_04"]
 atlas = ExtResource("9_0mqli")
-region = Rect2(748, 0, 187, 233)
+region = Rect2(720, 0, 180, 235)
 
-[sub_resource type="AtlasTexture" id="run_run_05"]
+[sub_resource type="AtlasTexture" id="run_run_v2_05"]
 atlas = ExtResource("9_0mqli")
-region = Rect2(935, 0, 187, 233)
+region = Rect2(900, 0, 180, 235)
 
-[sub_resource type="AtlasTexture" id="run_run_06"]
+[sub_resource type="AtlasTexture" id="run_run_v2_06"]
 atlas = ExtResource("9_0mqli")
-region = Rect2(1122, 0, 187, 233)
+region = Rect2(1080, 0, 180, 235)
 
-[sub_resource type="AtlasTexture" id="run_run_07"]
+[sub_resource type="AtlasTexture" id="run_run_v2_07"]
 atlas = ExtResource("9_0mqli")
-region = Rect2(1309, 0, 187, 233)
+region = Rect2(1260, 0, 180, 235)
 
 [sub_resource type="AtlasTexture" id="shoot_crouch_shoot_00"]
 atlas = ExtResource("10_bf1uq")
@@ -366,13 +366,13 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("jump_air_jump_00")
+"texture": SubResource("jump_air_jump_v2_00")
 }, {
 "duration": 1.0,
-"texture": SubResource("jump_air_jump_01")
+"texture": SubResource("jump_air_jump_v2_01")
 }, {
 "duration": 1.0,
-"texture": SubResource("jump_air_jump_02")
+"texture": SubResource("jump_air_jump_v2_02")
 }],
 "loop": 0,
 "name": &"jump_air",
@@ -380,14 +380,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("jump_takeoff_jump_00")
+"texture": SubResource("jump_takeoff_jump_v2_00")
 }, {
 "duration": 1.0,
-"texture": SubResource("jump_takeoff_jump_01")
+"texture": SubResource("jump_takeoff_jump_v2_01")
 }],
 "loop": 0,
 "name": &"jump_takeoff",
-"speed": 14.0
+"speed": 20.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -422,11 +422,11 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("land_jump_00")
+"texture": SubResource("land_jump_v2_00")
 }],
 "loop": 0,
 "name": &"land",
-"speed": 10.0
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -469,32 +469,32 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("run_run_00")
+"texture": SubResource("run_run_v2_00")
 }, {
 "duration": 1.0,
-"texture": SubResource("run_run_01")
+"texture": SubResource("run_run_v2_01")
 }, {
 "duration": 1.0,
-"texture": SubResource("run_run_02")
+"texture": SubResource("run_run_v2_02")
 }, {
 "duration": 1.0,
-"texture": SubResource("run_run_03")
+"texture": SubResource("run_run_v2_03")
 }, {
 "duration": 1.0,
-"texture": SubResource("run_run_04")
+"texture": SubResource("run_run_v2_04")
 }, {
 "duration": 1.0,
-"texture": SubResource("run_run_05")
+"texture": SubResource("run_run_v2_05")
 }, {
 "duration": 1.0,
-"texture": SubResource("run_run_06")
+"texture": SubResource("run_run_v2_06")
 }, {
 "duration": 1.0,
-"texture": SubResource("run_run_07")
+"texture": SubResource("run_run_v2_07")
 }],
 "loop": 1,
 "name": &"run",
-"speed": 12.0
+"speed": 13.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -589,14 +589,14 @@ metadata/anim_info = {
 "width": 111.0
 },
 &"jump_air": {
-"offset": Vector2(-86, -263),
+"offset": Vector2(-83, -250),
 "pivot": "feet",
-"width": 168.0
+"width": 177.0
 },
 &"jump_takeoff": {
-"offset": Vector2(-86, -263),
+"offset": Vector2(-83, -250),
 "pivot": "feet",
-"width": 168.0
+"width": 177.0
 },
 &"kick": {
 "offset": Vector2(-88, -249),
@@ -609,9 +609,9 @@ metadata/anim_info = {
 "width": 136.0
 },
 &"land": {
-"offset": Vector2(-86, -263),
+"offset": Vector2(-83, -250),
 "pivot": "feet",
-"width": 168.0
+"width": 177.0
 },
 &"ledge_climb": {
 "offset": Vector2(-70, -596),
@@ -629,9 +629,9 @@ metadata/anim_info = {
 "width": 197.0
 },
 &"run": {
-"offset": Vector2(-105, -225),
+"offset": Vector2(-103, -227),
 "pivot": "feet",
-"width": 187.0
+"width": 180.0
 },
 &"shoot_crouch": {
 "offset": Vector2(-77, -241),

@@ -1,0 +1,68 @@
+{
+  "name": "kaia_jump_v2",
+  "source": "kaia_jump_v2.png",
+  "frame_size": [
+    177,
+    258
+  ],
+  "frame_count": 6,
+  "pivot": {
+    "x": 83,
+    "y": 250,
+    "note": "y is the feet baseline"
+  },
+  "scale_from_source": 0.46668,
+  "fps": 10,
+  "facing": "right",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 177,
+      "h": 258,
+      "src_bottom": 315.47
+    },
+    {
+      "index": 1,
+      "x": 177,
+      "y": 0,
+      "w": 177,
+      "h": 258,
+      "src_bottom": 223.07
+    },
+    {
+      "index": 2,
+      "x": 354,
+      "y": 0,
+      "w": 177,
+      "h": 258,
+      "src_bottom": 213.74
+    },
+    {
+      "index": 3,
+      "x": 531,
+      "y": 0,
+      "w": 177,
+      "h": 258,
+      "src_bottom": 305.67
+    },
+    {
+      "index": 4,
+      "x": 708,
+      "y": 0,
+      "w": 177,
+      "h": 258,
+      "src_bottom": 317.34
+    },
+    {
+      "index": 5,
+      "x": 885,
+      "y": 0,
+      "w": 177,
+      "h": 258,
+      "src_bottom": 317.81
+    }
+  ],
+  "warnings": []
+}

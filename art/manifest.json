@@ -31,7 +31,7 @@
           ]
         },
         {
-          "source": "kaia_run.png",
+          "source": "kaia_run_v2.png",
           "expected": 8,
           "status": "ok",
           "animations": [
@@ -47,16 +47,18 @@
                 6,
                 7
               ],
-              "fps": 12,
+              "fps": 13,
               "loop": true
             }
-          ]
+          ],
+          "notes": "ChatGPT redo: strong arm swing, forward lean, contact/down/passing/up",
+          "head_ratio": 4.2
         },
         {
-          "source": "kaia_jump.png",
-          "expected": 5,
+          "source": "kaia_jump_v2.png",
+          "expected": 6,
           "status": "ok",
-          "notes": "no anticipation crouch was drawn; frame 4 (landing) is reused as takeoff",
+          "notes": "ChatGPT redo; packed order: 0 push-off, 1 rising, 2 apex, 3 falling, 4 anticipation, 5 landing (low figures pack last)",
           "animations": [
             {
               "name": "jump_takeoff",
@@ -64,7 +66,7 @@
                 4,
                 0
               ],
-              "fps": 14,
+              "fps": 20,
               "loop": false
             },
             {
@@ -80,12 +82,13 @@
             {
               "name": "land",
               "frames": [
-                4
+                5
               ],
-              "fps": 10,
+              "fps": 7,
               "loop": false
             }
-          ]
+          ],
+          "head_ratio": 4.0
         },
         {
           "source": "kaia_melee.png",

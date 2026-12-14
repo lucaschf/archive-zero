@@ -1,24 +1,24 @@
 {
   "character": "kaia",
-  "sheet": "kaia_run_sheet.png",
+  "sheet": "kaia_run_v2_sheet.png",
   "frame_size": [
-    187,
-    233
+    180,
+    235
   ],
   "pivot": {
-    "x": 105,
-    "y": 225,
+    "x": 103,
+    "y": 227,
     "note": "y is the feet baseline"
   },
   "src_bottom": [
-    249.43,
-    249.43,
-    249.43,
-    247.72,
-    497.83,
-    498.86,
-    497.83,
-    496.12
+    316.96,
+    316.96,
+    316.96,
+    286.93,
+    316.96,
+    316.96,
+    316.96,
+    289.71
   ],
   "status": "ok",
   "animations": [
@@ -34,7 +34,7 @@
         6,
         7
       ],
-      "fps": 12,
+      "fps": 13,
       "loop": true
     }
   ]

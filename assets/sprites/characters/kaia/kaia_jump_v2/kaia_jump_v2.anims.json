@@ -1,21 +1,22 @@
 {
   "character": "kaia",
-  "sheet": "kaia_jump_sheet.png",
+  "sheet": "kaia_jump_v2_sheet.png",
   "frame_size": [
-    168,
-    271
+    177,
+    258
   ],
   "pivot": {
-    "x": 86,
-    "y": 263,
+    "x": 83,
+    "y": 250,
     "note": "y is the feet baseline"
   },
   "src_bottom": [
-    363.02,
-    319.1,
-    244.01,
-    378.87,
-    378.61
+    315.47,
+    223.07,
+    213.74,
+    305.67,
+    317.34,
+    317.81
   ],
   "status": "ok",
   "animations": [
@@ -25,7 +26,7 @@
         4,
         0
       ],
-      "fps": 14,
+      "fps": 20,
       "loop": false
     },
     {
@@ -41,9 +42,9 @@
     {
       "name": "land",
       "frames": [
-        4
+        5
       ],
-      "fps": 10,
+      "fps": 7,
       "loop": false
     }
   ]
