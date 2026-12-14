@@ -15,6 +15,7 @@ func _ready() -> void:
 
 func _run() -> void:
 	await _test_start()
+	await _test_radio()
 	await _test_ledge_climb()
 	await _test_ladder()
 	await _test_ammo_pickup()
@@ -32,6 +33,42 @@ func _test_start() -> void:
 	_check(_level.hud.toast_label.visible and _level.hud.toast_label.text == tr("ACT1_LEVEL1_TITLE"), "level title shown")
 	_check(_level.hud.hint_label.visible, "movement hint shown at the start")
 	_check(not Alarm.active, "no alarm at the start")
+
+
+func _test_radio() -> void:
+	print("Echo's first contact on the radio")
+	Level.clear_progress()
+	await _load_level()
+	_freeze_enemies()
+	var radio: RadioBox = _level.hud.radio
+	_check(not radio.visible, "radio silent at the start")
+	var trigger_x: float = (_level.get_node("Flow/RadioFirstContact") as Node2D).global_position.x
+	_place(Vector2(trigger_x - 120.0, 899.0))
+	Input.action_press(&"move_right")
+	await _ticks(30)
+	Input.action_release(&"move_right")
+	_check(radio.visible and radio.is_playing(), "radio plays when Kaia walks in")
+	_check(radio.get_node("%Static").visible and not radio.get_node("%Portrait").visible, "first line is Echo, shown as static")
+	_check((radio.get_node("%Name") as Label).text == tr("DLG_NAME_UNKNOWN").to_upper(), "Echo is still an unknown signal")
+	var done: Array[bool] = [false]  # lambdas capture locals by value: use a container
+	radio.finished.connect(func() -> void: done[0] = true)
+	await get_tree().create_timer(40.0).timeout
+	_check(done[0] and not radio.is_playing(), "conversation runs to the end on its own")
+	await _ticks(30)
+	_check(not radio.visible, "radio box hides afterwards")
+	# Walking back in does not replay it, and neither does a respawn.
+	_place(Vector2(trigger_x - 300.0, 899.0))
+	await _ticks(5)
+	_place(Vector2(trigger_x, 899.0))
+	await _ticks(10)
+	_check(not radio.is_playing(), "does not replay when walking back in")
+	_kaia.take_damage(99, _kaia.global_position.x + 10.0)
+	await get_tree().create_timer(Level.RESTART_DELAY + 0.3).timeout
+	await _ticks(5)
+	_bind_current()
+	_place(Vector2(trigger_x, 899.0))
+	await _ticks(10)
+	_check(not _level.hud.radio.is_playing(), "does not replay after a respawn")
 
 
 func _test_ledge_climb() -> void:

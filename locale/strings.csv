@@ -34,3 +34,10 @@ ACT1_L1_HINT_STEALTH,"Soldiers only see what is in front of them. Get behind one
 ACT1_L1_HINT_LADDER,{move_up} {move_down} to climb ladders,{move_up} {move_down} para subir e descer escadas
 ACT1_L1_HINT_ALARM,"If a soldier spots you, take him down fast, or he will call for backup.","Se um soldado te vir, derrube-o rápido, ou ele vai chamar reforços."
 ACT1_L1_HINT_SHOOT,"{shoot} to fire. Ammo is scarce, and gunshots draw attention.","{shoot} para atirar. A munição é escassa e o tiro chama atenção."
+DLG_NAME_KAIA,Kaia,Kaia
+DLG_NAME_ECHO,Echo,Eco
+DLG_NAME_UNKNOWN,Unknown signal,Sinal desconhecido
+DLG_ECHO_FIRST_CONTACT_02,"That's what the Concord told you. You came anyway.","Foi o que a Concordata te contou. E mesmo assim você veio."
+DLG_KAIA_FIRST_CONTACT_02,"Your broadcast said the truth is under the city. Archive Zero.","Sua transmissão disse que a verdade está debaixo da cidade. No Arquivo Zero."
+DLG_ECHO_FIRST_CONTACT_03,"Then keep heading east. Call me Echo. And stay out of the patrols' sight.","Então siga para o leste. Pode me chamar de Eco. E fique longe da vista das patrulhas."
+DLG_KAIA_FIRST_CONTACT_03,"A voice in the static, giving orders. Great.","Uma voz na estática dando ordens. Ótimo."

@@ -1,6 +1,7 @@
 extends Node
 ## Started by tools/capture_level.gd. Walks the camera along Act I level 1 and writes
-## captures/act1_level1_NN_<spot>.png, with the HUD and hints as the player sees them.
+## captures/act1_level1_NN_<spot>.png, with the HUD and hints as the player sees them,
+## then captures/act1_level1_radio_<speaker>.png with Echo's first contact on the radio.
 ## Soldiers are frozen where they stand so every shot is reproducible.
 
 const LEVEL: String = "res://scenes/levels/act1/act1_level1.tscn"
@@ -52,6 +53,18 @@ func _run() -> void:
 		var path: String = "%s/act1_level1_%02d_%s.png" % [OUT_DIR, i + 1, SPOTS[i][0]]
 		img.save_png(ProjectSettings.globalize_path(path))
 		print("saved ", path)
+	# Radio: walk into the first-contact trigger, shoot an Echo line and a Kaia line.
+	kaia.call(&"_set_world_collision", true)
+	kaia.call(&"_enter", Kaia.State.IDLE)
+	kaia.global_position = Vector2(level.get_node("Flow/RadioFirstContact").global_position.x, 899.0)
+	kaia.reset_physics_interpolation()
+	camera.reset_smoothing()
+	for pair: Array in [[2.5, "echo"], [4.5, "kaia"]]:
+		await get_tree().create_timer(pair[0]).timeout
+		var shot: Image = get_viewport().get_texture().get_image()
+		var radio_path: String = "%s/act1_level1_radio_%s.png" % [OUT_DIR, pair[1]]
+		shot.save_png(ProjectSettings.globalize_path(radio_path))
+		print("saved ", radio_path)
 	get_tree().quit(0)
 
 

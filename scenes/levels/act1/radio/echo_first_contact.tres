@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="RadioConversation" format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/radio_conversation.gd" id="1_conv"]
+[ext_resource type="Script" path="res://scripts/ui/radio_line.gd" id="2_line"]
+
+[sub_resource type="Resource" id="Line_01"]
+script = ExtResource("2_line")
+speaker = 1
+mood = 0
+text_key = "DLG_ECHO_FIRST_CONTACT_01"
+name_key = "DLG_NAME_UNKNOWN"
+
+[sub_resource type="Resource" id="Line_02"]
+script = ExtResource("2_line")
+speaker = 0
+mood = 3
+text_key = "DLG_KAIA_FIRST_CONTACT_01"
+name_key = "DLG_NAME_KAIA"
+
+[sub_resource type="Resource" id="Line_03"]
+script = ExtResource("2_line")
+speaker = 1
+mood = 0
+text_key = "DLG_ECHO_FIRST_CONTACT_02"
+name_key = "DLG_NAME_UNKNOWN"
+
+[sub_resource type="Resource" id="Line_04"]
+script = ExtResource("2_line")
+speaker = 0
+mood = 1
+text_key = "DLG_KAIA_FIRST_CONTACT_02"
+name_key = "DLG_NAME_KAIA"
+
+[sub_resource type="Resource" id="Line_05"]
+script = ExtResource("2_line")
+speaker = 1
+mood = 0
+text_key = "DLG_ECHO_FIRST_CONTACT_03"
+name_key = "DLG_NAME_ECHO"
+
+[sub_resource type="Resource" id="Line_06"]
+script = ExtResource("2_line")
+speaker = 0
+mood = 0
+text_key = "DLG_KAIA_FIRST_CONTACT_03"
+name_key = "DLG_NAME_KAIA"
+
+[resource]
+script = ExtResource("1_conv")
+lines = Array[ExtResource("2_line")]([SubResource("Line_01"), SubResource("Line_02"), SubResource("Line_03"), SubResource("Line_04"), SubResource("Line_05"), SubResource("Line_06")])
