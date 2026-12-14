@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_platforms/slab_short.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="Shape_walk"]
+size = Vector2(313, 110)
+
+[node name="SlabShortSolid" type="StaticBody2D"]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(-177.5, -26)
+texture = ExtResource("1_tex")
+centered = false
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, 55)
+shape = SubResource("Shape_walk")

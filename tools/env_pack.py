@@ -32,7 +32,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from sprite_pack import checker, chroma_key, find_figures, order_rows
+from sprite_pack import checker, chroma_key, crop_figure, find_figures, order_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 HARD, SOFT = 90, 30
@@ -171,6 +171,52 @@ def pack_tiles(src: Path, spec: dict, out: Path, warnings: list[str]) -> dict:
             "tiles": report}
 
 
+def pack_sprites(src: Path, spec: dict, out: Path, warnings: list[str]) -> dict:
+    """Whole hand-painted pieces (platforms, wall sections, props): one PNG each.
+
+    Figures are read in row order and matched to spec["sprites"]. Every piece is
+    scaled by spec["scale"]. A piece with "walk": true also gets its walkable top
+    (first row where the middle 60% is solid) and the solid span on that row, so
+    the game can put a collider exactly on the drawn surface. "seamless": "x"
+    cross-fades the ends so the piece repeats horizontally.
+    """
+    bgra = chroma_key(cv2.imread(str(src), cv2.IMREAD_COLOR), HARD, SOFT)
+    labels, figs = find_figures(bgra[:, :, 3], float(spec.get("min_frac", 0.01)), 30)
+    figs = order_rows(figs)
+    items: list[dict] = spec["sprites"]
+    if len(figs) != len(items):
+        warnings.append(f"{spec['name']}: expected {len(items)} pieces, found {len(figs)}")
+    k = float(spec.get("scale", 1.0))
+    sub = out / spec["name"]
+    sub.mkdir(parents=True, exist_ok=True)
+    report: dict = {}
+    previews = []
+    for fig, it in zip(figs, items):
+        img = crop_figure(bgra, labels, fig)
+        if "x" in it.get("seamless", ""):
+            img = wrap_x(img, 0.06)
+        w = max(1, round(img.shape[1] * k))
+        h = max(1, round(img.shape[0] * k))
+        img = cv2.resize(img, (w, h), interpolation=cv2.INTER_AREA)
+        cv2.imwrite(str(sub / f"{it['name']}.png"), img)
+        entry: dict = {"file": f"{spec['name']}/{it['name']}.png", "size": [w, h]}
+        if it.get("walk"):
+            a = img[:, :, 3] > 128
+            cov = a[:, w // 5: 4 * w // 5].mean(axis=1)
+            top = int(np.argmax(cov > 0.6))
+            row = np.where(a[min(h - 1, top + 6)])[0]
+            entry["walk_top"] = top
+            entry["walk_span"] = [int(row.min()), int(row.max()) + 1] if len(row) else [0, w]
+        if it.get("seamless"):
+            entry["seam_x"] = round(seam_error(img)[0], 1)
+        report[it["name"]] = entry
+        previews.append(img)
+    pw = max(p.shape[1] for p in previews)
+    sheet = np.concatenate([np.pad(p, ((0, 8), (0, pw - p.shape[1]), (0, 0))) for p in previews], axis=0)
+    preview(sheet, out / f"{spec['name']}_preview.png", repeat=1)
+    return {"type": "sprites", "scale": k, "sprites": report}
+
+
 def pack_layer(src: Path, spec: dict, out: Path, warnings: list[str]) -> dict:
     bgr = cv2.imread(str(src), cv2.IMREAD_COLOR)
     if spec.get("opaque"):
@@ -213,9 +259,11 @@ def main() -> None:
             src = src_dir / item["source"]
             if item["type"] == "tiles":
                 meta["assets"][item["name"]] = pack_tiles(src, item, out, warnings)
+            elif item["type"] == "sprites":
+                meta["assets"][item["name"]] = pack_sprites(src, item, out, warnings)
             else:
                 meta["assets"][item["name"]] = pack_layer(src, item, out, warnings)
-            print(f"{env}/{item['name']}: {json.dumps({k: v for k, v in meta['assets'][item['name']].items() if k != 'tiles'})}")
+            print(f"{env}/{item['name']}: {json.dumps({k: v for k, v in meta['assets'][item['name']].items() if k not in ('tiles', 'sprites')})}")
         (out / "environment.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8", newline="\n")
         for w in warnings:
             problems += 1

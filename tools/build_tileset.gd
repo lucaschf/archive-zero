@@ -5,6 +5,7 @@ extends SceneTree
 ## Collision (physics layer 0 = world, collision layer 1):
 ##   opaque tiles   -> full square
 ##   platform tiles -> one-way strip PLATFORM_THICKNESS px tall at the top of the tile
+##   decor tiles    -> none (back walls, pillars, ladders: drawn on a background layer)
 ##
 ## Tile coordinates in the atlas follow the order of the manifest. Output is
 ## deterministic and keeps the resource UID between runs.
@@ -54,6 +55,9 @@ func _build(env: String, json_path: String) -> bool:
 			var coords := Vector2i(int(tile["cell"][0]), int(tile["cell"][1]))
 			source.create_tile(coords)
 			var data: TileData = source.get_tile_data(coords, 0)
+			names.append("%s=%d,%d" % [tile["name"], coords.x, coords.y])
+			if str(tile["kind"]) == "decor":
+				continue
 			data.add_collision_polygon(0)
 			var points: PackedVector2Array
 			if str(tile["kind"]) == "platform":
@@ -64,7 +68,6 @@ func _build(env: String, json_path: String) -> bool:
 				points = PackedVector2Array([Vector2(-half, -half), Vector2(half, -half),
 					Vector2(half, half), Vector2(-half, half)])
 			data.set_collision_polygon_points(0, 0, points)
-			names.append("%s=%d,%d" % [tile["name"], coords.x, coords.y])
 		tileset.set_meta(&"tile_names", names)
 
 		var out_path: String = ENV_ROOT.path_join(env).path_join(env + "_tileset.tres")

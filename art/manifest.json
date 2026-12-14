@@ -611,7 +611,7 @@
         {
           "name": "ruins_sky",
           "type": "layer",
-          "source": "ruins_sky.jpg",
+          "source": "ruins_sky_v2.jpg",
           "opaque": true,
           "scale": 0.8,
           "scroll": 0.05
@@ -619,16 +619,71 @@
         {
           "name": "ruins_far_city",
           "type": "layer",
-          "source": "ruins_far_city.jpg",
-          "scale": 0.6,
+          "source": "ruins_skyline_v2.png",
+          "scale": 1.0,
           "scroll": 0.15
         },
         {
-          "name": "ruins_mid_ruins",
-          "type": "layer",
-          "source": "ruins_mid_ruins.jpg",
-          "scale": 0.55,
-          "scroll": 0.35
+          "name": "ruins_platforms",
+          "type": "sprites",
+          "source": "ruins_platforms.png",
+          "scale": 0.6,
+          "sprites": [
+            {
+              "name": "slab_short",
+              "walk": true
+            },
+            {
+              "name": "slab_medium",
+              "walk": true
+            },
+            {
+              "name": "slab_long",
+              "walk": true
+            }
+          ]
+        },
+        {
+          "name": "ruins_walls",
+          "type": "sprites",
+          "source": "ruins_walls.png",
+          "scale": 1.0,
+          "sprites": [
+            {
+              "name": "wall_a"
+            },
+            {
+              "name": "wall_b"
+            }
+          ]
+        },
+        {
+          "name": "ruins_props",
+          "type": "sprites",
+          "source": "ruins_props.png",
+          "scale": 0.6,
+          "sprites": [
+            {
+              "name": "ground_floor",
+              "walk": true,
+              "seamless": "x"
+            },
+            {
+              "name": "ladder"
+            },
+            {
+              "name": "crate"
+            },
+            {
+              "name": "ammo_box"
+            },
+            {
+              "name": "rubble"
+            },
+            {
+              "name": "oil_drum"
+            }
+          ]
         }
       ]
     }

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bautbc0hc0mjp"
-path="res://.godot/imported/ruins_mid_ruins.png-f0abde4d9415f41ef93aa1ffc37b70db.ctex"
+uid="uid://b5e2t2rhjn4q4"
+path="res://.godot/imported/slab_medium.png-5139713d4ff848ccd0faf6fa451477f1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/environments/ruins/ruins_mid_ruins.png"
-dest_files=["res://.godot/imported/ruins_mid_ruins.png-f0abde4d9415f41ef93aa1ffc37b70db.ctex"]
+source_file="res://assets/environments/ruins/ruins_platforms/slab_medium.png"
+dest_files=["res://.godot/imported/slab_medium.png-5139713d4ff848ccd0faf6fa451477f1.ctex"]
 
 [params]
 

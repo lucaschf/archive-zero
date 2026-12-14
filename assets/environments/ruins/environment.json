@@ -138,27 +138,133 @@
         1224
       ],
       "scroll": 0.05,
-      "seam_x": 1.0
+      "seam_x": 1.3
     },
     "ruins_far_city": {
       "type": "layer",
       "file": "ruins_far_city.png",
       "size": [
-        1436,
-        429
+        1472,
+        702
       ],
       "scroll": 0.15,
-      "seam_x": 0.4
+      "seam_x": 0.2
     },
-    "ruins_mid_ruins": {
-      "type": "layer",
-      "file": "ruins_mid_ruins.png",
-      "size": [
-        1317,
-        530
-      ],
-      "scroll": 0.35,
-      "seam_x": 7.1
+    "ruins_platforms": {
+      "type": "sprites",
+      "scale": 0.6,
+      "sprites": {
+        "slab_short": {
+          "file": "ruins_platforms/slab_short.png",
+          "size": [
+            353,
+            143
+          ],
+          "walk_top": 26,
+          "walk_span": [
+            21,
+            334
+          ]
+        },
+        "slab_medium": {
+          "file": "ruins_platforms/slab_medium.png",
+          "size": [
+            630,
+            145
+          ],
+          "walk_top": 25,
+          "walk_span": [
+            23,
+            587
+          ]
+        },
+        "slab_long": {
+          "file": "ruins_platforms/slab_long.png",
+          "size": [
+            983,
+            170
+          ],
+          "walk_top": 28,
+          "walk_span": [
+            21,
+            962
+          ]
+        }
+      }
+    },
+    "ruins_walls": {
+      "type": "sprites",
+      "scale": 1.0,
+      "sprites": {
+        "wall_a": {
+          "file": "ruins_walls/wall_a.png",
+          "size": [
+            733,
+            881
+          ]
+        },
+        "wall_b": {
+          "file": "ruins_walls/wall_b.png",
+          "size": [
+            756,
+            881
+          ]
+        }
+      }
+    },
+    "ruins_props": {
+      "type": "sprites",
+      "scale": 0.6,
+      "sprites": {
+        "ground_floor": {
+          "file": "ruins_props/ground_floor.png",
+          "size": [
+            913,
+            133
+          ],
+          "walk_top": 37,
+          "walk_span": [
+            0,
+            913
+          ],
+          "seam_x": 5.4
+        },
+        "ladder": {
+          "file": "ruins_props/ladder.png",
+          "size": [
+            82,
+            332
+          ]
+        },
+        "crate": {
+          "file": "ruins_props/crate.png",
+          "size": [
+            133,
+            131
+          ]
+        },
+        "ammo_box": {
+          "file": "ruins_props/ammo_box.png",
+          "size": [
+            106,
+            72
+          ]
+        },
+        "rubble": {
+          "file": "ruins_props/rubble.png",
+          "size": [
+            269,
+            95
+          ]
+        },
+        "oil_drum": {
+          "file": "ruins_props/oil_drum.png",
+          "size": [
+            203,
+            104
+          ]
+        }
+      }
     }
   }
 }
