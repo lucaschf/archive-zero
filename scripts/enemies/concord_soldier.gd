@@ -237,10 +237,18 @@ func _update_suspicion(player: Kaia, delta: float) -> void:
 func _can_see(player: Kaia) -> bool:
 	if not is_alive() or player.state == Kaia.State.DEATH:
 		return false
-	for target: Vector2 in [player.global_position + Vector2(0.0, -150.0), player.global_position + Vector2(0.0, -40.0)]:
+	for target: Vector2 in _body_points(player):
 		if _sees_point(target):
 			return true
 	return false
+
+
+## Head, chest and legs: any of them in plain view gives her away (her head
+## pokes out of a hatch before the rest of her does).
+func _body_points(player: Kaia) -> Array[Vector2]:
+	var head: float = 120.0 if player.is_crouched() else 225.0
+	var p: Vector2 = player.global_position
+	return [p + Vector2(0.0, -head), p + Vector2(0.0, -150.0), p + Vector2(0.0, -40.0)]
 
 
 ## Inside the view cone and not behind world geometry.
@@ -262,11 +270,15 @@ func _feels(player: Kaia) -> bool:
 	if not (state in [State.COMBAT, State.SEARCH, State.MELEE]):
 		return false
 	var radius: float = AWARE_RADIUS_CROUCHED if player.is_crouched() else AWARE_RADIUS
-	var target: Vector2 = player.global_position + Vector2(0.0, -100.0)
 	if global_position.distance_to(player.global_position) > radius:
 		return false
-	var query := PhysicsRayQueryParameters2D.create(global_position + EYE, target, 1)
-	if not get_world_2d().direct_space_state.intersect_ray(query).is_empty():
+	var space: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
+	var in_view: bool = false
+	for target: Vector2 in _body_points(player):
+		if space.intersect_ray(PhysicsRayQueryParameters2D.create(global_position + EYE, target, 1)).is_empty():
+			in_view = true
+			break
+	if not in_view:
 		return false
 	if state != State.MELEE:
 		_set_facing(player.global_position.x)

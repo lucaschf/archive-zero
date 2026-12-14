@@ -20,6 +20,7 @@ func _run() -> void:
 	await _test_radio()
 	await _test_ledge_climb()
 	await _test_ladder()
+	await _test_seen_through_hatch()
 	await _test_ammo_pickup()
 	await _test_medkit_pickup()
 	await _test_checkpoint_and_respawn()
@@ -196,6 +197,31 @@ func _test_ladder() -> void:
 	_check(_kaia.is_on_floor() and absf(_kaia.global_position.y - hatch.global_position.y) < 4.0,
 		"climbs to the upper floor (y %.0f)" % _kaia.global_position.y)
 	_check(_kaia.state != Kaia.State.CLIMB, "steps off the ladder")
+
+
+func _test_seen_through_hatch() -> void:
+	print("soldier on alert notices Kaia climbing out of the hatch")
+	await _load_level()
+	var soldier: ConcordSoldier = _level.get_node("Enemies/SoldierUpper")
+	var ladder: Node2D = _level.get_node("Ladder")
+	_freeze_enemies()
+	_place(Vector2(ladder.global_position.x, 899.0))
+	_kaia.health = 99
+	Input.action_press(&"move_up")
+	for i: int in 400:
+		await _ticks(1)
+		if _kaia.global_position.y < 240.0 + 185.0:
+			break
+	Input.action_release(&"move_up")
+	_check(_kaia.state == Kaia.State.CLIMB, "Kaia on the ladder, head above the upper floor (feet y %d)" % _kaia.global_position.y)
+	soldier.global_position = Vector2(ladder.global_position.x + 110.0, 239.0)
+	soldier.facing = 1  # looking away from the hatch
+	soldier.process_mode = Node.PROCESS_MODE_INHERIT
+	_level.get_node("Enemies").process_mode = Node.PROCESS_MODE_INHERIT
+	soldier.start_search(soldier.global_position)
+	await _ticks(10)
+	_check(soldier.sees_player, "he notices her (state %s)" % ConcordSoldier.State.keys()[soldier.state])
+	_check(soldier.facing == -1, "and turns to her")
 
 
 func _test_ammo_pickup() -> void:
