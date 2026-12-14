@@ -102,6 +102,8 @@ $G --path . --script res://tools/capture.gd --position -4000,0 --resolution 1920
 $G --headless --path . --script res://tools/setup_input_map.gd           # rewrite input actions in project.godot
 ```
 
+Publishing: the repo is `lucaschf/archive-zero` (remote via the `github-lucaschf` SSH host alias). Every push to `main` rebuilds the web version and publishes https://lucaschf.github.io/archive-zero/ (landing page in `site/`, game under `/play`). Pushing a tag `vX.Y.Z` also builds the .exe and .apk into a GitHub release, which the site's download buttons point to.
+
 Tool scripts in `tools/*.gd` are thin bootstraps that load `tools/runners/*`: game scripts use autoload names (`Alarm`, `Settings`) that the `--script` main loop cannot compile against.
 The capture tool cannot run with `--headless` (the dummy renderer draws nothing), so it opens an off-screen window instead.
 
