@@ -5,7 +5,8 @@ scenes/levels/<env>/<piece>.tscn: a StaticBody2D whose origin sits on the drawn
 walkable surface, centred on the solid span, with a collider matching that span.
 
   <piece>.tscn        one-way collider PLATFORM_THICKNESS px tall (jump up through it)
-  <piece>_solid.tscn  solid collider SOLID_THICKNESS px tall, with a "ledge" Marker2D at
+  <piece>_solid.tscn  solid collider from the surface down to the drawn bottom (at least
+                      SOLID_THICKNESS px), so tall pieces block their whole height, with a "ledge" Marker2D at
                       each end of the top so Kaia can hang from it and climb up
 
 Output is deterministic. Usage: .venv/Scripts/python tools/env_scenes.py
@@ -18,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PLATFORM_THICKNESS = 24
 SOLID_THICKNESS = 110
-PIECE_ASSETS = ("ruins_platforms", "ruins_platforms_2")
+PIECE_ASSETS = ("ruins_platforms", "ruins_platforms_2", "ruins_interior")
 
 
 def pascal(name: str) -> str:
@@ -30,7 +31,7 @@ def scene(tex_path: str, node: str, entry: dict, solid: bool) -> str:
     width = x1 - x0
     cx = (x0 + x1) / 2
     top = entry["walk_top"]
-    t = SOLID_THICKNESS if solid else PLATFORM_THICKNESS
+    t = max(SOLID_THICKNESS, entry["size"][1] - top) if solid else PLATFORM_THICKNESS
     lines = [
         "[gd_scene format=3]",
         "",

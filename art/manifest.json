@@ -831,6 +831,42 @@
               "scale": 0.75
             }
           ]
+        },
+        {
+          "name": "ruins_interior",
+          "type": "sprites",
+          "source": "ruins_interior.png",
+          "scale": 1.2,
+          "sprites": [
+            {
+              "name": "interior_slab",
+              "walk": true
+            },
+            {
+              "name": "interior_slab_broken",
+              "walk": true
+            },
+            {
+              "name": "interior_column",
+              "walk": true
+            },
+            {
+              "name": "interior_ladder",
+              "scale": 0.75
+            },
+            {
+              "name": "interior_wall"
+            },
+            {
+              "name": "interior_wall_bricks"
+            },
+            {
+              "name": "interior_wall_edge"
+            },
+            {
+              "name": "interior_wall_broken"
+            }
+          ]
         }
       ]
     }
