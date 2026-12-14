@@ -150,6 +150,16 @@
       "scroll": 0.15,
       "seam_x": 0.2
     },
+    "ruins_far_debris": {
+      "type": "layer",
+      "file": "ruins_far_debris.png",
+      "size": [
+        1616,
+        400
+      ],
+      "scroll": 0.3,
+      "seam_x": 5.8
+    },
     "ruins_platforms": {
       "type": "sprites",
       "scale": 0.6,

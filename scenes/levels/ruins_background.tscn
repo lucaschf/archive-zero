@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_sky.png" id="1_sky"]
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_far_city.png" id="2_far"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_far_debris.png" id="3_debris"]
 
 [node name="RuinsBackground" type="Node2D"]
 z_index = -10
@@ -44,3 +45,15 @@ offset_top = 855.0
 offset_right = 1472.0
 offset_bottom = 2400.0
 color = Color(0.093, 0.033, 0.0075, 1)
+
+[node name="FarDebris" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.3, 1)
+repeat_size = Vector2(2101, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="FarDebris"]
+modulate = Color(0.72, 0.56, 0.48, 1)
+position = Vector2(0, 425)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("3_debris")
+centered = false

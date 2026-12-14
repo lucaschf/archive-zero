@@ -915,6 +915,13 @@
           "scroll": 0.15
         },
         {
+          "name": "ruins_far_debris",
+          "type": "layer",
+          "source": "ruins_far_debris.jpg",
+          "scale": 0.6,
+          "scroll": 0.3
+        },
+        {
           "name": "ruins_platforms",
           "type": "sprites",
           "source": "ruins_platforms.png",
