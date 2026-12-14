@@ -25,6 +25,9 @@ signal died
 enum State { PATROL, SUSPICIOUS, COMBAT, SEARCH, RETURN, HURT, DEAD, KNOCKED_OUT, MELEE }
 
 const WALK_SPEED: float = 150.0
+# Behaviours set the speed they want; the body eases into it (start, stop and turn have weight).
+const ACCEL: float = 1300.0
+const DECEL: float = 2200.0
 const CHASE_SPEED: float = 260.0
 const GRAVITY: float = 3000.0
 const PATROL_PAUSE: float = 1.5
@@ -177,6 +180,7 @@ func _physics_process(delta: float) -> void:
 	_update_suspicion(player, delta)
 	_listen(player)
 	_look_for_bodies(delta)
+	var previous_vx: float = velocity.x
 
 	match state:
 		State.PATROL:
@@ -203,6 +207,10 @@ func _physics_process(delta: float) -> void:
 				_enter(State.COMBAT)
 		State.DEAD, State.KNOCKED_OUT:
 			velocity.x = move_toward(velocity.x, 0.0, 2000.0 * delta)
+	if not state in [State.HURT, State.DEAD, State.KNOCKED_OUT]:
+		var speeding_up: bool = previous_vx == 0.0 or (signf(velocity.x) == signf(previous_vx)
+				and absf(velocity.x) > absf(previous_vx))
+		velocity.x = move_toward(previous_vx, velocity.x, (ACCEL if speeding_up else DECEL) * delta)
 
 	move_and_slide()
 	_shoot_anim = maxf(_shoot_anim - delta, 0.0)
@@ -583,7 +591,7 @@ func _update_sprite(state_changed_now: bool = false) -> void:
 		_pose_time = 0.0
 	sprite.speed_scale = 1.0
 	if WALK_ANIM_SPEED.has(anim) and absf(velocity.x) > 10.0:
-		sprite.speed_scale = clampf(absf(velocity.x) / float(WALK_ANIM_SPEED[anim]), 1.0, 2.2)
+		sprite.speed_scale = clampf(absf(velocity.x) / float(WALK_ANIM_SPEED[anim]), 0.5, 2.2)
 	sprite.flip_h = facing < 0
 	var info: Dictionary = _anim_info.get(anim, {})
 	if not info.is_empty():
