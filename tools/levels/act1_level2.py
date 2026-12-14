@@ -68,7 +68,12 @@ lv.props([("Car", "ruins_dressing/car_wreck", 1150, 200), ("Lamp", "ruins_dressi
           ("Trash", "ruins_dressing/trash_heap", 7650, 159), ("Crate2", "ruins_props/crate", 8450, 131),
           ("Pillar", "ruins_dressing/fallen_pillar", 9450, 150), ("Bags2", "ruins_dressing/sandbags", 9950, 159),
           ("Drums", "ruins_dressing/drum_stack", 10450, 281), ("Bags3", "ruins_dressing/sandbags", 11450, 159),
-          ("Tree", "ruins_dressing/dead_tree", 11750, 381), ("Gate", "ruins_dressing/checkpoint_gate", 12150, 169)],
+          ("Tree", "ruins_dressing/dead_tree", 11750, 381), ("Gate", "ruins_dressing/checkpoint_gate", 12150, 169),
+          # Left behind when the city was sealed: the school bag Kaia finds on the radio,
+          # sneakers by the street car, a teddy bear on the building's upper floor.
+          ("Sneakers", "ruins_left_behind/sneakers", 1500, 29), ("SchoolBag", "ruins_left_behind/school_bag", 6720, 70),
+          ("TeddyBear", "ruins_left_behind/teddy_bear", 7180, 68)],
+         floor={"TeddyBear": UPPER},
          flipped=("Car", "Bags2", "Bags3"))
 
 lv.pickups("ammo", [("Ammo1", 2350, 560), ("Ammo2", 7300, GROUND), ("Ammo3", 10850, 520)])

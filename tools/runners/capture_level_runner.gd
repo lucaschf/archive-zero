@@ -15,7 +15,9 @@ const SPOTS2: Array = [
 	["roof_girder", Vector2(4800, 399)],
 	["roof_catwalk", Vector2(5450, 429)],
 	["street_under_roofs", Vector2(5300, 899)],
-	["building_entry", Vector2(6650, 899)],
+	["building_entry", Vector2(6600, 899)],
+	["teddy_bear", Vector2(7300, 239)],
+	["sneakers", Vector2(1300, 899)],
 	["building_upper", Vector2(7600, 239)],
 	["building_ground", Vector2(8000, 899)],
 	["pillar", Vector2(8950, 474)],
@@ -107,6 +109,7 @@ func _run() -> void:
 	for i: int in SPOTS2.size():
 		kaia2.global_position = SPOTS2[i][1]
 		kaia2.velocity = Vector2.ZERO
+		kaia2.call(&"_enter", Kaia.State.IDLE)
 		kaia2.reset_physics_interpolation()
 		for f: int in 3:  # let the camera pick up the new position first
 			await get_tree().physics_frame

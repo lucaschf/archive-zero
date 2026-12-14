@@ -529,6 +529,33 @@
           ]
         }
       }
+    },
+    "ruins_left_behind": {
+      "type": "sprites",
+      "scale": 0.1,
+      "sprites": {
+        "school_bag": {
+          "file": "ruins_left_behind/school_bag.png",
+          "size": [
+            80,
+            70
+          ]
+        },
+        "teddy_bear": {
+          "file": "ruins_left_behind/teddy_bear.png",
+          "size": [
+            66,
+            68
+          ]
+        },
+        "sneakers": {
+          "file": "ruins_left_behind/sneakers.png",
+          "size": [
+            69,
+            29
+          ]
+        }
+      }
     }
   }
 }

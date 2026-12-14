@@ -910,6 +910,23 @@
               "name": "medkit_open"
             }
           ]
+        },
+        {
+          "name": "ruins_left_behind",
+          "type": "sprites",
+          "source": "ruins_left_behind.jpg",
+          "scale": 0.1,
+          "sprites": [
+            {
+              "name": "school_bag"
+            },
+            {
+              "name": "teddy_bear"
+            },
+            {
+              "name": "sneakers"
+            }
+          ]
         }
       ]
     }
