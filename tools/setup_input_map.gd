@@ -13,7 +13,7 @@ func _init() -> void:
 		"move_up": [_key(KEY_UP), _key(KEY_W), _joy_button(JOY_BUTTON_DPAD_UP), _joy_axis(JOY_AXIS_LEFT_Y, -1.0)],
 		"move_down": [_key(KEY_DOWN), _key(KEY_S), _joy_button(JOY_BUTTON_DPAD_DOWN), _joy_axis(JOY_AXIS_LEFT_Y, 1.0)],
 		"jump": [_key(KEY_SPACE), _joy_button(JOY_BUTTON_A)],
-		"crouch": [_key(KEY_CTRL), _joy_button(JOY_BUTTON_B)],
+		"crouch": [_key(KEY_C), _joy_button(JOY_BUTTON_B)],
 		"roll": [_key(KEY_SHIFT), _key(KEY_I), _joy_axis(JOY_AXIS_TRIGGER_LEFT, 1.0)],
 		"punch": [_key(KEY_J), _joy_button(JOY_BUTTON_X)],
 		"kick": [_key(KEY_K), _joy_button(JOY_BUTTON_Y)],

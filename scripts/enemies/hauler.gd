@@ -21,6 +21,8 @@ enum State { DORMANT, IDLE, WALK, CHARGE_WINDUP, CHARGE, RECOVER, SLAM, THROW, S
 const CORES: int = 3
 const GRAVITY: float = 3000.0
 const WALK_SPEED: float = 170.0
+const WALK_ACCEL: float = 600.0  # heavy: it leans into each walk
+const CHARGE_ACCEL: float = 4200.0  # reaches charge speed in about a fifth of a second
 const CHARGE_SPEED: Array[float] = [820.0, 900.0, 980.0]
 const CHARGE_WINDUP: Array[float] = [1.25, 1.05, 0.9]
 ## A charge runs this far past where Kaia stood, unless a wall stops it first.
@@ -172,7 +174,7 @@ func _physics_process(delta: float) -> void:
 				_choose_attack()
 		State.WALK:
 			_face_kaia()
-			velocity.x = WALK_SPEED * facing
+			velocity.x = move_toward(velocity.x, WALK_SPEED * facing, WALK_ACCEL * delta)
 			if _timer <= 0.0 or _kaia_dx_abs() < SLAM_RANGE:
 				_choose_attack()
 		State.CHARGE_WINDUP:
@@ -180,7 +182,7 @@ func _physics_process(delta: float) -> void:
 			if _timer <= 0.0:
 				_enter(State.CHARGE)
 		State.CHARGE:
-			velocity.x = CHARGE_SPEED[phase - 1] * facing
+			velocity.x = move_toward(velocity.x, CHARGE_SPEED[phase - 1] * facing, CHARGE_ACCEL * delta)
 			var past: bool = (global_position.x - _charge_target) * facing >= 0.0
 			var wall: bool = global_position.x <= arena_left + BODY_HALF_WIDTH and facing < 0 \
 					or global_position.x >= arena_right - BODY_HALF_WIDTH and facing > 0
@@ -197,6 +199,9 @@ func _physics_process(delta: float) -> void:
 			if _timer <= 0.0:
 				_on_timer_done()
 	move_and_slide()
+	sprite.speed_scale = 1.0
+	if state == State.WALK:
+		sprite.speed_scale = clampf(absf(velocity.x) / WALK_SPEED, 0.4, 1.2)
 	global_position.x = clampf(global_position.x, arena_left + BODY_HALF_WIDTH, arena_right - BODY_HALF_WIDTH)
 	_contact_damage()
 

@@ -80,6 +80,7 @@ func _run() -> void:
 	await _tap(&"shoot")
 	_check(_kaia.state != Kaia.State.SHOOT, "no shot without ammo")
 
+	await _test_feel()
 	await _test_roll()
 	await _test_stand_under_one_way()
 
@@ -98,6 +99,41 @@ func _run() -> void:
 
 	print("TESTS %s (%d failed)" % ["PASSED" if _fails == 0 else "FAILED", _fails])
 	get_tree().quit(1 if _fails else 0)
+
+
+## Attacks cancel after their hit, presses during the locked part are buffered, and jumps
+## and landings squash the sprite.
+func _test_feel() -> void:
+	_kaia.ammo = 12
+	await _ticks(20)
+	await _tap(&"punch")
+	await _tap(&"jump")  # during the wind-up: buffered
+	var cancelled: bool = false
+	for i: int in 30:
+		await _ticks(1)
+		if _kaia.state == Kaia.State.JUMP_TAKEOFF or _kaia.state == Kaia.State.AIR:
+			cancelled = true
+			break
+	_check(cancelled, "a jump pressed mid-punch cancels the punch's recovery")
+	_check(_kaia.sprite.scale.y > 1.0, "take-off stretches the sprite (%.2f)" % _kaia.sprite.scale.y)
+	await _ticks(90)
+	_check(_kaia.is_on_floor() and _kaia.sprite.scale.is_equal_approx(Vector2.ONE), "springs back after landing")
+	await _tap(&"punch")
+	await _tap(&"kick")
+	var chained: bool = false
+	for i: int in 30:
+		await _ticks(1)
+		if _kaia.state == Kaia.State.KICK:
+			chained = true
+			break
+	_check(chained, "punch chains into a buffered kick")
+	await _ticks(40)
+	Input.action_press(&"move_right")
+	await _tap(&"punch")
+	await _ticks(20)
+	_check(_kaia.state == Kaia.State.RUN, "holding a direction runs out of the punch")
+	Input.action_release(&"move_right")
+	await _ticks(40)
 
 
 func _test_roll() -> void:

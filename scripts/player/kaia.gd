@@ -60,6 +60,18 @@ const ROLL_NOISE_RADIUS: float = 300.0
 ## jump_air frames: rising, apex, falling.
 const AIR_APEX_SPEED: float = 300.0
 
+# Game feel. Attacks keep some momentum and can be cancelled once their hit is out; a press
+# during the locked part is buffered. Squash and stretch on take-off, landing and rolls.
+const ATTACK_FRICTION: float = 1500.0
+const CANCEL_FRAME: Dictionary = {&"punch": 3, &"kick": 2, &"shoot_stand": 1}
+const ATTACK_BUFFER: float = 0.2
+const BUFFERED_ACTIONS: Array[StringName] = [&"punch", &"kick", &"shoot", &"jump", &"roll"]
+const RUN_ANIM_SCALE: Vector2 = Vector2(0.55, 1.15)  # run animation speed range, by speed
+const STRETCH_JUMP: Vector2 = Vector2(0.88, 1.12)
+const SQUASH_LAND: float = 0.16  # at full fall speed
+const SQUASH_ROLL: Vector2 = Vector2(1.1, 0.9)
+const SQUASH_TIME: float = 0.2
+
 @export var max_health: int = 5
 @export var max_ammo: int = 12
 @export var input_enabled: bool = true
@@ -78,6 +90,10 @@ var _ledge: Vector2 = Vector2.ZERO
 var _regrab: float = 0.0
 var _roll_left: float = 0.0
 var _roll_cooldown: float = 0.0
+var _buffered: StringName = &""
+var _buffer_left: float = 0.0
+var _air_speed: float = 0.0  # fall speed just before touching down
+var _squash_tween: Tween
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var stand_shape: CollisionShape2D = $StandShape
@@ -113,6 +129,12 @@ func _physics_process(delta: float) -> void:
 
 	_regrab = maxf(_regrab - delta, 0.0)
 	_roll_cooldown = maxf(_roll_cooldown - delta, 0.0)
+	_buffer_left = maxf(_buffer_left - delta, 0.0)
+	if state in [State.PUNCH, State.KICK, State.SHOOT]:
+		for action: StringName in BUFFERED_ACTIONS:
+			if _pressed(action):
+				_buffered = action
+				_buffer_left = ATTACK_BUFFER
 	var hanging: bool = state in [State.CLIMB, State.LEDGE_HANG, State.LEDGE_CLIMB]
 	if not on_floor and not hanging:
 		velocity.y = minf(velocity.y + GRAVITY * delta, MAX_FALL)
@@ -167,7 +189,11 @@ func _physics_process(delta: float) -> void:
 				pass
 			elif on_floor and velocity.y >= 0.0 and state == State.AIR:
 				_enter(State.LAND)
+				var amount: float = SQUASH_LAND * clampf(_air_speed / MAX_FALL, 0.3, 1.0)
+				squash(Vector2(1.0 + amount, 1.0 - amount))
 				Alarm.make_noise(global_position, LAND_NOISE_RADIUS)
+			if not on_floor:
+				_air_speed = maxf(velocity.y, 0.0)
 		State.CLIMB:
 			_climb()
 		State.LEDGE_HANG:
@@ -186,7 +212,11 @@ func _physics_process(delta: float) -> void:
 				_enter(State.AIR)
 			elif _roll_left <= 0.0:
 				_end_roll(dir)
-		State.PUNCH, State.KICK, State.SHOOT, State.TAKEDOWN:
+		State.PUNCH, State.KICK, State.SHOOT:
+			velocity.x = move_toward(velocity.x, 0.0, ATTACK_FRICTION * delta)
+			if _attack_cancellable():
+				_cancel_attack(dir, on_floor)
+		State.TAKEDOWN:
 			_ground_move(0.0, RUN_SPEED, delta)
 		State.HURT:
 			velocity.x = move_toward(velocity.x, 0.0, FRICTION * 0.25 * delta)
@@ -194,6 +224,47 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
 
 	move_and_slide()
+	sprite.speed_scale = 1.0
+	if state == State.RUN:
+		sprite.speed_scale = clampf(absf(velocity.x) / RUN_SPEED, RUN_ANIM_SCALE.x, RUN_ANIM_SCALE.y)
+
+
+## Squashes (or stretches) the sprite around her feet and springs it back.
+func squash(scale_to: Vector2) -> void:
+	if _squash_tween:
+		_squash_tween.kill()
+	sprite.scale = scale_to
+	_squash_tween = create_tween()
+	_squash_tween.tween_property(sprite, ^"scale", Vector2.ONE, SQUASH_TIME) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## Past the hit frame of a punch, kick or standing shot, any action or a push cancels it.
+func _attack_cancellable() -> bool:
+	return CANCEL_FRAME.has(sprite.animation) and sprite.frame >= int(CANCEL_FRAME[sprite.animation])
+
+
+func _cancel_attack(dir: float, on_floor: bool) -> void:
+	if _buffer_left > 0.0:
+		var action: StringName = _buffered
+		_buffer_left = 0.0
+		if action == &"jump":
+			_jump_buffer = JUMP_BUFFER
+		elif action == &"roll":
+			if _try_roll(dir):
+				return
+		elif action == &"punch":
+			_enter(State.PUNCH)
+			return
+		elif action == &"kick":
+			_enter(State.KICK)
+			return
+		elif action == &"shoot" and _try_shoot():
+			return
+	if _try_ground_actions(on_floor):
+		return
+	if dir != 0.0 and on_floor:
+		_enter(State.RUN)
 
 
 # --- Ladders and ledges -------------------------------------------------------
@@ -293,6 +364,7 @@ func _try_ground_actions(on_floor: bool) -> bool:
 		_coyote = 0.0
 		velocity.y = JUMP_VELOCITY
 		_enter(State.JUMP_TAKEOFF)
+		squash(STRETCH_JUMP)
 		return true
 	if not on_floor:
 		return false
@@ -324,6 +396,7 @@ func _try_roll(dir: float) -> bool:
 	_invulnerable_until = maxi(_invulnerable_until, Time.get_ticks_msec() + int(ROLL_INVULNERABLE * 1000.0))
 	Alarm.make_noise(global_position, ROLL_NOISE_RADIUS)
 	_enter(State.ROLL)
+	squash(SQUASH_ROLL)
 	return true
 
 
@@ -467,7 +540,9 @@ func _enter(new_state: State, anim_override: StringName = &"") -> void:
 		or (new_state == State.SHOOT and anim_override == &"shoot_crouch")
 	stand_shape.set_deferred(&"disabled", crouched)
 	crouch_shape.set_deferred(&"disabled", not crouched)
-	if new_state == previous and anim_override == &"" and sprite.is_playing():
+	# Chained attacks restart their animation; other repeats keep playing.
+	if new_state == previous and anim_override == &"" and sprite.is_playing() \
+			and not new_state in [State.PUNCH, State.KICK]:
 		return
 	var anim: StringName = anim_override
 	if anim == &"":
