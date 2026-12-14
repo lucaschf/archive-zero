@@ -191,6 +191,17 @@ func _capture_grenade() -> void:
 	_save("act1_level1_grenade_05_blast")
 	await get_tree().create_timer(0.25).timeout
 	_save("act1_level1_grenade_06_blast_smoke")
+	# Crouched throw: hold down, then aim and release.
+	await get_tree().create_timer(1.0).timeout
+	Input.action_press(&"crouch")
+	await get_tree().create_timer(0.3).timeout
+	Input.action_press(&"grenade")
+	await get_tree().create_timer(0.5).timeout
+	_save("act1_level1_grenade_07_crouch_aim")
+	Input.action_release(&"grenade")
+	await get_tree().create_timer(0.15).timeout
+	_save("act1_level1_grenade_08_crouch_throw")
+	Input.action_release(&"crouch")
 	level.free()
 
 

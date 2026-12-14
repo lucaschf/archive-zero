@@ -1,314 +1,360 @@
 [gd_resource type="SpriteFrames" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_crouch_down/kaia_crouch_down_sheet.png" id="1_80c7p"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_crouch/kaia_crouch_sheet.png" id="2_o26up"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_hurt_death/kaia_hurt_death_sheet.png" id="3_qv7hn"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_idle/kaia_idle_sheet.png" id="4_xju4t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_jump_v2/kaia_jump_v2_sheet.png" id="5_cyyfe"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_melee/kaia_melee_sheet.png" id="6_uxkc8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_ladder/kaia_ladder_sheet.png" id="7_0mqli"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_ledge_climb_v2/kaia_ledge_climb_v2_sheet.png" id="8_bf1uq"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_punch/kaia_punch_sheet.png" id="9_x5qid"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_roll/kaia_roll_sheet.png" id="10_jb4i6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_run_v3/kaia_run_v3_sheet.png" id="11_q7mkp"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_shoot/kaia_shoot_sheet.png" id="12_2p40k"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_takedown/kaia_takedown_sheet.png" id="13_c4dfv"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_wall_cover/kaia_wall_cover_sheet.png" id="14_slqto"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_crouch_down/kaia_crouch_down_sheet.png" id="1_qv7hn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_crouch/kaia_crouch_sheet.png" id="2_xju4t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_hurt_death/kaia_hurt_death_sheet.png" id="3_cyyfe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_grenade_throw/kaia_grenade_throw_sheet.png" id="4_uxkc8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_grenade_throw_crouch/kaia_grenade_throw_crouch_sheet.png" id="5_0mqli"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_idle/kaia_idle_sheet.png" id="6_bf1uq"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_jump_v2/kaia_jump_v2_sheet.png" id="7_x5qid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_melee/kaia_melee_sheet.png" id="8_jb4i6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_ladder/kaia_ladder_sheet.png" id="9_q7mkp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_ledge_climb_v2/kaia_ledge_climb_v2_sheet.png" id="10_2p40k"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_punch/kaia_punch_sheet.png" id="11_c4dfv"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_roll/kaia_roll_sheet.png" id="12_slqto"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_run_v3/kaia_run_v3_sheet.png" id="13_1yjt0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_shoot/kaia_shoot_sheet.png" id="14_1f1qp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_takedown/kaia_takedown_sheet.png" id="15_drmrn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_wall_cover/kaia_wall_cover_sheet.png" id="16_bdc2d"]
 
 [sub_resource type="AtlasTexture" id="crouch_down_crouch_down_00"]
-atlas = ExtResource("1_80c7p")
+atlas = ExtResource("1_qv7hn")
 region = Rect2(0, 0, 146, 277)
 
 [sub_resource type="AtlasTexture" id="crouch_down_crouch_down_01"]
-atlas = ExtResource("1_80c7p")
+atlas = ExtResource("1_qv7hn")
 region = Rect2(146, 0, 146, 277)
 
 [sub_resource type="AtlasTexture" id="crouch_down_crouch_down_02"]
-atlas = ExtResource("1_80c7p")
+atlas = ExtResource("1_qv7hn")
 region = Rect2(292, 0, 146, 277)
 
 [sub_resource type="AtlasTexture" id="crouch_down_crouch_down_03"]
-atlas = ExtResource("1_80c7p")
+atlas = ExtResource("1_qv7hn")
 region = Rect2(438, 0, 146, 277)
 
 [sub_resource type="AtlasTexture" id="crouch_idle_crouch_00"]
-atlas = ExtResource("2_o26up")
+atlas = ExtResource("2_xju4t")
 region = Rect2(0, 0, 153, 165)
 
 [sub_resource type="AtlasTexture" id="crouch_walk_crouch_00"]
-atlas = ExtResource("2_o26up")
+atlas = ExtResource("2_xju4t")
 region = Rect2(153, 0, 153, 165)
 
 [sub_resource type="AtlasTexture" id="crouch_walk_crouch_01"]
-atlas = ExtResource("2_o26up")
+atlas = ExtResource("2_xju4t")
 region = Rect2(306, 0, 153, 165)
 
 [sub_resource type="AtlasTexture" id="crouch_walk_crouch_02"]
-atlas = ExtResource("2_o26up")
+atlas = ExtResource("2_xju4t")
 region = Rect2(459, 0, 153, 165)
 
 [sub_resource type="AtlasTexture" id="crouch_walk_crouch_03"]
-atlas = ExtResource("2_o26up")
+atlas = ExtResource("2_xju4t")
 region = Rect2(612, 0, 153, 165)
 
 [sub_resource type="AtlasTexture" id="crouch_walk_crouch_04"]
-atlas = ExtResource("2_o26up")
+atlas = ExtResource("2_xju4t")
 region = Rect2(765, 0, 153, 165)
 
 [sub_resource type="AtlasTexture" id="crouch_walk_crouch_05"]
-atlas = ExtResource("2_o26up")
+atlas = ExtResource("2_xju4t")
 region = Rect2(918, 0, 153, 165)
 
 [sub_resource type="AtlasTexture" id="death_hurt_death_00"]
-atlas = ExtResource("3_qv7hn")
+atlas = ExtResource("3_cyyfe")
 region = Rect2(462, 0, 231, 251)
 
 [sub_resource type="AtlasTexture" id="death_hurt_death_01"]
-atlas = ExtResource("3_qv7hn")
+atlas = ExtResource("3_cyyfe")
 region = Rect2(693, 0, 231, 251)
 
 [sub_resource type="AtlasTexture" id="death_hurt_death_02"]
-atlas = ExtResource("3_qv7hn")
+atlas = ExtResource("3_cyyfe")
 region = Rect2(924, 0, 231, 251)
 
 [sub_resource type="AtlasTexture" id="death_hurt_death_03"]
-atlas = ExtResource("3_qv7hn")
+atlas = ExtResource("3_cyyfe")
 region = Rect2(1155, 0, 231, 251)
 
+[sub_resource type="AtlasTexture" id="grenade_aim_grenade_throw_00"]
+atlas = ExtResource("4_uxkc8")
+region = Rect2(0, 0, 193, 274)
+
+[sub_resource type="AtlasTexture" id="grenade_aim_grenade_throw_01"]
+atlas = ExtResource("4_uxkc8")
+region = Rect2(193, 0, 193, 274)
+
+[sub_resource type="AtlasTexture" id="grenade_aim_crouch_grenade_throw_crouch_00"]
+atlas = ExtResource("5_0mqli")
+region = Rect2(0, 0, 155, 174)
+
+[sub_resource type="AtlasTexture" id="grenade_aim_crouch_grenade_throw_crouch_01"]
+atlas = ExtResource("5_0mqli")
+region = Rect2(155, 0, 155, 174)
+
+[sub_resource type="AtlasTexture" id="grenade_throw_grenade_throw_00"]
+atlas = ExtResource("4_uxkc8")
+region = Rect2(386, 0, 193, 274)
+
+[sub_resource type="AtlasTexture" id="grenade_throw_grenade_throw_01"]
+atlas = ExtResource("4_uxkc8")
+region = Rect2(579, 0, 193, 274)
+
+[sub_resource type="AtlasTexture" id="grenade_throw_grenade_throw_02"]
+atlas = ExtResource("4_uxkc8")
+region = Rect2(772, 0, 193, 274)
+
+[sub_resource type="AtlasTexture" id="grenade_throw_grenade_throw_03"]
+atlas = ExtResource("4_uxkc8")
+region = Rect2(965, 0, 193, 274)
+
+[sub_resource type="AtlasTexture" id="grenade_throw_crouch_grenade_throw_crouch_00"]
+atlas = ExtResource("5_0mqli")
+region = Rect2(310, 0, 155, 174)
+
+[sub_resource type="AtlasTexture" id="grenade_throw_crouch_grenade_throw_crouch_01"]
+atlas = ExtResource("5_0mqli")
+region = Rect2(465, 0, 155, 174)
+
+[sub_resource type="AtlasTexture" id="grenade_throw_crouch_grenade_throw_crouch_02"]
+atlas = ExtResource("5_0mqli")
+region = Rect2(620, 0, 155, 174)
+
 [sub_resource type="AtlasTexture" id="hurt_hurt_death_00"]
-atlas = ExtResource("3_qv7hn")
+atlas = ExtResource("3_cyyfe")
 region = Rect2(0, 0, 231, 251)
 
 [sub_resource type="AtlasTexture" id="hurt_hurt_death_01"]
-atlas = ExtResource("3_qv7hn")
+atlas = ExtResource("3_cyyfe")
 region = Rect2(231, 0, 231, 251)
 
 [sub_resource type="AtlasTexture" id="idle_idle_00"]
-atlas = ExtResource("4_xju4t")
+atlas = ExtResource("6_bf1uq")
 region = Rect2(0, 0, 111, 290)
 
 [sub_resource type="AtlasTexture" id="idle_idle_01"]
-atlas = ExtResource("4_xju4t")
+atlas = ExtResource("6_bf1uq")
 region = Rect2(111, 0, 111, 290)
 
 [sub_resource type="AtlasTexture" id="idle_idle_02"]
-atlas = ExtResource("4_xju4t")
+atlas = ExtResource("6_bf1uq")
 region = Rect2(222, 0, 111, 290)
 
 [sub_resource type="AtlasTexture" id="idle_idle_03"]
-atlas = ExtResource("4_xju4t")
+atlas = ExtResource("6_bf1uq")
 region = Rect2(333, 0, 111, 290)
 
 [sub_resource type="AtlasTexture" id="jump_air_jump_v2_00"]
-atlas = ExtResource("5_cyyfe")
+atlas = ExtResource("7_x5qid")
 region = Rect2(177, 0, 177, 258)
 
 [sub_resource type="AtlasTexture" id="jump_air_jump_v2_01"]
-atlas = ExtResource("5_cyyfe")
+atlas = ExtResource("7_x5qid")
 region = Rect2(354, 0, 177, 258)
 
 [sub_resource type="AtlasTexture" id="jump_air_jump_v2_02"]
-atlas = ExtResource("5_cyyfe")
+atlas = ExtResource("7_x5qid")
 region = Rect2(531, 0, 177, 258)
 
 [sub_resource type="AtlasTexture" id="jump_takeoff_jump_v2_00"]
-atlas = ExtResource("5_cyyfe")
+atlas = ExtResource("7_x5qid")
 region = Rect2(708, 0, 177, 258)
 
 [sub_resource type="AtlasTexture" id="jump_takeoff_jump_v2_01"]
-atlas = ExtResource("5_cyyfe")
+atlas = ExtResource("7_x5qid")
 region = Rect2(0, 0, 177, 258)
 
 [sub_resource type="AtlasTexture" id="kick_melee_00"]
-atlas = ExtResource("6_uxkc8")
+atlas = ExtResource("8_jb4i6")
 region = Rect2(591, 0, 197, 257)
 
 [sub_resource type="AtlasTexture" id="kick_melee_01"]
-atlas = ExtResource("6_uxkc8")
+atlas = ExtResource("8_jb4i6")
 region = Rect2(788, 0, 197, 257)
 
 [sub_resource type="AtlasTexture" id="kick_melee_02"]
-atlas = ExtResource("6_uxkc8")
+atlas = ExtResource("8_jb4i6")
 region = Rect2(985, 0, 197, 257)
 
 [sub_resource type="AtlasTexture" id="ladder_climb_ladder_00"]
-atlas = ExtResource("7_0mqli")
+atlas = ExtResource("9_q7mkp")
 region = Rect2(0, 0, 136, 323)
 margin = Rect2(0, 18, 0, 18)
 
 [sub_resource type="AtlasTexture" id="ladder_climb_ladder_01"]
-atlas = ExtResource("7_0mqli")
+atlas = ExtResource("9_q7mkp")
 region = Rect2(136, 0, 136, 323)
 margin = Rect2(0, 0, 0, 18)
 
 [sub_resource type="AtlasTexture" id="ladder_climb_ladder_02"]
-atlas = ExtResource("7_0mqli")
+atlas = ExtResource("9_q7mkp")
 region = Rect2(272, 0, 136, 323)
 margin = Rect2(0, 18, 0, 18)
 
 [sub_resource type="AtlasTexture" id="ladder_climb_ladder_03"]
-atlas = ExtResource("7_0mqli")
+atlas = ExtResource("9_q7mkp")
 region = Rect2(408, 0, 136, 323)
 margin = Rect2(0, 4, 0, 18)
 
 [sub_resource type="AtlasTexture" id="land_jump_v2_00"]
-atlas = ExtResource("5_cyyfe")
+atlas = ExtResource("7_x5qid")
 region = Rect2(885, 0, 177, 258)
 
 [sub_resource type="AtlasTexture" id="ledge_climb_ledge_climb_v2_00"]
-atlas = ExtResource("8_bf1uq")
+atlas = ExtResource("10_2p40k")
 region = Rect2(0, 0, 144, 289)
 margin = Rect2(0, 269, 100, 269)
 
 [sub_resource type="AtlasTexture" id="ledge_climb_ledge_climb_v2_01"]
-atlas = ExtResource("8_bf1uq")
+atlas = ExtResource("10_2p40k")
 region = Rect2(144, 0, 144, 289)
 margin = Rect2(0, 240, 100, 269)
 
 [sub_resource type="AtlasTexture" id="ledge_climb_ledge_climb_v2_02"]
-atlas = ExtResource("8_bf1uq")
+atlas = ExtResource("10_2p40k")
 region = Rect2(288, 0, 144, 289)
 margin = Rect2(12, 106, 100, 269)
 
 [sub_resource type="AtlasTexture" id="ledge_climb_ledge_climb_v2_03"]
-atlas = ExtResource("8_bf1uq")
+atlas = ExtResource("10_2p40k")
 region = Rect2(432, 0, 144, 289)
 margin = Rect2(100, 0, 100, 269)
 
 [sub_resource type="AtlasTexture" id="ledge_hang_ledge_climb_v2_00"]
-atlas = ExtResource("8_bf1uq")
+atlas = ExtResource("10_2p40k")
 region = Rect2(0, 0, 144, 289)
 
 [sub_resource type="AtlasTexture" id="punch_punch_00"]
-atlas = ExtResource("9_x5qid")
+atlas = ExtResource("11_c4dfv")
 region = Rect2(241, 0, 241, 269)
 
 [sub_resource type="AtlasTexture" id="punch_punch_01"]
-atlas = ExtResource("9_x5qid")
+atlas = ExtResource("11_c4dfv")
 region = Rect2(482, 0, 241, 269)
 
 [sub_resource type="AtlasTexture" id="punch_punch_02"]
-atlas = ExtResource("9_x5qid")
+atlas = ExtResource("11_c4dfv")
 region = Rect2(723, 0, 241, 269)
 
 [sub_resource type="AtlasTexture" id="punch_punch_03"]
-atlas = ExtResource("9_x5qid")
+atlas = ExtResource("11_c4dfv")
 region = Rect2(964, 0, 241, 269)
 
 [sub_resource type="AtlasTexture" id="punch_punch_04"]
-atlas = ExtResource("9_x5qid")
+atlas = ExtResource("11_c4dfv")
 region = Rect2(0, 0, 241, 269)
 
 [sub_resource type="AtlasTexture" id="roll_roll_00"]
-atlas = ExtResource("10_jb4i6")
+atlas = ExtResource("12_slqto")
 region = Rect2(0, 0, 173, 176)
 
 [sub_resource type="AtlasTexture" id="roll_roll_01"]
-atlas = ExtResource("10_jb4i6")
+atlas = ExtResource("12_slqto")
 region = Rect2(173, 0, 173, 176)
 
 [sub_resource type="AtlasTexture" id="roll_roll_02"]
-atlas = ExtResource("10_jb4i6")
+atlas = ExtResource("12_slqto")
 region = Rect2(346, 0, 173, 176)
 
 [sub_resource type="AtlasTexture" id="roll_roll_03"]
-atlas = ExtResource("10_jb4i6")
+atlas = ExtResource("12_slqto")
 region = Rect2(519, 0, 173, 176)
 
 [sub_resource type="AtlasTexture" id="roll_roll_04"]
-atlas = ExtResource("10_jb4i6")
+atlas = ExtResource("12_slqto")
 region = Rect2(692, 0, 173, 176)
 
 [sub_resource type="AtlasTexture" id="roll_roll_05"]
-atlas = ExtResource("10_jb4i6")
+atlas = ExtResource("12_slqto")
 region = Rect2(865, 0, 173, 176)
 
 [sub_resource type="AtlasTexture" id="run_run_v3_00"]
-atlas = ExtResource("11_q7mkp")
+atlas = ExtResource("13_1yjt0")
 region = Rect2(0, 0, 176, 231)
 margin = Rect2(0, 18, 6, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v3_01"]
-atlas = ExtResource("11_q7mkp")
+atlas = ExtResource("13_1yjt0")
 region = Rect2(176, 0, 176, 231)
 margin = Rect2(0, 6, 6, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v3_02"]
-atlas = ExtResource("11_q7mkp")
+atlas = ExtResource("13_1yjt0")
 region = Rect2(352, 0, 176, 231)
 margin = Rect2(4, 18, 6, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v3_03"]
-atlas = ExtResource("11_q7mkp")
+atlas = ExtResource("13_1yjt0")
 region = Rect2(528, 0, 176, 231)
 margin = Rect2(6, 2, 6, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v3_04"]
-atlas = ExtResource("11_q7mkp")
+atlas = ExtResource("13_1yjt0")
 region = Rect2(704, 0, 176, 231)
 margin = Rect2(4, 18, 6, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v3_05"]
-atlas = ExtResource("11_q7mkp")
+atlas = ExtResource("13_1yjt0")
 region = Rect2(880, 0, 176, 231)
 margin = Rect2(3, 5, 6, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v3_06"]
-atlas = ExtResource("11_q7mkp")
+atlas = ExtResource("13_1yjt0")
 region = Rect2(1056, 0, 176, 231)
 margin = Rect2(1, 18, 6, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v3_07"]
-atlas = ExtResource("11_q7mkp")
+atlas = ExtResource("13_1yjt0")
 region = Rect2(1232, 0, 176, 231)
 margin = Rect2(6, 0, 6, 18)
 
 [sub_resource type="AtlasTexture" id="shoot_crouch_shoot_00"]
-atlas = ExtResource("12_2p40k")
+atlas = ExtResource("14_1f1qp")
 region = Rect2(585, 0, 195, 249)
 
 [sub_resource type="AtlasTexture" id="shoot_crouch_shoot_01"]
-atlas = ExtResource("12_2p40k")
+atlas = ExtResource("14_1f1qp")
 region = Rect2(780, 0, 195, 249)
 
 [sub_resource type="AtlasTexture" id="shoot_crouch_shoot_02"]
-atlas = ExtResource("12_2p40k")
+atlas = ExtResource("14_1f1qp")
 region = Rect2(975, 0, 195, 249)
 
 [sub_resource type="AtlasTexture" id="shoot_stand_shoot_00"]
-atlas = ExtResource("12_2p40k")
+atlas = ExtResource("14_1f1qp")
 region = Rect2(0, 0, 195, 249)
 
 [sub_resource type="AtlasTexture" id="shoot_stand_shoot_01"]
-atlas = ExtResource("12_2p40k")
+atlas = ExtResource("14_1f1qp")
 region = Rect2(195, 0, 195, 249)
 
 [sub_resource type="AtlasTexture" id="shoot_stand_shoot_02"]
-atlas = ExtResource("12_2p40k")
+atlas = ExtResource("14_1f1qp")
 region = Rect2(390, 0, 195, 249)
 
 [sub_resource type="AtlasTexture" id="takedown_takedown_00"]
-atlas = ExtResource("13_c4dfv")
+atlas = ExtResource("15_drmrn")
 region = Rect2(0, 0, 160, 262)
 
 [sub_resource type="AtlasTexture" id="takedown_takedown_01"]
-atlas = ExtResource("13_c4dfv")
+atlas = ExtResource("15_drmrn")
 region = Rect2(160, 0, 160, 262)
 
 [sub_resource type="AtlasTexture" id="takedown_takedown_02"]
-atlas = ExtResource("13_c4dfv")
+atlas = ExtResource("15_drmrn")
 region = Rect2(320, 0, 160, 262)
 
 [sub_resource type="AtlasTexture" id="takedown_takedown_03"]
-atlas = ExtResource("13_c4dfv")
+atlas = ExtResource("15_drmrn")
 region = Rect2(480, 0, 160, 262)
 
 [sub_resource type="AtlasTexture" id="wall_enter_wall_cover_00"]
-atlas = ExtResource("14_slqto")
+atlas = ExtResource("16_bdc2d")
 region = Rect2(0, 0, 139, 275)
 
 [sub_resource type="AtlasTexture" id="wall_hold_wall_cover_00"]
-atlas = ExtResource("14_slqto")
+atlas = ExtResource("16_bdc2d")
 region = Rect2(139, 0, 139, 275)
 
 [resource]
@@ -377,6 +423,59 @@ animations = [{
 "loop": 0,
 "name": &"death",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("grenade_aim_grenade_throw_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("grenade_aim_grenade_throw_01")
+}],
+"loop": 0,
+"name": &"grenade_aim",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("grenade_aim_crouch_grenade_throw_crouch_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("grenade_aim_crouch_grenade_throw_crouch_01")
+}],
+"loop": 0,
+"name": &"grenade_aim_crouch",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("grenade_throw_grenade_throw_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("grenade_throw_grenade_throw_01")
+}, {
+"duration": 1.0,
+"texture": SubResource("grenade_throw_grenade_throw_02")
+}, {
+"duration": 1.0,
+"texture": SubResource("grenade_throw_grenade_throw_03")
+}],
+"loop": 0,
+"name": &"grenade_throw",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("grenade_throw_crouch_grenade_throw_crouch_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("grenade_throw_crouch_grenade_throw_crouch_01")
+}, {
+"duration": 1.0,
+"texture": SubResource("grenade_throw_crouch_grenade_throw_crouch_02")
+}],
+"loop": 0,
+"name": &"grenade_throw_crouch",
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -648,6 +747,26 @@ metadata/anim_info = {
 "offset": Vector2(-124, -243),
 "pivot": "feet",
 "width": 231.0
+},
+&"grenade_aim": {
+"offset": Vector2(-90, -266),
+"pivot": "feet",
+"width": 193.0
+},
+&"grenade_aim_crouch": {
+"offset": Vector2(-65, -166),
+"pivot": "feet",
+"width": 155.0
+},
+&"grenade_throw": {
+"offset": Vector2(-90, -266),
+"pivot": "feet",
+"width": 193.0
+},
+&"grenade_throw_crouch": {
+"offset": Vector2(-65, -166),
+"pivot": "feet",
+"width": 155.0
 },
 &"hurt": {
 "offset": Vector2(-124, -243),

@@ -421,6 +421,61 @@
               "loop": false
             }
           ]
+        },
+        {
+          "source": "kaia_grenade_throw.jpg",
+          "expected": 6,
+          "status": "ok",
+          "notes": "Gemini: pin pull, wind-up, swing, release, follow-through, recover (organic right arm throws). grenade_aim plays pin pull into the wind-up and holds it while the meter fills; grenade_throw is swing to recover.",
+          "animations": [
+            {
+              "name": "grenade_aim",
+              "frames": [
+                0,
+                1
+              ],
+              "fps": 8,
+              "loop": false
+            },
+            {
+              "name": "grenade_throw",
+              "frames": [
+                2,
+                3,
+                4,
+                5
+              ],
+              "fps": 14,
+              "loop": false
+            }
+          ]
+        },
+        {
+          "source": "kaia_grenade_throw_crouch.jpg",
+          "expected": 5,
+          "status": "ok",
+          "notes": "Gemini: crouched pin pull, wind-up, swing, release, back to crouch. grenade_aim_crouch holds the wind-up while the meter fills.",
+          "animations": [
+            {
+              "name": "grenade_aim_crouch",
+              "frames": [
+                0,
+                1
+              ],
+              "fps": 8,
+              "loop": false
+            },
+            {
+              "name": "grenade_throw_crouch",
+              "frames": [
+                2,
+                3,
+                4
+              ],
+              "fps": 12,
+              "loop": false
+            }
+          ]
         }
       ]
     },
@@ -1269,6 +1324,33 @@
           "size": 96
         }
       ]
+    },
+    {
+      "source": "vfx/grenade_items.jpg",
+      "notes": "Gemini: grenade upright, grenade on its side, pouch pickup",
+      "items": [
+        {
+          "name": "grenade",
+          "size": 64
+        },
+        {
+          "name": "grenade_side",
+          "size": 64
+        },
+        {
+          "name": "grenade_pouch",
+          "size": 110
+        }
+      ]
+    },
+    {
+      "source": "vfx/grenade_explosion.jpg",
+      "notes": "Gemini: 7-frame ground burst (flash, fireball, debris, smoke)",
+      "strip": {
+        "name": "grenade_explosion",
+        "frames": 7,
+        "height": 512
+      }
     }
   ],
   "ui": [
@@ -1355,6 +1437,25 @@
         {
           "name": "icon_pause",
           "size": 96
+        }
+      ]
+    },
+    {
+      "source": "ui/grenade_hud.jpg",
+      "notes": "Gemini: grenade bar frame (3 slots) and full/empty grenade icons, matching hud_pieces",
+      "group_px": 12,
+      "items": [
+        {
+          "name": "grenade_frame",
+          "size": 330
+        },
+        {
+          "name": "grenade_full",
+          "size": 64
+        },
+        {
+          "name": "grenade_empty",
+          "size": 64
         }
       ]
     }

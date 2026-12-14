@@ -1,0 +1,42 @@
+{
+  "character": "kaia",
+  "sheet": "kaia_grenade_throw_crouch_sheet.png",
+  "frame_size": [
+    155,
+    174
+  ],
+  "pivot": {
+    "x": 65,
+    "y": 166,
+    "note": "y is the feet baseline"
+  },
+  "src_bottom": [
+    226.14,
+    226.14,
+    226.14,
+    226.14,
+    226.14
+  ],
+  "status": "ok",
+  "animations": [
+    {
+      "name": "grenade_aim_crouch",
+      "frames": [
+        0,
+        1
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    {
+      "name": "grenade_throw_crouch",
+      "frames": [
+        2,
+        3,
+        4
+      ],
+      "fps": 12,
+      "loop": false
+    }
+  ]
+}

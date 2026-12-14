@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/icon_shoot.png" id="4_shoot"]
 [ext_resource type="Texture2D" path="res://assets/ui/icon_interact.png" id="4_use"]
 [ext_resource type="Texture2D" path="res://assets/ui/icon_pause.png" id="4_pause"]
+[ext_resource type="Texture2D" path="res://assets/ui/grenade_full.png" id="4_grenade"]
 
 [node name="TouchControls" type="CanvasLayer"]
 layer = 5
@@ -137,6 +138,7 @@ script = ExtResource("2_tb")
 action = &"grenade"
 radius = 62.0
 label_key = "TOUCH_GRENADE"
+icon = ExtResource("4_grenade")
 
 [node name="Pause" type="Node2D" parent="Root/TopRight"]
 position = Vector2(-90, 90)

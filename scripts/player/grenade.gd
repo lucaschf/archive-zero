@@ -6,7 +6,6 @@ extends RigidBody2D
 ## herself, if nothing solid stands between them and the blast. It does not touch the
 ## Hauler (its armour ignores everything but the containers). It is loud: soldiers within
 ## NOISE_RADIUS come to look at the blast point, not at Kaia.
-## Until the Gemini art arrives (grenade_items, grenade_explosion) both are drawn in code.
 
 const FUSE: float = 1.5
 const RADIUS: float = 260.0
@@ -30,8 +29,9 @@ const SETTLE_ANGULAR_DAMP: float = 10.0
 const BOUNCE: AudioStream = preload("res://assets/audio/sfx/grenade_bounce.wav")
 const EXPLOSION: AudioStream = preload("res://assets/audio/sfx/grenade_explosion.wav")
 const EXPLOSION_SCRIPT: Script = preload("res://scripts/player/grenade_explosion.gd")
-const BODY_COLOR: Color = Color(0.36, 0.38, 0.27)
-const OUTLINE: Color = Color(0.17, 0.11, 0.07)
+const TEXTURE: Texture2D = preload("res://assets/vfx/grenade.png")
+## Drawn height in px; the art's round body sits on the collision circle.
+const DRAW_HEIGHT: float = 38.0
 
 signal exploded(position: Vector2)
 signal bounced(position: Vector2)
@@ -131,9 +131,9 @@ func _is_one_way(hit: Dictionary) -> bool:
 
 
 func _draw() -> void:
-	# Placeholder grenade: olive can with a lever, blinking faster as the fuse runs out.
-	draw_circle(Vector2.ZERO, BODY_RADIUS + 3.0, OUTLINE)
-	draw_circle(Vector2.ZERO, BODY_RADIUS, BODY_COLOR)
-	draw_line(Vector2(-4.0, -BODY_RADIUS), Vector2(6.0, -BODY_RADIUS - 8.0), OUTLINE, 4.0)
+	var size: Vector2 = TEXTURE.get_size() * (DRAW_HEIGHT / TEXTURE.get_height())
+	# The body is the lower two thirds of the art: centre it on the collision circle.
+	draw_texture_rect(TEXTURE, Rect2(Vector2(-size.x / 2.0, -size.y * 0.62), size), false)
+	# Fuse light on the lever, blinking faster as the fuse runs out.
 	var blink: float = 0.5 + 0.5 * sin((FUSE - _fuse_left) * TAU * lerpf(2.0, 8.0, 1.0 - _fuse_left / FUSE))
-	draw_circle(Vector2(0.0, -2.0), 3.5, Color(1.0, 0.25, 0.15, blink))
+	draw_circle(Vector2(size.x * 0.1, -size.y * 0.5), 3.0, Color(1.0, 0.3, 0.15, blink))
