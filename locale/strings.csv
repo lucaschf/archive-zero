@@ -80,6 +80,5 @@ DLG_KAIA_HAULER_02,"And when its chest opens, the core is mine.","E quando o pei
 DLG_KAIA_HAULER_03,"Evacuation trains... Echo, where did those trains go?","Trens de evacuação... Eco, para onde foram esses trens?"
 DLG_ECHO_HAULER_03,Nowhere. The tracks end at the city wall.,Para lugar nenhum. Os trilhos terminam no muro da cidade.
 DLG_ECHO_HAULER_04,"Go underground. The tunnels lead to the Archive.","Desça para os túneis. Eles levam ao Arquivo."
-HUD_GRENADES,Grenades,Granadas
 TOUCH_GRENADE,Grenade,Granada
 ACT1_L1_HINT_GRENADE,"Hold {grenade} to aim a grenade, release to throw: the longer you hold, the farther it goes. The blast is loud: soldiers come to check it.","Segure {grenade} para mirar a granada e solte para lançar: quanto mais tempo segurar, mais longe ela vai. A explosão faz barulho: os soldados vêm conferir."
