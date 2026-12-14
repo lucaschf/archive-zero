@@ -32,11 +32,16 @@ lv.node("Geometry", type_="Node2D")
 lv.piece("StreetScaffold", "scaffold", 1500, 721)
 lv.piece("StreetGirder", "girder_bridge_solid", 2050, 520)
 lv.piece("StreetSlab", "slab_short", 2650, 640)
-# B: the container yard. Stacks are drawn as props; slabs on top of them carry Kaia.
-lv.piece("YardSlab1", "slab_medium_solid", 3900, 560)
+# B: the container yard. The stacks are solid (climbed with a ledge grab), a slab runs on from
+# the first one, a catwalk spans the middle and the last two stacks are a jump apart.
+STACK_TOP = GROUND - 353
+lv.piece("YardStack1", "container_stack_solid", 3500, STACK_TOP)
+lv.piece("YardSlab1", "slab_medium", 3990, STACK_TOP)  # one-way: guards walk under it
 lv.piece("YardCatwalk", "catwalk_solid", 4550, 470)
-lv.piece("YardSlab2", "slab_medium_solid", 5250, 560)
+lv.piece("YardStack2", "container_stack_solid", 4900, STACK_TOP)
+lv.piece("YardStack3", "container_stack_solid", 5600, STACK_TOP)
 lv.piece("YardScaffold", "scaffold", 5900, 721)
+lv.piece("YardStackGate", "container_stack_solid", 6200, STACK_TOP)
 # Arena high ground (Kaia's defence): a low step and a catwalk on the outer crane towers, above
 # the Hauler's head. Charges and slams cannot reach the catwalks; the winches can only be shot
 # from the floor, and the Hauler throws debris at her up there.
@@ -47,19 +52,15 @@ lv.piece("ArenaCatwalkR", "catwalk", 9450, 420)
 
 lv.props([("Drums", "ruins_dressing/drum_stack", 650, 281), ("Lamp", "ruins_dressing/streetlamp", 1050, 482),
           ("Crate", "ruins_props/crate", 2300, 131), ("Bags", "ruins_dressing/sandbags", 2900, 159),
-          ("Stack1", YARD + "container_stack", 3500, 356), ("Wreck1", YARD + "container_wreck", 4250, 200),
-          ("Stack2", YARD + "container_stack", 4900, 356), ("Stack3", YARD + "container_stack", 5600, 356),
-          ("Drum", "ruins_props/oil_drum", 6150, 104),
-          ("ArenaStackL", YARD + "container_stack", 6300, 356)],
-         flipped=("Stack2",))
+          ("Wreck1", YARD + "container_wreck", 4250, 200)])
 
 lv.pickups("ammo", [("Ammo1", 2050, 520), ("Ammo2", 4550, 470)])
-lv.pickups("medkit", [("Medkit1", 5250, 560), ("Medkit2", 6250, GROUND)])
+lv.pickups("medkit", [("Medkit1", 5600, STACK_TOP), ("Medkit2", 6200, STACK_TOP)])
 
 lv.soldiers([("SoldierStreet", 1500, GROUND, 250, -1), ("SoldierGirder", 2050, 520, 120, 1),
              ("SoldierYard", 4300, GROUND, 400, 1), ("SoldierCatwalk", 4550, 470, 90, -1),
-             ("SoldierYardEnd", 5700, GROUND, 200, -1)],
-            [("ReinforcementsStart", 300), ("ReinforcementsYard", 6200)])
+             ("SoldierYardEnd", 5600, STACK_TOP, 120, -1)],
+            [("ReinforcementsStart", 300), ("ReinforcementsYard", 6430)])
 
 # --- the arena -------------------------------------------------------------------------
 CRANE = lv.res("PackedScene", "res://scenes/levels/common/crane.tscn")
@@ -84,7 +85,7 @@ lv.radio("RadioYard", 500, "res://scenes/levels/act1/radio/echo_yard.tres")
 lv.hints([("HintRoll", 5650, 6350, "ACT1_L3_HINT_ROLL", ["roll"]),
           ("HintCrane", ARENA_TRIGGER, ARENA_TRIGGER + 900, "ACT1_L3_HINT_CRANE", ["shoot"]),
           ("HintTower", 8300, 9100, "ACT1_L3_HINT_TOWER", [])])
-lv.checkpoints([(3300, GROUND), (6350, GROUND)])
+lv.checkpoints([(3150, GROUND), (6420, GROUND)])
 
 ARENA = "Flow/Arena"
 lv.node("Arena", "Flow", "Area2D", position=v(ARENA_TRIGGER, GROUND),
