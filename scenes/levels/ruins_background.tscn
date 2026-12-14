@@ -38,3 +38,9 @@ modulate = Color(0.55, 0.42, 0.38, 1)
 position = Vector2(0, 160)
 texture = ExtResource("2_far")
 centered = false
+
+[node name="Base" type="ColorRect" parent="FarCity"]
+offset_top = 855.0
+offset_right = 1472.0
+offset_bottom = 2400.0
+color = Color(0.093, 0.033, 0.0075, 1)
