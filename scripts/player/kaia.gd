@@ -71,11 +71,9 @@ const THROW_HAND_CROUCH: Vector2 = Vector2(30.0, -130.0)
 const THROW_TIME: float = 0.3
 const GRENADE_PIN: AudioStream = preload("res://assets/audio/sfx/grenade_pin.wav")
 const GRENADE_THROW: AudioStream = preload("res://assets/audio/sfx/grenade_throw.wav")
-## Until the throw sheet exists, aiming holds the punch wind-up and the throw plays its strike.
+## grenade_aim pulls the pin and holds the wind-up; grenade_throw swings through.
 const AIM_ANIM: StringName = &"grenade_aim"
 const THROW_ANIM: StringName = &"grenade_throw"
-const AIM_FALLBACK: Array = [&"punch", 1]
-const THROW_FALLBACK: Array = [&"punch", 2]
 ## jump_air frames: rising, apex, falling.
 const AIR_APEX_SPEED: float = 300.0
 
@@ -657,20 +655,13 @@ func _enter(new_state: State, anim_override: StringName = &"") -> void:
 		sprite.pause()
 
 
-## Aim holds its pose (the throw sheet's wind-up frame); the throw plays through.
-## Crouched, and while the sheet is missing, placeholders from existing animations.
+## Standing: the throw sheet (aim stops on its last frame, the wind-up, while the meter
+## fills). Crouched there is no throw art yet: she keeps her crouch pose.
 func _play_grenade_anim(s: State) -> void:
 	if _aim_crouched:
 		play_animation(&"crouch_idle")
-		return
-	var own: StringName = AIM_ANIM if s == State.AIM else THROW_ANIM
-	if sprite.sprite_frames.has_animation(own):
-		play_animation(own)
 	else:
-		var fallback: Array = AIM_FALLBACK if s == State.AIM else THROW_FALLBACK
-		play_animation(fallback[0], fallback[1])
-	if s == State.AIM:
-		sprite.pause()
+		play_animation(AIM_ANIM if s == State.AIM else THROW_ANIM)
 
 
 func _anim_for(s: State) -> StringName:

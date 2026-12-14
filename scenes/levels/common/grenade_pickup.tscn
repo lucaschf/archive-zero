@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/grenade_pickup.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/vfx/grenade_pouch.png" id="2_tex"]
 
 [sub_resource type="RectangleShape2D" id="Shape_pickup"]
 size = Vector2(110, 120)
@@ -11,7 +12,8 @@ collision_mask = 2
 script = ExtResource("1_script")
 
 [node name="Sprite" type="Sprite2D" parent="."]
-position = Vector2(0, -36)
+position = Vector2(0, -57)
+texture = ExtResource("2_tex")
 
 [node name="Shape" type="CollisionShape2D" parent="."]
 position = Vector2(0, -60)

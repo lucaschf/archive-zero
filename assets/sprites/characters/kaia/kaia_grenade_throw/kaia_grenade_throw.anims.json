@@ -1,0 +1,44 @@
+{
+  "character": "kaia",
+  "sheet": "kaia_grenade_throw_sheet.png",
+  "frame_size": [
+    193,
+    274
+  ],
+  "pivot": {
+    "x": 90,
+    "y": 266,
+    "note": "y is the feet baseline"
+  },
+  "src_bottom": [
+    313.79,
+    313.53,
+    312.48,
+    312.22,
+    311.96,
+    314.05
+  ],
+  "status": "ok",
+  "animations": [
+    {
+      "name": "grenade_aim",
+      "frames": [
+        0,
+        1
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    {
+      "name": "grenade_throw",
+      "frames": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 14,
+      "loop": false
+    }
+  ]
+}
