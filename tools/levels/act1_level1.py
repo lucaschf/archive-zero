@@ -42,13 +42,14 @@ lv.piece("YardScaffold", "scaffold", 9150, 721)
 lv.ladder("Ladder", 5106, UPPER)  # propped against the floor edge, in front of it
 
 # Props Kaia can stand on: a crate and the car roof to practise jumping on, a drum as a step,
-# and two stacked crates as stairs up to the pillar. They stay clear of every patrol, since
+# and a crate as a step up to the pillar. They stay clear of every patrol, since
 # soldiers do not turn at walls.
 lv.prop_piece("Crate", "crate", 900, solid=True)
 lv.prop_piece("Car", "car_wreck", 1150)  # one-way roof: walk past in front, jump onto it
 lv.prop_piece("Drum", "oil_drum", 3150, solid=True)
-lv.prop_piece("Crate2", "crate", 6750, solid=True)
-lv.prop_piece("Crate3", "crate", 6800, GROUND - 130, solid=True)  # on Crate2
+# One crate against the pillar, clear of the upper floor's slab (it ends at x 6671): under the
+# slab there is no room to stand on a crate, and a second crate there walled her in crouching.
+lv.prop_piece("Crate2", "crate", 6833, solid=True)
 
 # Everything else is set back behind the play plane: nothing there to climb or use.
 lv.props([("Lamp", "ruins_dressing/streetlamp", 1800, 482), ("Rubble", "ruins_props/rubble", 2350, 95),

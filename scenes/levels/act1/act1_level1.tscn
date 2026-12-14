@@ -358,10 +358,7 @@ position = Vector2(1122.5, 719)
 position = Vector2(3147, 806)
 
 [node name="Crate2" parent="Geometry" instance=ExtResource("23_crate_solid")]
-position = Vector2(6756.5, 770)
-
-[node name="Crate3" parent="Geometry" instance=ExtResource("23_crate_solid")]
-position = Vector2(6806.5, 640)
+position = Vector2(6839.5, 770)
 
 [node name="Props" type="Node2D" parent="."]
 
