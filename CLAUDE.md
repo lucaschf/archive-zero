@@ -108,6 +108,8 @@ $G --headless --path . --script res://tools/build_spriteframes.gd        # <char
 .venv/Scripts/python tools/env_pack.py                                   # environment tiles + parallax layers (manifest "environments")
 .venv/Scripts/python tools/env_scenes.py                                # platform piece scenes from environment.json
 .venv/Scripts/python tools/vfx_pack.py                                  # VFX sheets (manifest "vfx") -> assets/vfx/<item>.png
+.venv/Scripts/python tools/radio_sfx.py                                 # synthesized radio SFX -> art/source/audio/radio + assets/audio/sfx
+.venv/Scripts/python tools/music_synth.py                               # synthesized music (intro theme, Act I ambient) -> assets/audio/music
 $G --headless --path . --script res://tools/build_tileset.gd             # <env>_tileset.tres with collision (deterministic)
 $G --headless --path . --export-release "Windows Desktop" build/windows/ArchiveZero.exe   # Windows build (templates in %APPDATA%\Godot\export_templates)
 $G --headless --path . --export-release "Web" build/web/index.html                       # browser build (single-threaded: works on GitHub Pages, no special headers)

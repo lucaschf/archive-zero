@@ -1,5 +1,5 @@
 extends Node
-## Autoload "Sfx": fire-and-forget positional sound effects.
+## Autoload "Sfx": fire-and-forget sound effects, positional (world) or flat (UI).
 
 const PISTOL_SHOT: AudioStream = preload("res://assets/audio/sfx/pistol_shot.mp3")
 ## Small random pitch spread so repeated shots do not sound identical.
@@ -15,5 +15,16 @@ func play_at(stream: AudioStream, world_position: Vector2, pitch: float = 1.0, v
 	player.max_distance = 3000.0
 	add_child(player)
 	player.global_position = world_position
+	player.finished.connect(player.queue_free)
+	player.play()
+
+
+## Plays stream without position (UI, radio). Keeps playing while the game is paused.
+func play_ui(stream: AudioStream, volume_db: float = 0.0) -> void:
+	var player := AudioStreamPlayer.new()
+	player.stream = stream
+	player.volume_db = volume_db
+	player.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(player)
 	player.finished.connect(player.queue_free)
 	player.play()

@@ -27,6 +27,9 @@ static var _radio_played: Dictionary = {}
 @export_file("*.tscn") var next_scene: String = ""
 ## Translation key shown when the level starts (not when respawning at a checkpoint).
 @export var title_key: String = ""
+## Background track, kept very low so it never tires; null for silence.
+@export var music: AudioStream
+@export var music_db: float = -24.0
 
 var _hint: HintArea = null
 var _finished: bool = false
@@ -43,6 +46,10 @@ static func clear_progress() -> void:
 
 
 func _ready() -> void:
+	if music:
+		Music.play(music, music_db)
+	else:
+		Music.stop()
 	Alarm.reset()
 	kaia.shot_fired.connect(_on_shot_fired)
 	kaia.ammo_changed.connect(func(_a: int) -> void: _refresh_hud())

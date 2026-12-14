@@ -21,6 +21,7 @@ Settings="*res://scripts/core/settings.gd"
 Alarm="*res://scripts/core/alarm.gd"
 InputDevice="*res://scripts/core/input_device.gd"
 Sfx="*res://scripts/core/sfx.gd"
+Music="*res://scripts/core/music.gd"
 
 [display]
 

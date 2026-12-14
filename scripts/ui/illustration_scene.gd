@@ -11,6 +11,9 @@ const DRIFT_TIME: float = 40.0
 const DRIFT_ZOOM: float = 1.08
 const ADVANCE_ACTIONS: Array[StringName] = [&"interact", &"jump", &"ui_accept"]
 const SKIP_ACTIONS: Array[StringName] = [&"pause", &"ui_cancel"]
+## Music level once faded in; it fades from silence at the start and back out on leaving.
+const MUSIC_DB: float = -12.0
+const MUSIC_FADE_IN: float = 2.5
 
 ## Translation keys of the captions, in order.
 @export var captions: Array[String] = []
@@ -25,6 +28,7 @@ var _leaving: bool = false
 @onready var _prompt: Label = %Prompt
 @onready var _skip: Label = %Skip
 @onready var _fader: ColorRect = %Fader
+@onready var _music: AudioStreamPlayer = get_node_or_null(^"%Music")
 
 
 func _ready() -> void:
@@ -36,6 +40,11 @@ func _ready() -> void:
 	drift.tween_property(_picture, "position:x", _picture.position.x - 60.0, DRIFT_TIME)
 	_fader.color.a = 1.0
 	create_tween().tween_property(_fader, "color:a", 0.0, FADE)
+	Music.stop(0.5)
+	if _music:
+		_music.volume_db = -60.0
+		_music.play()
+		create_tween().tween_property(_music, "volume_db", MUSIC_DB, MUSIC_FADE_IN)
 	_next()
 
 
@@ -95,6 +104,9 @@ func _leave() -> void:
 	if _leaving:
 		return
 	_leaving = true
-	var tween: Tween = create_tween()
+	var tween: Tween = create_tween().set_parallel()
 	tween.tween_property(_fader, "color:a", 1.0, FADE)
+	if _music:
+		tween.tween_property(_music, "volume_db", -60.0, FADE)
+	tween = tween.chain()
 	tween.tween_callback(func() -> void: get_tree().change_scene_to_file(next_scene))

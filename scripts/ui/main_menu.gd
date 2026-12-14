@@ -11,6 +11,7 @@ func _ready() -> void:
 	%Quit.pressed.connect(func() -> void: get_tree().quit())
 	%Quit.visible = not OS.has_feature("web")  # a browser tab cannot close itself
 	%NewGame.grab_focus()
+	Music.stop()
 
 
 func _on_new_game() -> void:

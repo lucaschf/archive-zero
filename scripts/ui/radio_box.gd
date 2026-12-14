@@ -12,6 +12,14 @@ signal finished
 
 const PORTRAITS: Texture2D = preload("res://assets/sprites/characters/kaia/kaia_portraits/kaia_portraits_sheet.png")
 const PORTRAIT_CELL: Vector2 = Vector2(243, 272)
+const SOUND_OPEN: AudioStream = preload("res://assets/audio/sfx/radio_open.wav")
+const SOUND_CLOSE: AudioStream = preload("res://assets/audio/sfx/radio_close.wav")
+const SOUND_BEEP: AudioStream = preload("res://assets/audio/sfx/radio_beep.wav")
+const SOUND_STATIC: AudioStream = preload("res://assets/audio/sfx/radio_static_loop.wav")
+## Static under the talk: Echo comes through a weak signal, Kaia's own mic is clean.
+const STATIC_ECHO_DB: float = -26.0
+const STATIC_KAIA_DB: float = -40.0
+const STATIC_FADE: float = 0.25
 const CHARS_PER_SECOND: float = 45.0
 const SLIDE: float = 0.3
 ## How far the camera looks down while the bars are in, so Kaia stays above the bottom bar.
@@ -30,6 +38,7 @@ var _queue: Array[RadioLine] = []
 var _line: RadioLine = null
 var _typed: float = 0.0
 var _camera: Camera2D = null
+var _static_player: AudioStreamPlayer = null
 var _camera_mode: Node.ProcessMode = Node.PROCESS_MODE_INHERIT
 
 @onready var _top: ColorRect = %TopBar
@@ -49,6 +58,10 @@ func _ready() -> void:
 	atlas.atlas = PORTRAITS
 	atlas.region = Rect2(Vector2.ZERO, Vector2(PORTRAIT_CELL.x, PORTRAIT_CELL.x))  # neutral
 	_kaia_portrait.texture = atlas
+	_static_player = AudioStreamPlayer.new()
+	_static_player.stream = SOUND_STATIC
+	_static_player.volume_db = -80.0
+	add_child(_static_player)  # inherits PROCESS_MODE_ALWAYS from this node
 
 
 func is_playing() -> bool:
@@ -107,6 +120,8 @@ func _next() -> void:
 		return
 	_line = _queue.pop_front()
 	var echo: bool = _line.speaker == RadioLine.Speaker.ECHO
+	Sfx.play_ui(SOUND_BEEP, -18.0)
+	create_tween().tween_property(_static_player, "volume_db", STATIC_ECHO_DB if echo else STATIC_KAIA_DB, STATIC_FADE)
 	_kaia.modulate = SILENT if echo else Color.WHITE
 	_echo.modulate = Color.WHITE if echo else SILENT
 	if not echo:
@@ -132,6 +147,10 @@ func _refresh_prompt() -> void:
 func _open() -> void:
 	get_tree().paused = true
 	visible = true
+	Sfx.play_ui(SOUND_OPEN, -16.0)
+	Music.duck(true)
+	_static_player.volume_db = -80.0
+	_static_player.play()
 	started.emit()
 	_top.size.y = 0.0
 	_bottom.position.y = size.y
@@ -148,6 +167,9 @@ func _open() -> void:
 
 func _close() -> void:
 	_line = null
+	Sfx.play_ui(SOUND_CLOSE, -16.0)
+	Music.duck(false)
+	create_tween().tween_property(_static_player, "volume_db", -80.0, SLIDE)
 	var tween: Tween = create_tween().set_parallel()
 	tween.tween_property(_top, "size:y", 0.0, SLIDE)
 	tween.tween_property(_bottom, "position:y", size.y, SLIDE)
@@ -159,6 +181,7 @@ func _close() -> void:
 
 func _resume() -> void:
 	visible = false
+	_static_player.stop()
 	if _camera:
 		_camera.process_mode = _camera_mode
 		_camera = null
