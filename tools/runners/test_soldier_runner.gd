@@ -24,6 +24,9 @@ func _run() -> void:
 	await _test_calls_allies()
 	await _test_finds_body()
 	await _test_burst_fire()
+	await _test_feels_kaia_behind()
+	await _test_melee()
+	await _test_chases_heading()
 	print("TESTS %s (%d failed)" % ["PASSED" if _fails == 0 else "FAILED", _fails])
 	get_tree().quit(1 if _fails else 0)
 
@@ -52,13 +55,15 @@ func _test_patrol_detect_alarm_search() -> void:
 	_check(get_tree().get_nodes_in_group(&"enemies").size() == 2, "reinforcement spawned")
 
 	_place_kaia(200.0)
-	await _ticks(130)
-	_check(_soldier.state == ConcordSoldier.State.SEARCH, "loses sight and searches")
+	await _ticks(200)
+	_check(_soldier.state == ConcordSoldier.State.SEARCH, "loses sight, chases, then searches")
 	await _ticks(420)
 	_check(_soldier.state == ConcordSoldier.State.SEARCH, "keeps searching while the alarm is on")
 	Alarm.reset()
 	await _ticks(420)
-	_check(_soldier.state in [ConcordSoldier.State.RETURN, ConcordSoldier.State.PATROL], "gives up and returns to patrol")
+	_check(_soldier.state == ConcordSoldier.State.SEARCH, "after a fight he keeps searching longer")
+	await _ticks(800)
+	_check(_soldier.state in [ConcordSoldier.State.RETURN, ConcordSoldier.State.PATROL], "finally gives up and returns to patrol")
 
 
 func _test_takedown() -> void:
@@ -94,6 +99,7 @@ func _test_damage() -> void:
 	await _tap(&"punch")
 	await _ticks(10)
 	_check(_soldier.health == 2, "punch hits (3 -> 2)")
+	_soldier.set(&"_melee_cooldown", 99.0)  # this test is about Kaia's hits, not his strike
 	await _ticks(30)
 	_place_kaia(_soldier.global_position.x + 120.0 * _soldier.facing)
 	await _ticks(1)
@@ -193,6 +199,60 @@ func _test_burst_fire() -> void:
 	await _ticks(90)  # ~1.5 s: detect, aim, one burst
 	_check(shots[0] >= 3, "three rounds in the first burst (%d)" % shots[0])
 	_check(_kaia.health >= 97, "Kaia's hurt time keeps one burst from landing every round")
+
+
+func _test_feels_kaia_behind() -> void:
+	print("in a fight, slipping behind him does not lose him")
+	await _load_room()
+	var f: int = _soldier.facing
+	_place_kaia(_soldier.global_position.x + 400.0 * f)
+	_kaia.health = 99
+	await _ticks(60)
+	_check(_soldier.state == ConcordSoldier.State.COMBAT, "fighting")
+	_place_kaia(_soldier.global_position.x - 260.0 * f)  # right behind his back
+	await _ticks(5)
+	_check(_soldier.facing == -f and _soldier.sees_player, "turns to face her")
+	await _ticks(120)
+	_check(_soldier.state in [ConcordSoldier.State.COMBAT, ConcordSoldier.State.MELEE], "keeps fighting")
+
+
+func _test_melee() -> void:
+	print("rifle butt when Kaia is in his face")
+	await _load_room()
+	var f: int = _soldier.facing
+	_place_kaia(_soldier.global_position.x + 400.0 * f)
+	_kaia.health = 99
+	await _ticks(60)
+	var seen: Array[bool] = [false]
+	_soldier.state_changed.connect(func(s: ConcordSoldier.State) -> void:
+		if s == ConcordSoldier.State.MELEE:
+			seen[0] = true)
+	_place_kaia(_soldier.global_position.x + 110.0 * f)
+	var health: int = _kaia.health
+	await _ticks(40)
+	_check(seen[0], "strikes instead of backing off")
+	_check(_kaia.health < health, "the strike hurts")
+	_check(not _soldier.can_be_taken_down_by(_kaia), "no takedown while he strikes or fights")
+
+
+func _test_chases_heading() -> void:
+	print("chases where she was running to")
+	await _load_room()
+	_soldier.patrol_left = 0.0
+	_soldier.patrol_right = 0.0
+	var f: int = _soldier.facing
+	_place_kaia(_soldier.global_position.x + 450.0 * f)
+	_kaia.health = 99
+	await _ticks(60)
+	var x0: float = _soldier.global_position.x
+	# She runs on, away from him, and vanishes (teleported far out of sight).
+	_kaia.velocity = Vector2(520.0 * f, 0.0)
+	await _ticks(1)
+	_kaia.set(&"input_enabled", false)
+	_place_kaia(_soldier.global_position.x + 3000.0 * f)
+	await _ticks(150)
+	_check((_soldier.global_position.x - x0) * f > 450.0 + 150.0, "runs on past where he last saw her")
+	_kaia.set(&"input_enabled", true)
 
 
 func _add_soldier(x: float, facing_dir: int) -> ConcordSoldier:

@@ -12,13 +12,17 @@ extends CharacterBody2D
 ## Finding a downed comrade puts him on edge for good and sends him and his neighbours
 ## to search the body.
 ##
+## Once he is fighting or searching he does not give up easily: he feels Kaia close by
+## even behind him, chases where she was running to, strikes with the rifle butt when
+## she gets in his face, and after a fight he searches longer over a widening area.
+##
 ## The node origin is the soldier's feet. Until his art exists he is drawn as a
 ## placeholder (see _draw); with sprite_frames set, the AnimatedSprite2D is used.
 
 signal state_changed(state: State)
 signal died
 
-enum State { PATROL, SUSPICIOUS, COMBAT, SEARCH, RETURN, HURT, DEAD, KNOCKED_OUT }
+enum State { PATROL, SUSPICIOUS, COMBAT, SEARCH, RETURN, HURT, DEAD, KNOCKED_OUT, MELEE }
 
 const WALK_SPEED: float = 150.0
 const CHASE_SPEED: float = 260.0
@@ -34,14 +38,26 @@ const SUSPICION_DECAY: float = 0.6
 const SUSPICIOUS_AT: float = 0.15
 ## Combat
 const ALARM_DELAY: float = 5.0
-const LOSE_SIGHT_TIME: float = 1.5
+const LOSE_SIGHT_TIME: float = 2.5
+## When he loses her he runs on this far in the direction she was heading.
+const CHASE_LEAD: float = 320.0
+## In combat or search he notices Kaia this close in any direction (not through walls).
+const AWARE_RADIUS: float = 380.0
+const AWARE_RADIUS_CROUCHED: float = 220.0
+## Rifle-butt strike: Kaia this close in front of him (x, y).
+const MELEE_RANGE: Vector2 = Vector2(170.0, 90.0)
+const MELEE_WINDUP: float = 0.22
+const MELEE_RECOVER: float = 0.45
+const MELEE_COOLDOWN: float = 0.9
+const MELEE_DAMAGE: int = 1
+const MELEE_LUNGE: float = 34.0  # sprite pushed forward during the strike (no strike art yet)
 const AIM_TIME: float = 0.35
 const AIM_TIME_ALARM: float = 0.25
 const BURST: int = 3
 const BURST_GAP: float = 0.14
 const BURST_SPREAD: float = 0.05  # slope jitter, so a burst rarely lands every round
 const SHOT_COOLDOWN: float = 1.2
-const PREFERRED_DISTANCE: Vector2 = Vector2(280.0, 560.0)  # min, max distance to Kaia
+const PREFERRED_DISTANCE: Vector2 = Vector2(0.0, 560.0)  # min, max distance to Kaia (never backs off)
 ## The longer the fight, the closer he pushes: max distance shrinks to this over CLOSE_IN_TIME.
 const CLOSE_IN_DISTANCE: float = 330.0
 const CLOSE_IN_TIME: float = 4.0
@@ -53,6 +69,9 @@ const BULLET_DAMAGE: int = 1
 const SHOOT_ANIM_TIME: float = 0.33  # 4 frames at 12 fps
 ## Search
 const SEARCH_TIME: float = 9.0
+## After losing her in a fight he keeps at it longer, each sweep wider than the last.
+const SEARCH_TIME_AFTER_COMBAT: float = 18.0
+const SWEEP_GROWTH: float = 0.6
 const BODY_SEARCH_TIME: float = 12.0
 const LOOK_AROUND_INTERVAL: float = 1.2
 ## Once at the last known position he sweeps this far to each side.
@@ -104,6 +123,10 @@ var _body_check: float = 0.0
 var _sweep_dir: int = 1
 var _sweep_center: float = 0.0
 var _reached_search_spot: bool = false
+var _sweeps: int = 0
+var _heading: float = 0.0  # Kaia's run direction when last seen
+var _melee_cooldown: float = 0.0
+var _melee_hit_done: bool = false
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var shape: CollisionShape2D = $Shape
@@ -128,9 +151,12 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 	var player: Kaia = _player()
-	sees_player = player != null and _can_see(player)
+	sees_player = player != null and (_can_see(player) or _feels(player))
 	if sees_player:
 		last_known = player.global_position
+		if absf(player.velocity.x) > 40.0:
+			_heading = signf(player.velocity.x)
+	_melee_cooldown = maxf(_melee_cooldown - delta, 0.0)
 	_update_suspicion(player, delta)
 	_listen(player)
 	_look_for_bodies(delta)
@@ -151,6 +177,8 @@ func _physics_process(delta: float) -> void:
 		State.RETURN:
 			if _walk_to(clampf(global_position.x, _home_x + patrol_left, _home_x + patrol_right), WALK_SPEED):
 				_enter(State.PATROL)
+		State.MELEE:
+			_melee(player, delta)
 		State.HURT:
 			velocity.x = move_toward(velocity.x, 0.0, 2000.0 * delta)
 			_timer -= delta
@@ -176,7 +204,7 @@ func _update_suspicion(player: Kaia, delta: float) -> void:
 		if state == State.SEARCH or Alarm.active or _alerted:
 			rate *= 2.0
 		suspicion = minf(suspicion + rate * delta, 1.0)
-	elif state != State.COMBAT:
+	elif state != State.COMBAT and state != State.MELEE:
 		suspicion = maxf(suspicion - SUSPICION_DECAY * delta, 0.0)
 
 	if state in [State.PATROL, State.SUSPICIOUS, State.SEARCH, State.RETURN]:
@@ -206,6 +234,24 @@ func _sees_point(target: Vector2) -> bool:
 		return false
 	var query := PhysicsRayQueryParameters2D.create(eye, target, 1)
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
+
+
+## On alert, Kaia close by is noticed in any direction: he turns to her.
+func _feels(player: Kaia) -> bool:
+	if not is_alive() or player.state == Kaia.State.DEATH:
+		return false
+	if not (state in [State.COMBAT, State.SEARCH, State.MELEE]):
+		return false
+	var radius: float = AWARE_RADIUS_CROUCHED if player.is_crouched() else AWARE_RADIUS
+	var target: Vector2 = player.global_position + Vector2(0.0, -100.0)
+	if global_position.distance_to(player.global_position) > radius:
+		return false
+	var query := PhysicsRayQueryParameters2D.create(global_position + EYE, target, 1)
+	if not get_world_2d().direct_space_state.intersect_ray(query).is_empty():
+		return false
+	if state != State.MELEE:
+		_set_facing(player.global_position.x)
+	return true
 
 
 ## Running feet behind him: turn and look.
@@ -275,6 +321,10 @@ func _combat(player: Kaia, delta: float) -> void:
 		_unseen_time = 0.0
 		Alarm.report_sighting(last_known)
 		_set_facing(player.global_position.x)
+		var d: Vector2 = player.global_position - global_position
+		if _melee_cooldown <= 0.0 and absf(d.x) <= MELEE_RANGE.x and absf(d.y) <= MELEE_RANGE.y:
+			_enter(State.MELEE)
+			return
 		var dist: float = absf(player.global_position.x - global_position.x)
 		var max_dist: float = lerpf(PREFERRED_DISTANCE.y, CLOSE_IN_DISTANCE, clampf(combat_time / CLOSE_IN_TIME, 0.0, 1.0))
 		var move: float = 0.0
@@ -292,9 +342,13 @@ func _combat(player: Kaia, delta: float) -> void:
 		_aim = 0.0
 		_burst_left = 0
 		_unseen_time += delta
-		_walk_to(last_known.x, CHASE_SPEED)
+		# Run on to where she was heading, not just where she was.
+		var guess: float = last_known.x + _heading * CHASE_LEAD
+		if not _floor_ahead(int(signf(guess - global_position.x))) or _walk_to(guess, CHASE_SPEED):
+			velocity.x = 0.0
 		if _unseen_time >= LOSE_SIGHT_TIME:
-			start_search(last_known)
+			start_search(Vector2(guess, last_known.y))
+			_timer = SEARCH_TIME_AFTER_COMBAT
 
 
 func _search(delta: float) -> void:
@@ -306,6 +360,7 @@ func _search(delta: float) -> void:
 		return
 	if not _reached_search_spot:
 		_reached_search_spot = true
+		_sweeps = 0
 		_sweep_center = global_position.x
 		_look_timer = LOOK_AROUND_INTERVAL
 		velocity.x = 0.0
@@ -316,10 +371,12 @@ func _search(delta: float) -> void:
 		if _look_timer <= LOOK_AROUND_INTERVAL * 0.5 and _look_timer + delta > LOOK_AROUND_INTERVAL * 0.5:
 			facing = -facing
 		return
-	var goal: float = _sweep_center + SEARCH_SWEEP * _sweep_dir
-	if _walk_to(goal, WALK_SPEED) or not _floor_ahead(_sweep_dir):
+	var reach: float = SEARCH_SWEEP * (1.0 + SWEEP_GROWTH * _sweeps)
+	var goal: float = _sweep_center + reach * _sweep_dir
+	if _walk_to(goal, speed if _alerted else WALK_SPEED) or not _floor_ahead(_sweep_dir):
 		velocity.x = 0.0
 		_sweep_dir = -_sweep_dir
+		_sweeps += 1
 		_look_timer = LOOK_AROUND_INTERVAL
 	if _timer <= 0.0:
 		if Alarm.active:
@@ -327,6 +384,21 @@ func _search(delta: float) -> void:
 		else:
 			suspicion = 0.0
 			_enter(State.RETURN)
+
+
+## Rifle-butt strike: wind up, hit if she is still in front of him, recover.
+func _melee(player: Kaia, delta: float) -> void:
+	velocity.x = 0.0
+	_timer -= delta
+	if not _melee_hit_done and _timer <= MELEE_RECOVER:
+		_melee_hit_done = true
+		if player and player.state != Kaia.State.DEATH:
+			var d: Vector2 = player.global_position - global_position
+			if d.x * facing > -20.0 and absf(d.x) <= MELEE_RANGE.x + 30.0 and absf(d.y) <= MELEE_RANGE.y:
+				player.take_damage(MELEE_DAMAGE, global_position.x)
+	if _timer <= 0.0:
+		_melee_cooldown = MELEE_COOLDOWN
+		_enter(State.COMBAT)
 
 
 ## Public: go look at a position (alarm, noise, reinforcements).
@@ -393,7 +465,7 @@ func take_damage(amount: int, from_x: float) -> void:
 
 ## Kaia behind him, close, and he is not fighting her.
 func can_be_taken_down_by(player: Kaia) -> bool:
-	if not is_alive() or state == State.COMBAT or state == State.HURT:
+	if not is_alive() or state in [State.COMBAT, State.HURT, State.MELEE]:
 		return false
 	var d: Vector2 = player.global_position - global_position
 	return d.x * facing < 0.0 and absf(d.x) <= TAKEDOWN_RANGE.x and absf(d.y) <= TAKEDOWN_RANGE.y
@@ -419,13 +491,19 @@ func _die(final_state: State) -> void:
 func _enter(new_state: State) -> void:
 	if new_state == state and new_state != State.PATROL:
 		return
+	var previous: State = state
 	state = new_state
 	match new_state:
+		State.MELEE:
+			_timer = MELEE_WINDUP + MELEE_RECOVER
+			_melee_hit_done = false
 		State.COMBAT:
-			# Shout for help: the soldiers nearby come to where he saw her.
-			Alarm.make_noise.call_deferred(global_position, CALL_RADIUS, last_known)
+			# Back from a strike or a hit is the same fight: no new shout, alarm clock runs on.
+			if not previous in [State.MELEE, State.HURT]:
+				# Shout for help: the soldiers nearby come to where he saw her.
+				Alarm.make_noise.call_deferred(global_position, CALL_RADIUS, last_known)
+				combat_time = 0.0 if not Alarm.active else combat_time
 			_burst_left = 0
-			combat_time = 0.0 if not Alarm.active else combat_time
 			_unseen_time = 0.0
 			_aim = 0.0
 			_cooldown = 0.2
@@ -451,6 +529,7 @@ func _anim_for(s: State) -> StringName:
 				return &"shoot"
 			return &"search" if moving else &"alert"
 		State.SEARCH: return &"search" if moving else &"idle"
+		State.MELEE: return &"melee" if sprite_frames and sprite_frames.has_animation(&"melee") else &"alert"
 		State.HURT: return &"hurt"
 		State.DEAD: return &"death"
 		State.KNOCKED_OUT: return &"knocked_down"
@@ -474,6 +553,11 @@ func _update_sprite(state_changed_now: bool = false) -> void:
 		if sprite.flip_h:
 			offset.x = -float(info["width"]) - offset.x
 		sprite.offset = offset
+	# No strike art yet: push the sprite forward during the hit.
+	var lunge: float = 0.0
+	if state == State.MELEE and not sprite_frames.has_animation(&"melee"):
+		lunge = MELEE_LUNGE if _timer <= MELEE_RECOVER else -MELEE_LUNGE * 0.4
+	sprite.position.x = lunge * facing
 
 
 ## Walks toward x. Returns true when arrived.
@@ -507,12 +591,12 @@ func _player() -> Kaia:
 
 
 func _on_alarm_raised(position: Vector2) -> void:
-	if is_alive() and state != State.COMBAT:
+	if is_alive() and state != State.COMBAT and state != State.MELEE:
 		start_search(position)
 
 
 func _on_noise(position: Vector2, radius: float, target: Vector2) -> void:
-	if radius <= 0.0 or not is_alive() or state == State.COMBAT:
+	if radius <= 0.0 or not is_alive() or state == State.COMBAT or state == State.MELEE:
 		return
 	if global_position.distance_to(position) > radius * HEARING_RADIUS_SCALE:
 		return
