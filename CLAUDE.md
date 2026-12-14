@@ -81,7 +81,13 @@ Rules: one animation per image, at most 8 frames, wide gaps between figures, alw
 
 - After code changes: run Godot headless (`godot --headless --path . --import` then the test/capture scene) and fix every error and warning.
 - For anything visual: render captures with the capture tool into `captures/` and look at them yourself before reporting. Compare against the previews in `assets/sprites/...`.
-- Commit at each working milestone with a clear English message. Never commit `captures/` or pipeline debug output.
+- Commit at each working milestone. Never commit `captures/` or pipeline debug output.
+
+## Git workflow
+
+- Never commit straight to `main`. Each change starts on a feature branch from an up-to-date `main` (`feat/<topic>`, `fix/<topic>`, `chore/<topic>`, `docs/<topic>`, `ci/<topic>`), and ends with a pull request to `main` (`gh pr create`). Merge only after Lucas approves; release tags `vX.Y.Z` go on `main` after the merge.
+- Commit messages follow Conventional Commits: `<type>(<optional scope>): <summary>` in English, imperative, lower case, no final period. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`; `!` or a `BREAKING CHANGE:` footer for breaking changes. Scopes used here: `player`, `enemies`, `levels`, `art`, `ui`, `audio`, `build`, `site`. The body explains why.
+- Commit identity for this repo is `Lucas Cristovam <15016387+lucaschf@users.noreply.github.com>` (set in the repo's local git config). The global git email belongs to another GitHub account: never commit with it here.
 
 ### Commands (Windows)
 
