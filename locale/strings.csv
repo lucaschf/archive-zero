@@ -34,3 +34,19 @@ ACT1_L1_HINT_STEALTH,"Soldiers only see what is in front of them. Get behind one
 ACT1_L1_HINT_LADDER,{move_up} {move_down} to climb ladders,{move_up} {move_down} para subir e descer escadas
 ACT1_L1_HINT_ALARM,"If a soldier spots you, take him down fast, or he will call for backup.","Se um soldado te vir, derrube-o rápido, ou ele vai chamar reforços."
 ACT1_L1_HINT_SHOOT,"{shoot} to fire. Ammo is scarce, and gunshots draw attention.","{shoot} para atirar. A munição é escassa e o tiro chama atenção."
+DLG_NAME_KAIA,Kaia,Kaia
+DLG_NAME_ECHO,Echo,Eco
+DLG_NAME_UNKNOWN,Unknown signal,Sinal desconhecido
+DLG_ECHO_FIRST_CONTACT_02,"That's what the Concord told you. You came anyway.","Foi o que a Concordata te contou. E mesmo assim você veio."
+DLG_KAIA_FIRST_CONTACT_02,"Your broadcast said the truth is under the city. Archive Zero.","Sua transmissão disse que a verdade está debaixo da cidade. No Arquivo Zero."
+DLG_ECHO_FIRST_CONTACT_03,"Then keep heading east. Call me Echo. And stay out of the patrols' sight.","Então siga para o leste. Pode me chamar de Eco. E fique longe da vista das patrulhas."
+DLG_KAIA_FIRST_CONTACT_03,"A voice in the static, giving orders. Great.","Uma voz na estática dando ordens. Ótimo."
+PROMPT_CONTINUE,{key} Continue ▶,{key} Continuar ▶
+PROMPT_CONTINUE_TOUCH,Tap to continue ▶,Toque para continuar ▶
+PROMPT_SKIP,{key} Skip,{key} Pular
+INTRO_CAPTION_01,"Six years ago, the city of Halden fell in the Collapse.","Há seis anos, a cidade de Halden caiu no Colapso."
+INTRO_CAPTION_02,"The Concord called it an accident: a chain failure in the factories. Everyone, they said, was evacuated in time.","A Concordata chamou de acidente: uma falha em cadeia nas fábricas. Todos, disseram, foram evacuados a tempo."
+INTRO_CAPTION_03,"Then they sealed the city. Halden became a forbidden zone, and the Iron Belt learned not to ask.","Depois lacraram a cidade. Halden virou zona proibida, e a Faixa de Ferro aprendeu a não perguntar."
+INTRO_CAPTION_04,"Kaia Voss was there. A Concord engineer who lost her arm in the Collapse, and every memory of the weeks before it.","Kaia Voss estava lá. Uma engenheira da Concordata que perdeu o braço no Colapso, e toda lembrança das semanas antes dele."
+INTRO_CAPTION_05,"Now she repairs cargo mechs on the edge of the Iron Belt. Until, one night, an old radio caught a voice from inside Halden.","Hoje ela conserta mechs de carga na beira da Faixa de Ferro. Até que, numa noite, um rádio velho captou uma voz vinda de dentro de Halden."
+INTRO_CAPTION_06,"Someone is still alive in there. And they know what really happened.","Ainda tem alguém vivo lá dentro. E essa pessoa sabe o que realmente aconteceu."

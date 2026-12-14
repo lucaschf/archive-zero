@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/level_hud.gd" id="1_hud"]
 [ext_resource type="Script" path="res://scripts/ui/hud_status.gd" id="2_status"]
+[ext_resource type="PackedScene" path="res://scenes/ui/radio_box.tscn" id="3_radio"]
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_hud")
@@ -36,9 +37,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -700.0
-offset_top = 120.0
+offset_top = 250.0
 offset_right = 700.0
-offset_bottom = 190.0
+offset_bottom = 320.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 48
 theme_override_colors/font_color = Color(0.95, 0.85, 0.6, 1)
@@ -53,9 +54,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -640.0
-offset_top = 240.0
+offset_top = 330.0
 offset_right = 640.0
-offset_bottom = 350.0
+offset_bottom = 440.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 36
 theme_override_colors/font_color = Color(0.92, 0.9, 0.85, 1)
@@ -79,6 +80,8 @@ offset_bottom = -60.0
 grow_horizontal = 2
 grow_vertical = 0
 horizontal_alignment = 1
+
+[node name="RadioBox" parent="." instance=ExtResource("3_radio")]
 
 [node name="Banner" type="Label" parent="."]
 auto_translate_mode = 2

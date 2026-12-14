@@ -7,6 +7,7 @@ extends Node2D
 ##   "checkpoint"  Checkpoint areas; the last one touched survives the reload after death
 ##   "hint"        HintArea nodes; their text shows on the HUD while Kaia is inside
 ##   "level_exit"  LevelExit areas; touching one ends the level
+##   "radio_trigger" RadioTrigger areas; each conversation plays once per run of the level
 
 const BULLET_SCRIPT: Script = preload("res://scripts/player/bullet.gd")
 const MAIN_MENU: String = "res://scenes/ui/main_menu.tscn"
@@ -19,6 +20,8 @@ static var _saved_scene: String = ""
 static var _saved_order: int = 0
 static var _saved_position: Vector2 = Vector2.ZERO
 static var _saved_ammo: int = 0
+## Radio triggers already played ("<scene>::<node path>"), so a respawn does not replay them.
+static var _radio_played: Dictionary = {}
 
 ## Scene loaded when Kaia reaches the exit; empty returns to the main menu.
 @export_file("*.tscn") var next_scene: String = ""
@@ -36,6 +39,7 @@ var _finished: bool = false
 static func clear_progress() -> void:
 	_saved_scene = ""
 	_saved_order = 0
+	_radio_played.clear()
 
 
 func _ready() -> void:
@@ -52,6 +56,8 @@ func _ready() -> void:
 		var hint: HintArea = node as HintArea
 		hint.entered.connect(func() -> void: _set_hint(hint))
 		hint.exited.connect(_on_hint_exited.bind(hint))
+	for node: Node in get_tree().get_nodes_in_group(&"radio_trigger"):
+		(node as RadioTrigger).triggered.connect(_on_radio_triggered)
 	for node: Node in get_tree().get_nodes_in_group(&"level_exit"):
 		(node as LevelExit).reached.connect(_on_exit_reached)
 	if _saved_scene == scene_file_path and _saved_scene != "":
@@ -88,6 +94,20 @@ func _on_checkpoint_reached(checkpoint: Checkpoint) -> void:
 	_saved_position = checkpoint.global_position + Vector2(0.0, -1.0)
 	_saved_ammo = kaia.ammo
 	hud.toast(tr("HUD_CHECKPOINT"), TOAST_TIME)
+
+
+func _on_radio_triggered(trigger: RadioTrigger) -> void:
+	var id: String = "%s::%s" % [scene_file_path, get_path_to(trigger)]
+	if _radio_played.has(id) or trigger.conversation == null:
+		return
+	_radio_played[id] = true
+	var touch: CanvasLayer = get_node_or_null(^"TouchControls") as CanvasLayer
+	if touch and not hud.radio.is_playing():
+		# Restore whatever the controls showed before: they stay hidden on desktop.
+		var was_visible: bool = touch.visible
+		touch.hide()
+		hud.radio.finished.connect(func() -> void: touch.visible = was_visible, CONNECT_ONE_SHOT)
+	hud.radio.play(trigger.conversation)
 
 
 func _on_exit_reached() -> void:

@@ -15,6 +15,8 @@ func _ready() -> void:
 
 func _run() -> void:
 	await _test_start()
+	await _test_intro()
+	await _test_radio()
 	await _test_ledge_climb()
 	await _test_ladder()
 	await _test_ammo_pickup()
@@ -32,6 +34,99 @@ func _test_start() -> void:
 	_check(_level.hud.toast_label.visible and _level.hud.toast_label.text == tr("ACT1_LEVEL1_TITLE"), "level title shown")
 	_check(_level.hud.hint_label.visible, "movement hint shown at the start")
 	_check(not Alarm.active, "no alarm at the start")
+
+
+func _test_intro() -> void:
+	print("opening illustration before Act I")
+	var tree: SceneTree = get_tree()
+	var intro: IllustrationScene = (load("res://scenes/ui/intro.tscn") as PackedScene).instantiate()
+	tree.root.add_child(intro)
+	tree.current_scene = intro
+	await _ticks(5)
+	var caption: Label = intro.get_node("%Caption")
+	_check(intro.get_node("%Picture").texture != null, "illustration is loaded")
+	_check(caption.text == tr("INTRO_CAPTION_01"), "starts on the first caption")
+	await tree.create_timer(4.0).timeout
+	_check(caption.text == tr("INTRO_CAPTION_01"), "a caption waits for the player")
+	await _press_advance()
+	_check(caption.text == tr("INTRO_CAPTION_02"), "a press goes to the next caption")
+	var skip := InputEventAction.new()
+	skip.action = &"pause"
+	skip.pressed = true
+	Input.parse_input_event(skip)
+	await _ticks(2)
+	skip = InputEventAction.new()
+	skip.action = &"pause"
+	Input.parse_input_event(skip)
+	await tree.create_timer(IllustrationScene.FADE + 0.5).timeout
+	_check(tree.current_scene != null and tree.current_scene.scene_file_path == LEVEL, "skip goes on to Act I level 1")
+
+
+func _test_radio() -> void:
+	print("Echo's first contact on the radio")
+	Level.clear_progress()
+	await _load_level()
+	_freeze_enemies()
+	var radio: RadioBox = _level.hud.radio
+	_check(not radio.visible, "radio silent at the start")
+	var trigger_x: float = (_level.get_node("Flow/RadioFirstContact") as Node2D).global_position.x
+	var touch_was: bool = (_level.get_node("TouchControls") as CanvasLayer).visible
+	_place(Vector2(trigger_x - 120.0, 899.0))
+	Input.action_press(&"move_right")
+	await _ticks(30)
+	Input.action_release(&"move_right")
+	_check(radio.visible and radio.is_playing(), "radio plays when Kaia walks in")
+	_check(get_tree().paused, "game pauses during the radio")
+	_check(not _level.get_node("TouchControls").visible, "touch controls hide during the radio")
+	_check(is_zero_approx(_level.hud.status.self_modulate.a), "status block steps aside")
+	var name_label: Label = radio.get_node("%Name")
+	var text_label: Label = radio.get_node("%Text")
+	_check(name_label.text == tr("DLG_NAME_UNKNOWN").to_upper(), "Echo is still an unknown signal")
+	_check(radio.get_node("%KaiaSide").modulate != Color.WHITE, "Kaia's side is dimmed while Echo talks")
+	var kaia_x: float = _kaia.global_position.x
+	await get_tree().create_timer(6.0).timeout
+	_check(text_label.text == tr("DLG_ECHO_FIRST_CONTACT_01") and radio.is_playing(), "a line waits for the player")
+	_check(is_equal_approx(_kaia.global_position.x, kaia_x), "Kaia does not move while paused")
+	var done: Array[bool] = [false]  # lambdas capture locals by value: use a container
+	radio.finished.connect(func() -> void: done[0] = true)
+	await _press_advance()
+	_check(text_label.text == tr("DLG_KAIA_FIRST_CONTACT_01"), "a press goes to the next line")
+	await _press_advance()
+	_check(text_label.text == tr("DLG_KAIA_FIRST_CONTACT_01") and is_equal_approx(text_label.visible_ratio, 1.0), "a press mid-line finishes typing first")
+	var presses: int = 0
+	while radio.is_playing() and presses < 20:
+		await get_tree().create_timer(2.0).timeout
+		await _press_advance()
+		presses += 1
+	await get_tree().create_timer(1.0).timeout
+	_check(done[0] and presses == 5, "six lines, then the radio closes")
+	_check(not get_tree().paused and not radio.visible, "game resumes afterwards")
+	_check(_level.get_node("TouchControls").visible == touch_was and is_equal_approx(_level.hud.status.self_modulate.a, 1.0), "HUD comes back, touch controls as they were")
+	# Walking back in does not replay it, and neither does a respawn.
+	_place(Vector2(trigger_x - 300.0, 899.0))
+	await _ticks(5)
+	_place(Vector2(trigger_x, 899.0))
+	await _ticks(10)
+	_check(not radio.is_playing(), "does not replay when walking back in")
+	_kaia.take_damage(99, _kaia.global_position.x + 10.0)
+	await get_tree().create_timer(Level.RESTART_DELAY + 0.3).timeout
+	await _ticks(5)
+	_bind_current()
+	_place(Vector2(trigger_x, 899.0))
+	await _ticks(10)
+	_check(not _level.hud.radio.is_playing(), "does not replay after a respawn")
+
+
+func _press_advance() -> void:
+	var press := InputEventAction.new()
+	press.action = &"interact"
+	press.pressed = true
+	Input.parse_input_event(press)
+	await _ticks(2)
+	var release := InputEventAction.new()
+	release.action = &"interact"
+	Input.parse_input_event(release)
+	await _ticks(2)
 
 
 func _test_ledge_climb() -> void:
@@ -130,8 +225,11 @@ func _test_exit() -> void:
 
 func _load_level() -> void:
 	var tree: SceneTree = get_tree()
-	if tree.current_scene and tree.current_scene != self:
-		tree.current_scene.queue_free()
+	# Free every level left in the tree, not only current_scene: the intro test hands over
+	# to a level through change_scene_to_file.
+	for node: Node in tree.root.get_children():
+		if node is Level or node is IllustrationScene:
+			node.queue_free()
 	await _ticks(1)
 	var level: Node = (load(LEVEL) as PackedScene).instantiate()
 	tree.root.add_child(level)

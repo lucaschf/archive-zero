@@ -1,7 +1,7 @@
 extends Control
 ## Main menu. Button texts are translation keys (auto-translated by the Control).
 
-const NEW_GAME_SCENE: String = "res://scenes/levels/act1/act1_level1.tscn"
+const NEW_GAME_SCENE: String = "res://scenes/ui/intro.tscn"  # opening illustration, then Act I level 1
 const SETTINGS_SCENE: String = "res://scenes/ui/settings_menu.tscn"
 
 

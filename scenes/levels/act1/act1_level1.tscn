@@ -36,11 +36,13 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/common/ammo_pickup.tscn" id="34_ammo_pickup"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/concord_soldier.tscn" id="35_concord_soldier"]
 [ext_resource type="Script" path="res://scripts/levels/hint_area.gd" id="36_hint_area"]
-[ext_resource type="PackedScene" path="res://scenes/levels/common/checkpoint.tscn" id="37_checkpoint"]
-[ext_resource type="PackedScene" path="res://scenes/levels/common/level_exit.tscn" id="38_level_exit"]
-[ext_resource type="PackedScene" path="res://scenes/player/kaia.tscn" id="39_kaia"]
-[ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="40_level_hud"]
-[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="41_touch_controls"]
+[ext_resource type="Script" path="res://scripts/levels/radio_trigger.gd" id="37_radio_trigger"]
+[ext_resource type="Resource" path="res://scenes/levels/act1/radio/echo_first_contact.tres" id="38_echo_first_contact"]
+[ext_resource type="PackedScene" path="res://scenes/levels/common/checkpoint.tscn" id="39_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/levels/common/level_exit.tscn" id="40_level_exit"]
+[ext_resource type="PackedScene" path="res://scenes/player/kaia.tscn" id="41_kaia"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="42_level_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="43_touch_controls"]
 
 [sub_resource type="RectangleShape2D" id="Shape_ground"]
 size = Vector2(10300, 200)
@@ -71,6 +73,9 @@ size = Vector2(250, 700)
 
 [sub_resource type="RectangleShape2D" id="Shape_HintShoot"]
 size = Vector2(350, 700)
+
+[sub_resource type="RectangleShape2D" id="Shape_RadioFirstContact"]
+size = Vector2(100, 700)
 
 [node name="Act1Level1" type="Node2D"]
 script = ExtResource("1_level")
@@ -531,18 +536,29 @@ actions = Array[StringName]([&"shoot"])
 position = Vector2(0, -350)
 shape = SubResource("Shape_HintShoot")
 
-[node name="Checkpoint1" parent="Flow" instance=ExtResource("37_checkpoint")]
+[node name="RadioFirstContact" type="Area2D" parent="Flow"]
+position = Vector2(700, 900)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("37_radio_trigger")
+conversation = ExtResource("38_echo_first_contact")
+
+[node name="Shape" type="CollisionShape2D" parent="Flow/RadioFirstContact"]
+position = Vector2(0, -350)
+shape = SubResource("Shape_RadioFirstContact")
+
+[node name="Checkpoint1" parent="Flow" instance=ExtResource("39_checkpoint")]
 position = Vector2(4700, 900)
 order = 1
 
-[node name="Checkpoint2" parent="Flow" instance=ExtResource("37_checkpoint")]
+[node name="Checkpoint2" parent="Flow" instance=ExtResource("39_checkpoint")]
 position = Vector2(7450, 900)
 order = 2
 
-[node name="Exit" parent="Flow" instance=ExtResource("38_level_exit")]
+[node name="Exit" parent="Flow" instance=ExtResource("40_level_exit")]
 position = Vector2(9750, 900)
 
-[node name="Kaia" parent="." instance=ExtResource("39_kaia")]
+[node name="Kaia" parent="." instance=ExtResource("41_kaia")]
 position = Vector2(250, 900)
 
 [node name="Camera" type="Camera2D" parent="Kaia"]
@@ -555,6 +571,6 @@ process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0
 
-[node name="Hud" parent="." instance=ExtResource("40_level_hud")]
+[node name="Hud" parent="." instance=ExtResource("42_level_hud")]
 
-[node name="TouchControls" parent="." instance=ExtResource("41_touch_controls")]
+[node name="TouchControls" parent="." instance=ExtResource("43_touch_controls")]
