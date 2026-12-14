@@ -130,7 +130,7 @@ func _test_ledge() -> void:
 	Input.action_release(&"jump")
 	_check(_kaia.state == Kaia.State.LEDGE_HANG and _kaia.sprite.animation == &"ledge_hang", "grabs the ledge on the way down")
 	await _ticks(20)
-	_check(_kaia.state == Kaia.State.LEDGE_HANG and absf(_kaia.global_position.y - 674.0) < 2.0, "keeps hanging")
+	_check(_kaia.state == Kaia.State.LEDGE_HANG and absf(_kaia.global_position.y - (380.0 + Kaia.HANG_HEIGHT)) < 2.0, "keeps hanging")
 	await _tap(&"move_up")
 	_check(_kaia.state == Kaia.State.LEDGE_CLIMB, "climbs with up")
 	await _ticks(40)

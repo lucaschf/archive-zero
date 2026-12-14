@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_jump_v2/kaia_jump_v2_sheet.png" id="5_xju4t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_melee/kaia_melee_sheet.png" id="6_cyyfe"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_ladder/kaia_ladder_sheet.png" id="7_uxkc8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_ledge_climb/kaia_ledge_climb_sheet.png" id="8_0mqli"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_ledge_climb_v2/kaia_ledge_climb_v2_sheet.png" id="8_0mqli"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_punch/kaia_punch_sheet.png" id="9_bf1uq"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_run_v3/kaia_run_v3_sheet.png" id="10_x5qid"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_shoot/kaia_shoot_sheet.png" id="11_jb4i6"]
@@ -154,29 +154,29 @@ margin = Rect2(0, 4, 0, 18)
 atlas = ExtResource("5_xju4t")
 region = Rect2(885, 0, 177, 258)
 
-[sub_resource type="AtlasTexture" id="ledge_climb_ledge_climb_00"]
+[sub_resource type="AtlasTexture" id="ledge_climb_ledge_climb_v2_00"]
 atlas = ExtResource("8_0mqli")
-region = Rect2(0, 0, 135, 310)
-margin = Rect2(0, 294, 0, 294)
+region = Rect2(0, 0, 144, 289)
+margin = Rect2(0, 269, 100, 269)
 
-[sub_resource type="AtlasTexture" id="ledge_climb_ledge_climb_01"]
+[sub_resource type="AtlasTexture" id="ledge_climb_ledge_climb_v2_01"]
 atlas = ExtResource("8_0mqli")
-region = Rect2(135, 0, 135, 310)
-margin = Rect2(0, 260, 0, 294)
+region = Rect2(144, 0, 144, 289)
+margin = Rect2(0, 240, 100, 269)
 
-[sub_resource type="AtlasTexture" id="ledge_climb_ledge_climb_02"]
+[sub_resource type="AtlasTexture" id="ledge_climb_ledge_climb_v2_02"]
 atlas = ExtResource("8_0mqli")
-region = Rect2(270, 0, 135, 310)
-margin = Rect2(0, 131, 0, 294)
+region = Rect2(288, 0, 144, 289)
+margin = Rect2(12, 106, 100, 269)
 
-[sub_resource type="AtlasTexture" id="ledge_climb_ledge_climb_03"]
+[sub_resource type="AtlasTexture" id="ledge_climb_ledge_climb_v2_03"]
 atlas = ExtResource("8_0mqli")
-region = Rect2(405, 0, 135, 310)
-margin = Rect2(0, 0, 0, 294)
+region = Rect2(432, 0, 144, 289)
+margin = Rect2(100, 0, 100, 269)
 
-[sub_resource type="AtlasTexture" id="ledge_hang_ledge_climb_00"]
+[sub_resource type="AtlasTexture" id="ledge_hang_ledge_climb_v2_00"]
 atlas = ExtResource("8_0mqli")
-region = Rect2(0, 0, 135, 310)
+region = Rect2(0, 0, 144, 289)
 
 [sub_resource type="AtlasTexture" id="punch_punch_00"]
 atlas = ExtResource("9_bf1uq")
@@ -447,16 +447,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("ledge_climb_ledge_climb_00")
+"texture": SubResource("ledge_climb_ledge_climb_v2_00")
 }, {
 "duration": 1.0,
-"texture": SubResource("ledge_climb_ledge_climb_01")
+"texture": SubResource("ledge_climb_ledge_climb_v2_01")
 }, {
 "duration": 1.0,
-"texture": SubResource("ledge_climb_ledge_climb_02")
+"texture": SubResource("ledge_climb_ledge_climb_v2_02")
 }, {
 "duration": 1.0,
-"texture": SubResource("ledge_climb_ledge_climb_03")
+"texture": SubResource("ledge_climb_ledge_climb_v2_03")
 }],
 "loop": 0,
 "name": &"ledge_climb",
@@ -464,7 +464,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("ledge_hang_ledge_climb_00")
+"texture": SubResource("ledge_hang_ledge_climb_v2_00")
 }],
 "loop": 1,
 "name": &"ledge_hang",
@@ -637,14 +637,14 @@ metadata/anim_info = {
 "width": 177.0
 },
 &"ledge_climb": {
-"offset": Vector2(-70, -596),
+"offset": Vector2(-80, -550),
 "pivot": "source",
-"width": 135.0
+"width": 244.0
 },
 &"ledge_hang": {
-"offset": Vector2(-70, -302),
+"offset": Vector2(-80, -281),
 "pivot": "hands",
-"width": 135.0
+"width": 144.0
 },
 &"punch": {
 "offset": Vector2(-130, -261),
