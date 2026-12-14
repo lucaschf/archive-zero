@@ -48,10 +48,30 @@
                 7
               ],
               "fps": 13,
-              "loop": true
+              "loop": true,
+              "y_adjust": [
+                0,
+                -12,
+                0,
+                -18,
+                0,
+                -10,
+                0,
+                -18
+              ],
+              "x_adjust": [
+                -5,
+                2,
+                -1,
+                1,
+                -1,
+                0,
+                3,
+                2
+              ]
             }
           ],
-          "notes": "ChatGPT redo: strong arm swing, forward lean, contact/down/passing/up",
+          "notes": "ChatGPT redo: strong arm swing, forward lean, contact/down/passing/up; y_adjust/x_adjust smooth the head bob and torso sway (feet-pinned packing made the head jump ~20 px every frame)",
           "head_ratio": 4.2
         },
         {

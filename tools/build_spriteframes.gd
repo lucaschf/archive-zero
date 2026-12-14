@@ -91,6 +91,16 @@ func _build(character: String) -> bool:
 				shifts[i] += float(adjust[i])
 			var min_shift: float = shifts.min()
 			var span: float = float(shifts.max()) - min_shift
+			# Optional per-frame horizontal correction (px, negative = left) to keep the torso
+			# from wobbling sideways in cycles where each figure was cropped by its own mask.
+			var shifts_x: Array[float] = []
+			shifts_x.resize(indexes.size())
+			shifts_x.fill(0.0)
+			var adjust_x: Array = anim.get("x_adjust", [])
+			for i: int in mini(adjust_x.size(), indexes.size()):
+				shifts_x[i] = float(adjust_x[i])
+			var min_x: float = shifts_x.min()
+			var span_x: float = float(shifts_x.max()) - min_x
 
 			frames.add_animation(anim_name)
 			frames.set_animation_speed(anim_name, float(anim.get("fps", 10)))
@@ -100,13 +110,13 @@ func _build(character: String) -> bool:
 				var atlas := AtlasTexture.new()
 				atlas.atlas = texture
 				atlas.region = Rect2(Vector2(idx * cell.x, 0.0), cell)
-				if span > 0.0:
-					atlas.margin = Rect2(0.0, shifts[i] - min_shift, 0.0, span)
+				if span > 0.0 or span_x > 0.0:
+					atlas.margin = Rect2(shifts_x[i] - min_x, shifts[i] - min_shift, span_x, span)
 				atlas.resource_scene_unique_id = "%s_%s_%02d" % [anim_name, sheet_dir.trim_prefix(character + "_"), i]
 				frames.add_frame(anim_name, atlas)
 			info[anim_name] = {
-				"offset": Vector2(-pivot.x, -pivot.y + min_shift),
-				"width": cell.x,
+				"offset": Vector2(-pivot.x + min_x, -pivot.y + min_shift),
+				"width": cell.x + span_x,
 				"pivot": pivot_mode,
 			}
 
