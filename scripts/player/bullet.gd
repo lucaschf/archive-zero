@@ -8,6 +8,8 @@ const LIFETIME: float = 0.8
 const LENGTH: float = 36.0
 
 var direction: float = 1.0
+## Vertical drift per unit of horizontal travel (0 = flat). Lets a shooter aim slightly up or down.
+var slope: float = 0.0
 ## Kaia's rounds hit world + enemies; soldiers' rounds hit world + player.
 var collision_mask: int = 1 | 4
 var damage: int = 2
@@ -20,7 +22,7 @@ var _age: float = 0.0
 
 func _physics_process(delta: float) -> void:
 	_age += delta
-	var step := Vector2(SPEED * direction * delta, 0.0)
+	var step := Vector2(direction, slope).normalized() * SPEED * delta
 	var from: Vector2 = global_position if fired_from == Vector2.INF else fired_from
 	fired_from = Vector2.INF
 	var query := PhysicsRayQueryParameters2D.create(from, global_position + step, collision_mask)
@@ -34,4 +36,5 @@ func _physics_process(delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_line(Vector2(-LENGTH * direction, 0.0), Vector2.ZERO, color, 4.0)
+	var back := Vector2(-direction, -slope).normalized() * LENGTH
+	draw_line(back, Vector2.ZERO, color, 4.0)

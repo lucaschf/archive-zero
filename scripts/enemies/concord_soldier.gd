@@ -33,7 +33,10 @@ const LOSE_SIGHT_TIME: float = 1.5
 const AIM_TIME: float = 0.45
 const SHOT_COOLDOWN: float = 0.9
 const PREFERRED_DISTANCE: Vector2 = Vector2(280.0, 560.0)  # min, max distance to Kaia
-const MUZZLE: Vector2 = Vector2(70.0, -165.0)
+const AIM_HEIGHT: float = 140.0
+const AIM_HEIGHT_CROUCH: float = 85.0
+const MAX_AIM_SLOPE: float = 0.35
+const MUZZLE: Vector2 = Vector2(108.0, -212.0)  # rifle tip in the shoot frames (feet pivot)
 const BULLET_DAMAGE: int = 1
 const SHOOT_ANIM_TIME: float = 0.33  # 4 frames at 12 fps
 ## Search
@@ -252,8 +255,16 @@ func _fire() -> void:
 	bullet.collision_mask = 1 | 2
 	bullet.damage = BULLET_DAMAGE
 	bullet.color = Color(1.0, 0.35, 0.3)
+	var muzzle: Vector2 = global_position + Vector2(MUZZLE.x * facing, MUZZLE.y)
+	var player: Kaia = _player()
+	if player:
+		# Aim at Kaia's torso (standing or crouched), within a small cone.
+		var target: Vector2 = player.global_position + Vector2(0.0, -AIM_HEIGHT_CROUCH if player.is_crouched() else -AIM_HEIGHT)
+		var dx: float = absf(target.x - muzzle.x)
+		if dx > 1.0:
+			bullet.slope = clampf((target.y - muzzle.y) / dx, -MAX_AIM_SLOPE, MAX_AIM_SLOPE)
 	get_parent().add_child(bullet)
-	bullet.global_position = global_position + Vector2(MUZZLE.x * facing, MUZZLE.y)
+	bullet.global_position = muzzle
 	bullet.fired_from = global_position + Vector2(0.0, MUZZLE.y)
 
 

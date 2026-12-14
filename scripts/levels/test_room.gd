@@ -20,6 +20,7 @@ func _ready() -> void:
 	kaia.health_changed.connect(func(_h: int) -> void: _refresh_hud())
 	kaia.died.connect(_on_kaia_died)
 	Settings.locale_changed.connect(func(_l: String) -> void: _refresh_hud())
+	InputDevice.device_changed.connect(func(_pad: bool) -> void: _refresh_hud())
 	_refresh_hud()
 
 
@@ -49,16 +50,5 @@ func _on_kaia_died() -> void:
 func _refresh_hud() -> void:
 	ammo_label.text = "%s: %d" % [tr("HUD_AMMO"), kaia.ammo]
 	health_label.text = "%s: %d" % [tr("HUD_HEALTH"), kaia.health]
-	takedown_prompt.text = tr("PROMPT_TAKEDOWN").format({"key": _key_name(&"interact")})
+	takedown_prompt.text = tr("PROMPT_TAKEDOWN").format({"key": InputDevice.label(&"interact")})
 
-
-## Name of the first keyboard key bound to an action, in the player's layout.
-static func _key_name(action: StringName) -> String:
-	for ev: InputEvent in InputMap.action_get_events(action):
-		var key: InputEventKey = ev as InputEventKey
-		if key:
-			var code: Key = KEY_NONE
-			if DisplayServer.get_name() != "headless":
-				code = DisplayServer.keyboard_get_keycode_from_physical(key.physical_keycode)
-			return OS.get_keycode_string(code if code != KEY_NONE else key.physical_keycode)
-	return "?"

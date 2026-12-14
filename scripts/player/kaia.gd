@@ -57,6 +57,11 @@ var _anim_info: Dictionary = {}
 @onready var muzzle_crouch: Marker2D = $MuzzleCrouch
 
 
+
+## True while crouched (standing still or walking), when the body is shorter.
+func is_crouched() -> bool:
+	return state == State.CROUCH or state == State.CROUCH_WALK
+
 func _ready() -> void:
 	health = max_health
 	ammo = max_ammo
@@ -81,7 +86,7 @@ func _physics_process(delta: float) -> void:
 			if not _try_ground_actions(on_floor):
 				if not on_floor:
 					_enter(State.AIR)
-				elif _held(&"crouch"):
+				elif _crouch_held():
 					_enter(State.CROUCH)
 				elif state != State.LAND or dir != 0.0:
 					_enter(State.RUN if dir != 0.0 else State.IDLE)
@@ -91,7 +96,7 @@ func _physics_process(delta: float) -> void:
 				_try_shoot()
 			elif not on_floor:
 				_enter(State.AIR)
-			elif not _held(&"crouch") and _can_stand():
+			elif not _crouch_held() and _can_stand():
 				_enter(State.RUN if dir != 0.0 else State.IDLE)
 			else:
 				_enter(State.CROUCH_WALK if dir != 0.0 else State.CROUCH)
@@ -180,6 +185,7 @@ func take_damage(amount: int, from_x: float) -> void:
 		push = -float(facing)
 	_set_facing(-int(push))
 	velocity = Vector2(HURT_KNOCKBACK.x * push, HURT_KNOCKBACK.y)
+	InputDevice.rumble(0.4, 0.8 if health == 0 else 0.5, 0.25)
 	if health == 0:
 		_enter(State.DEATH)
 		died.emit()
@@ -316,6 +322,11 @@ func _can_stand() -> bool:
 
 func _input_axis() -> float:
 	return Input.get_axis(&"move_left", &"move_right") if _accepts_input() else 0.0
+
+
+## Crouch button, or down on the d-pad / left stick (keyboard down arrow and S too).
+func _crouch_held() -> bool:
+	return _held(&"crouch") or _held(&"move_down")
 
 
 func _pressed(action: StringName) -> bool:
