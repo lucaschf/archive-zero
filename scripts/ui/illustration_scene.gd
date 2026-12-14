@@ -30,6 +30,7 @@ var _leaving: bool = false
 func _ready() -> void:
 	_skip.text = tr("PROMPT_SKIP").format({"key": InputDevice.label(&"pause")})
 	_picture.pivot_offset = _picture.size * Vector2(0.4, 0.5)
+	_picture.clip_contents = true
 	var drift: Tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
 	drift.tween_property(_picture, "scale", Vector2.ONE * DRIFT_ZOOM, DRIFT_TIME)
 	drift.tween_property(_picture, "position:x", _picture.position.x - 60.0, DRIFT_TIME)
