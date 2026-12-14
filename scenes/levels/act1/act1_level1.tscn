@@ -43,6 +43,7 @@
 [ext_resource type="PackedScene" path="res://scenes/player/kaia.tscn" id="41_kaia"]
 [ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="42_level_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="43_touch_controls"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/act1_ambient.wav" id="44_act1_ambient"]
 
 [sub_resource type="RectangleShape2D" id="Shape_ground"]
 size = Vector2(10300, 200)
@@ -80,6 +81,7 @@ size = Vector2(100, 700)
 [node name="Act1Level1" type="Node2D"]
 script = ExtResource("1_level")
 title_key = "ACT1_LEVEL1_TITLE"
+music = ExtResource("44_act1_ambient")
 
 [node name="RuinsBackground" parent="." instance=ExtResource("2_ruins_background")]
 

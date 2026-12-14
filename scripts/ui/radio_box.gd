@@ -148,6 +148,7 @@ func _open() -> void:
 	get_tree().paused = true
 	visible = true
 	Sfx.play_ui(SOUND_OPEN, -16.0)
+	Music.duck(true)
 	_static_player.volume_db = -80.0
 	_static_player.play()
 	started.emit()
@@ -167,6 +168,7 @@ func _open() -> void:
 func _close() -> void:
 	_line = null
 	Sfx.play_ui(SOUND_CLOSE, -16.0)
+	Music.duck(false)
 	create_tween().tween_property(_static_player, "volume_db", -80.0, SLIDE)
 	var tween: Tween = create_tween().set_parallel()
 	tween.tween_property(_top, "size:y", 0.0, SLIDE)

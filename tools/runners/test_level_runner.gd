@@ -79,6 +79,9 @@ func _test_radio() -> void:
 	Input.action_release(&"move_right")
 	_check(radio.visible and radio.is_playing(), "radio plays when Kaia walks in")
 	_check(get_tree().paused, "game pauses during the radio")
+	var music: Node = get_tree().root.get_node(^"Music")
+	_check(music.call(&"current") == _level.music and _level.music != null, "Act I ambient track is playing")
+	_check(music.get(&"_ducked"), "music ducks under the radio")
 	var hiss: AudioStreamPlayer = radio.get("_static_player")
 	_check(hiss.playing and (hiss.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD, "static loops under the talk")
 	_check(not _level.get_node("TouchControls").visible, "touch controls hide during the radio")
@@ -106,6 +109,9 @@ func _test_radio() -> void:
 	_check(done[0] and presses == 5, "six lines, then the radio closes")
 	_check(not get_tree().paused and not radio.visible, "game resumes afterwards")
 	_check(not hiss.playing, "static stops when the radio closes")
+	_check(not music.get(&"_ducked"), "music comes back after the radio")
+	var music_player: AudioStreamPlayer = music.get(&"_player")
+	var position_before: float = music_player.get_playback_position()
 	_check(_level.get_node("TouchControls").visible == touch_was and is_equal_approx(_level.hud.status.self_modulate.a, 1.0), "HUD comes back, touch controls as they were")
 	# Walking back in does not replay it, and neither does a respawn.
 	_place(Vector2(trigger_x - 300.0, 899.0))
@@ -120,6 +126,7 @@ func _test_radio() -> void:
 	_place(Vector2(trigger_x, 899.0))
 	await _ticks(10)
 	_check(not _level.hud.radio.is_playing(), "does not replay after a respawn")
+	_check(music_player.get_playback_position() > position_before, "music keeps going across a respawn")
 
 
 func _press_advance() -> void:

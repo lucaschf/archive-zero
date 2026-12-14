@@ -40,6 +40,7 @@ func _ready() -> void:
 	drift.tween_property(_picture, "position:x", _picture.position.x - 60.0, DRIFT_TIME)
 	_fader.color.a = 1.0
 	create_tween().tween_property(_fader, "color:a", 0.0, FADE)
+	Music.stop(0.5)
 	if _music:
 		_music.volume_db = -60.0
 		_music.play()
