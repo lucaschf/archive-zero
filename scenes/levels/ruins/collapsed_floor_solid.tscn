@@ -15,3 +15,9 @@ centered = false
 [node name="Shape" type="CollisionShape2D" parent="."]
 position = Vector2(0, 55)
 shape = SubResource("Shape_walk")
+
+[node name="LedgeLeft" type="Marker2D" parent="." groups=["ledge"]]
+position = Vector2(-127, 0)
+
+[node name="LedgeRight" type="Marker2D" parent="." groups=["ledge"]]
+position = Vector2(127, 0)

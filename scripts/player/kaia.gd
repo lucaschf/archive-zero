@@ -1,6 +1,6 @@
 class_name Kaia
 extends CharacterBody2D
-## Player controller: movement, jump, crouch, melee, pistol, hurt and death.
+## Player controller: movement, jump, crouch, melee, pistol, ladders, ledges, hurt and death.
 ## The node origin is Kaia's feet. The sprite uses SpriteFrames built by
 ## tools/build_spriteframes.gd (centered = false, per-animation offset in metadata).
 
@@ -9,7 +9,8 @@ signal health_changed(health: int)
 signal shot_fired(origin: Vector2, direction: float)
 signal died
 
-enum State { IDLE, RUN, JUMP_TAKEOFF, AIR, LAND, CROUCH, CROUCH_WALK, PUNCH, KICK, SHOOT, HURT, DEATH, TAKEDOWN }
+enum State { IDLE, RUN, JUMP_TAKEOFF, AIR, LAND, CROUCH, CROUCH_WALK, PUNCH, KICK, SHOOT, HURT, DEATH, TAKEDOWN,
+	CLIMB, LEDGE_HANG, LEDGE_CLIMB }
 
 const RUN_SPEED: float = 520.0
 const CROUCH_SPEED: float = 220.0
@@ -34,6 +35,17 @@ const SHOT_NOISE_RADIUS: float = 1100.0
 const TAKEDOWN_GAP: float = 70.0
 ## Back/front views: mirroring them would move the mechanical arm to the wrong side.
 const NO_FLIP_ANIMS: Array[StringName] = [&"ladder_climb", &"wall_hold"]
+## Ladders: Area2D nodes in group "ladder" (their "Shape" child gives the climbable box).
+const CLIMB_SPEED: float = 300.0
+const LADDER_JUMP: float = 0.6  # fraction of JUMP_VELOCITY when jumping off a ladder
+## Ledges: Marker2D nodes in group "ledge" on a top corner of solid geometry. Kaia grabs
+## when her hands pass within LEDGE_GRAB of the corner while facing it.
+const LEDGE_GRAB: Vector2 = Vector2(60.0, 50.0)
+const HANG_HEIGHT: float = 294.0  # feet below the hands in ledge_hang (matches the art)
+const HANG_GAP: float = 40.0  # feet this far from the wall while hanging
+const CLIMB_FORWARD: float = 60.0  # where the feet land past the corner after ledge_climb
+const REGRAB_DELAY: float = 0.35
+const LEDGE_MIN_FALL: float = 200.0  # grab only once rising slower than this (px/s)
 ## jump_air frames: rising, apex, falling.
 const AIR_APEX_SPEED: float = 300.0
 
@@ -49,6 +61,9 @@ var ammo: int = 12
 var _coyote: float = 0.0
 var _jump_buffer: float = 0.0
 var _anim_info: Dictionary = {}
+var _ladder: Rect2 = Rect2()
+var _ledge: Vector2 = Vector2.ZERO
+var _regrab: float = 0.0
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var stand_shape: CollisionShape2D = $StandShape
@@ -57,10 +72,10 @@ var _anim_info: Dictionary = {}
 @onready var muzzle_crouch: Marker2D = $MuzzleCrouch
 
 
-
 ## True while crouched (standing still or walking), when the body is shorter.
 func is_crouched() -> bool:
 	return state == State.CROUCH or state == State.CROUCH_WALK
+
 
 func _ready() -> void:
 	health = max_health
@@ -77,13 +92,17 @@ func _physics_process(delta: float) -> void:
 	_coyote = COYOTE_TIME if on_floor else maxf(_coyote - delta, 0.0)
 	_jump_buffer = JUMP_BUFFER if _pressed(&"jump") else maxf(_jump_buffer - delta, 0.0)
 
-	if not on_floor:
+	_regrab = maxf(_regrab - delta, 0.0)
+	var hanging: bool = state in [State.CLIMB, State.LEDGE_HANG, State.LEDGE_CLIMB]
+	if not on_floor and not hanging:
 		velocity.y = minf(velocity.y + GRAVITY * delta, MAX_FALL)
 
 	match state:
 		State.IDLE, State.RUN, State.LAND:
 			_ground_move(dir, RUN_SPEED, delta)
-			if not _try_ground_actions(on_floor):
+			if _try_ladder(on_floor):
+				pass
+			elif not _try_ground_actions(on_floor):
 				if not on_floor:
 					_enter(State.AIR)
 				elif _crouch_held():
@@ -106,8 +125,21 @@ func _physics_process(delta: float) -> void:
 				velocity.y *= JUMP_CUT
 			if state == State.AIR:
 				_update_air_frame()
-			if on_floor and velocity.y >= 0.0 and state == State.AIR:
+			if _try_ladder(false) or _try_ledge():
+				pass
+			elif on_floor and velocity.y >= 0.0 and state == State.AIR:
 				_enter(State.LAND)
+		State.CLIMB:
+			_climb()
+		State.LEDGE_HANG:
+			velocity = Vector2.ZERO
+			if _pressed(&"jump") or _pressed(&"move_up"):
+				_enter(State.LEDGE_CLIMB)
+			elif _pressed(&"crouch") or _pressed(&"move_down"):
+				_regrab = REGRAB_DELAY
+				_enter(State.AIR)
+		State.LEDGE_CLIMB:
+			velocity = Vector2.ZERO
 		State.PUNCH, State.KICK, State.SHOOT, State.TAKEDOWN:
 			_ground_move(0.0, RUN_SPEED, delta)
 		State.HURT:
@@ -116,6 +148,91 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
 
 	move_and_slide()
+
+
+# --- Ladders and ledges -------------------------------------------------------
+
+## Starts climbing when up is held inside a ladder, or down is held standing on its top.
+func _try_ladder(on_floor: bool) -> bool:
+	var up: bool = _held(&"move_up")
+	var down: bool = on_floor and _held(&"move_down")
+	if not (up or down):
+		return false
+	for node: Node in get_tree().get_nodes_in_group(&"ladder"):
+		var rect: Rect2 = _ladder_rect(node as Node2D)
+		var probe: Vector2 = global_position + (Vector2(0.0, -100.0) if up else Vector2(0.0, 20.0))
+		if rect.has_point(probe) and not (up and global_position.y <= rect.position.y + 1.0):
+			_ladder = rect
+			global_position.x = rect.get_center().x
+			velocity = Vector2.ZERO
+			_set_world_collision(false)
+			_enter(State.CLIMB)
+			return true
+	return false
+
+
+func _ladder_rect(area: Node2D) -> Rect2:
+	var shape_node: CollisionShape2D = area.get_node_or_null(^"Shape") as CollisionShape2D
+	if shape_node == null or not shape_node.shape is RectangleShape2D:
+		return Rect2()
+	var size: Vector2 = (shape_node.shape as RectangleShape2D).size
+	return Rect2(shape_node.global_position - size / 2.0, size)
+
+
+func _climb() -> void:
+	var vertical: float = Input.get_axis(&"move_up", &"move_down") if _accepts_input() else 0.0
+	velocity = Vector2(0.0, vertical * CLIMB_SPEED)
+	if vertical != 0.0:
+		if not sprite.is_playing():
+			sprite.play()
+	else:
+		sprite.pause()
+	if _pressed(&"jump"):
+		_set_world_collision(true)
+		velocity.y = JUMP_VELOCITY * LADDER_JUMP
+		_enter(State.AIR)
+	elif vertical < 0.0 and global_position.y <= _ladder.position.y:
+		global_position.y = _ladder.position.y - 1.0  # step onto the floor at the top
+		velocity = Vector2.ZERO
+		_set_world_collision(true)
+		_enter(State.IDLE)
+	elif vertical > 0.0 and global_position.y >= _ladder.end.y:
+		global_position.y = _ladder.end.y - 1.0
+		_set_world_collision(true)
+		_enter(State.IDLE)
+
+
+## Grabs a ledge corner Kaia is facing when her hands pass near it.
+func _try_ledge() -> bool:
+	if _regrab > 0.0 or not _accepts_input() or velocity.y < -LEDGE_MIN_FALL:
+		return false  # only while near the apex or falling, so low ledges are just jumped onto
+	var hands: Vector2 = global_position + Vector2(HANG_GAP * facing, -HANG_HEIGHT)
+	for node: Node in get_tree().get_nodes_in_group(&"ledge"):
+		var corner: Vector2 = (node as Node2D).global_position
+		if signf(corner.x - global_position.x) != float(facing):
+			continue
+		if absf(corner.x - hands.x) <= LEDGE_GRAB.x and absf(corner.y - hands.y) <= LEDGE_GRAB.y:
+			var hang: Vector2 = corner + Vector2(-HANG_GAP * facing, HANG_HEIGHT)
+			if not _body_fits(hang):
+				continue  # ledge too low: hanging would put her feet in the floor
+			_ledge = corner
+			global_position = hang
+			velocity = Vector2.ZERO
+			_enter(State.LEDGE_HANG)
+			return true
+	return false
+
+
+func _finish_ledge_climb() -> void:
+	global_position = _ledge + Vector2(CLIMB_FORWARD * facing, -1.0)
+	velocity = Vector2.ZERO
+	_set_world_collision(true)
+	_enter(State.IDLE)
+
+
+## While climbing, Kaia passes through the world (one-way floors at a ladder's top).
+func _set_world_collision(enabled: bool) -> void:
+	set_collision_mask_value(1, enabled)
 
 
 ## Returns true when an action (jump, attack, shot) started this frame.
@@ -185,6 +302,7 @@ func take_damage(amount: int, from_x: float) -> void:
 		push = -float(facing)
 	_set_facing(-int(push))
 	velocity = Vector2(HURT_KNOCKBACK.x * push, HURT_KNOCKBACK.y)
+	_set_world_collision(true)
 	InputDevice.rumble(0.4, 0.8 if health == 0 else 0.5, 0.25)
 	if health == 0:
 		_enter(State.DEATH)
@@ -271,6 +389,9 @@ func _anim_for(s: State) -> StringName:
 		State.HURT: return &"hurt"
 		State.DEATH: return &"death"
 		State.TAKEDOWN: return &"takedown"
+		State.CLIMB: return &"ladder_climb"
+		State.LEDGE_HANG: return &"ledge_hang"
+		State.LEDGE_CLIMB: return &"ledge_climb"
 	return &"idle"
 
 
@@ -308,14 +429,21 @@ func _on_animation_finished() -> void:
 			_enter(State.IDLE)
 		State.SHOOT:
 			_enter(State.CROUCH if sprite.animation == &"shoot_crouch" else State.IDLE)
+		State.LEDGE_CLIMB:
+			_finish_ledge_climb()
 
 
 func _can_stand() -> bool:
 	# Stand only if the standing shape would not hit a ceiling.
+	return _body_fits(global_position)
+
+
+## True if the standing shape placed with its feet at `feet` touches no world geometry.
+func _body_fits(feet: Vector2) -> bool:
 	var params := PhysicsShapeQueryParameters2D.new()
 	params.shape = stand_shape.shape
-	params.transform = global_transform * stand_shape.transform
-	params.collision_mask = collision_mask
+	params.transform = Transform2D(0.0, feet + stand_shape.position)
+	params.collision_mask = 1
 	params.exclude = [get_rid()]
 	return get_world_2d().direct_space_state.intersect_shape(params, 1).is_empty()
 

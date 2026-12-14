@@ -72,6 +72,9 @@ func _run() -> void:
 	await _tap(&"shoot")
 	_check(_kaia.state != Kaia.State.SHOOT, "no shot without ammo")
 
+	await _test_ladder()
+	await _test_ledge()
+
 	_kaia.take_damage(1, _kaia.global_position.x + 100.0)
 	_check(_kaia.state == Kaia.State.HURT and _kaia.velocity.x < 0.0, "hurt with knockback away from attacker")
 	await _ticks(60)
@@ -84,6 +87,52 @@ func _run() -> void:
 
 	print("TESTS %s (%d failed)" % ["PASSED" if _fails == 0 else "FAILED", _fails])
 	get_tree().quit(1 if _fails else 0)
+
+
+func _test_ladder() -> void:
+	_kaia.global_position = Vector2(2600.0, 899.0)
+	_kaia.velocity = Vector2.ZERO
+	await _ticks(10)
+	Input.action_press(&"move_up")
+	await _ticks(4)
+	_check(_kaia.state == Kaia.State.CLIMB and _kaia.sprite.animation == &"ladder_climb", "grabs the ladder with up")
+	await _ticks(100)
+	Input.action_release(&"move_up")
+	await _ticks(10)
+	_check(_kaia.state == Kaia.State.IDLE and _kaia.is_on_floor() and absf(_kaia.global_position.y - 516.0) < 4.0,
+		"climbs to the top and stands on the platform  [y=%.0f]" % _kaia.global_position.y)
+	Input.action_press(&"move_down")
+	await _ticks(4)
+	_check(_kaia.state == Kaia.State.CLIMB, "climbs back down from the top with down")
+	await _ticks(100)
+	Input.action_release(&"move_down")
+	await _ticks(10)
+	_check(_kaia.is_on_floor() and absf(_kaia.global_position.y - 900.0) < 4.0, "reaches the floor  [y=%.0f]" % _kaia.global_position.y)
+
+
+func _test_ledge() -> void:
+	# OfficeUpper: solid slab with its left corner at x = 7879.5, top y = 380.
+	var corner_x: float = 8350.0 - 470.5
+	_kaia.global_position = Vector2(corner_x - 45.0, 899.0)
+	_kaia.velocity = Vector2.ZERO
+	Input.action_press(&"move_right")
+	await _ticks(2)
+	Input.action_release(&"move_right")
+	_kaia.global_position.x = corner_x - 45.0
+	await _ticks(20)
+	Input.action_press(&"jump")
+	await _ticks(60)
+	Input.action_release(&"jump")
+	_check(_kaia.state == Kaia.State.LEDGE_HANG and _kaia.sprite.animation == &"ledge_hang", "grabs the ledge on the way down")
+	await _ticks(20)
+	_check(_kaia.state == Kaia.State.LEDGE_HANG and absf(_kaia.global_position.y - 674.0) < 2.0, "keeps hanging")
+	await _tap(&"move_up")
+	_check(_kaia.state == Kaia.State.LEDGE_CLIMB, "climbs with up")
+	await _ticks(40)
+	_check(_kaia.state == Kaia.State.IDLE and _kaia.is_on_floor() and absf(_kaia.global_position.y - 380.0) < 4.0,
+		"stands on top of the ledge  [pos=%s]" % _kaia.global_position)
+	_kaia.global_position = Vector2(300.0, 899.0)
+	await _ticks(20)
 
 
 func _check(ok: bool, what: String) -> void:

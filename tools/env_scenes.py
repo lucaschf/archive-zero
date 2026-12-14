@@ -5,7 +5,8 @@ scenes/levels/<env>/<piece>.tscn: a StaticBody2D whose origin sits on the drawn
 walkable surface, centred on the solid span, with a collider matching that span.
 
   <piece>.tscn        one-way collider PLATFORM_THICKNESS px tall (jump up through it)
-  <piece>_solid.tscn  solid collider SOLID_THICKNESS px tall (ledges you can hang from)
+  <piece>_solid.tscn  solid collider SOLID_THICKNESS px tall, with a "ledge" Marker2D at
+                      each end of the top so Kaia can hang from it and climb up
 
 Output is deterministic. Usage: .venv/Scripts/python tools/env_scenes.py
 """
@@ -51,6 +52,11 @@ def scene(tex_path: str, node: str, entry: dict, solid: bool) -> str:
     ]
     if not solid:
         lines.append("one_way_collision = true")
+    else:
+        # Solid pieces can be hung from: one ledge corner at each end of the walkable top.
+        for side, x in (("Left", x0 - cx), ("Right", x1 - cx)):
+            lines += ["", f'[node name="Ledge{side}" type="Marker2D" parent="." groups=["ledge"]]',
+                      f"position = Vector2({x:g}, 0)"]
     return "\n".join(lines) + "\n"
 
 

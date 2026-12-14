@@ -35,6 +35,14 @@
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_walls_2/wall_shop.png" id="6_wall_shop"]
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_walls_2/wall_office.png" id="6_wall_office"]
 
+[ext_resource type="PackedScene" path="res://scenes/levels/ruins/slab_long_solid.tscn" id="9_slab_long_solid"]
+
+[sub_resource type="RectangleShape2D" id="Shape_LadderOffice"]
+size = Vector2(80, 520)
+
+[sub_resource type="RectangleShape2D" id="Shape_LadderCheck"]
+size = Vector2(80, 520)
+
 [sub_resource type="RectangleShape2D" id="Shape_ground"]
 size = Vector2(12400, 200)
 
@@ -286,13 +294,13 @@ position = Vector2(7150, 620)
 [node name="OfficeHanging" parent="." instance=ExtResource("7_hanging_slab")]
 position = Vector2(7600, 470)
 
-[node name="OfficeUpper" parent="." instance=ExtResource("7_slab_long")]
+[node name="OfficeUpper" parent="." instance=ExtResource("9_slab_long_solid")]
 position = Vector2(8350, 380)
 
 [node name="OfficeScaffold" parent="." instance=ExtResource("7_scaffold")]
 position = Vector2(8900, 721)
 
-[node name="CheckSlab" parent="." instance=ExtResource("4_medium")]
+[node name="CheckSlab" parent="." instance=ExtResource("4_medium_solid")]
 position = Vector2(9500, 640)
 
 [node name="CheckCatwalk" parent="." instance=ExtResource("7_catwalk")]
@@ -394,7 +402,7 @@ position = Vector2(12020, 300)
 shape = SubResource("Shape_wall")
 
 [node name="Ladder" type="Area2D" parent="." unique_id=1370638892 groups=["ladder"]]
-position = Vector2(2520, 708)
+position = Vector2(2600, 708)
 collision_layer = 0
 collision_mask = 2
 
@@ -403,6 +411,42 @@ shape = SubResource("RectangleShape2D_asmw1")
 
 [node name="Visual" type="Sprite2D" parent="Ladder"]
 scale = Vector2(1.16, 1.16)
+texture = ExtResource("5_ladder")
+
+[node name="LadderOffice" type="Area2D" parent="." groups=["ladder"]]
+position = Vector2(8700, 640)
+collision_layer = 0
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="LadderOffice"]
+shape = SubResource("Shape_LadderOffice")
+
+[node name="Visual0" type="Sprite2D" parent="LadderOffice"]
+scale = Vector2(1.16, 1.16)
+position = Vector2(0, 67.5)
+texture = ExtResource("5_ladder")
+
+[node name="Visual1" type="Sprite2D" parent="LadderOffice"]
+scale = Vector2(1.16, 1.16)
+position = Vector2(0, -67.5)
+texture = ExtResource("5_ladder")
+
+[node name="LadderCheck" type="Area2D" parent="." groups=["ladder"]]
+position = Vector2(10540, 640)
+collision_layer = 0
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="LadderCheck"]
+shape = SubResource("Shape_LadderCheck")
+
+[node name="Visual0" type="Sprite2D" parent="LadderCheck"]
+scale = Vector2(1.16, 1.16)
+position = Vector2(0, 67.5)
+texture = ExtResource("5_ladder")
+
+[node name="Visual1" type="Sprite2D" parent="LadderCheck"]
+scale = Vector2(1.16, 1.16)
+position = Vector2(0, -67.5)
 texture = ExtResource("5_ladder")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=320834868]
