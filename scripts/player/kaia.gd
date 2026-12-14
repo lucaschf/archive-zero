@@ -378,7 +378,10 @@ func _melee_hit(damage: int) -> void:
 	params.transform = Transform2D(0.0, global_position + Vector2(center.x * facing, center.y))
 	params.collision_mask = 4  # enemies
 	for hit: Dictionary in get_world_2d().direct_space_state.intersect_shape(params, 8):
-		if hit["collider"].has_method(&"take_damage"):
+		# Targets that tell melee from gunfire (the Hauler's core) get their own call.
+		if hit["collider"].has_method(&"take_melee_hit"):
+			hit["collider"].take_melee_hit(damage, global_position.x)
+		elif hit["collider"].has_method(&"take_damage"):
 			hit["collider"].take_damage(damage, global_position.x)
 
 
