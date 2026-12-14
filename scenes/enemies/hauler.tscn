@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/hauler.gd" id="1_hauler"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/characters/hauler/hauler_frames.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(240, 470)
+
+[node name="Hauler" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+floor_snap_length = 16.0
+script = ExtResource("1_hauler")
+sprite_frames = ExtResource("2_frames")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+centered = false
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -235)
+shape = SubResource("RectangleShape2D_body")

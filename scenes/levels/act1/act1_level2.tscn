@@ -83,6 +83,7 @@ size = Vector2(100, 700)
 [node name="Act1Level2" type="Node2D"]
 script = ExtResource("1_level")
 title_key = "ACT1_LEVEL2_TITLE"
+next_scene = "res://scenes/levels/act1/act1_level3.tscn"
 music = ExtResource("61_act1_ambient")
 
 [node name="RuinsBackground" parent="." instance=ExtResource("2_ruins_background")]

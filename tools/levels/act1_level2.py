@@ -106,4 +106,5 @@ lv.checkpoints([(3250, GROUND), (6650, GROUND), (9300, GROUND)])
 lv.exit(12350)
 
 lv.player(250)
-lv.write("scenes/levels/act1/act1_level2.tscn", music="res://assets/audio/music/act1_ambient.wav")
+lv.write("scenes/levels/act1/act1_level2.tscn", music="res://assets/audio/music/act1_ambient.wav",
+         next_scene="res://scenes/levels/act1/act1_level3.tscn")

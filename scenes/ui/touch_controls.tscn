@@ -116,6 +116,13 @@ radius = 78.0
 label_key = "TOUCH_SHOOT"
 icon = ExtResource("4_shoot")
 
+[node name="Roll" type="Node2D" parent="Root/Right"]
+position = Vector2(-600, -80)
+script = ExtResource("2_tb")
+action = &"roll"
+radius = 66.0
+label_key = "TOUCH_ROLL"
+
 [node name="Interact" type="Node2D" parent="Root/Right"]
 position = Vector2(-595, -235)
 script = ExtResource("2_tb")

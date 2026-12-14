@@ -1,0 +1,37 @@
+{
+  "character": "hauler",
+  "sheet": "hauler_walk_sheet.png",
+  "frame_size": [
+    360,
+    526
+  ],
+  "pivot": {
+    "x": 174,
+    "y": 518,
+    "note": "y is the feet baseline"
+  },
+  "src_bottom": [
+    832.22,
+    832.97,
+    832.22,
+    832.22,
+    832.97,
+    832.22
+  ],
+  "status": "ok",
+  "animations": [
+    {
+      "name": "walk",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 8,
+      "loop": true
+    }
+  ]
+}

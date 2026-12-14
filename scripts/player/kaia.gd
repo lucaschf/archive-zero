@@ -10,7 +10,7 @@ signal shot_fired(origin: Vector2, direction: float)
 signal died
 
 enum State { IDLE, RUN, JUMP_TAKEOFF, AIR, LAND, CROUCH, CROUCH_WALK, PUNCH, KICK, SHOOT, HURT, DEATH, TAKEDOWN,
-	CLIMB, LEDGE_HANG, LEDGE_CLIMB, CROUCH_DOWN, STAND_UP }
+	CLIMB, LEDGE_HANG, LEDGE_CLIMB, CROUCH_DOWN, STAND_UP, ROLL }
 
 const RUN_SPEED: float = 520.0
 const CROUCH_SPEED: float = 220.0
@@ -51,6 +51,12 @@ const HANG_GAP: float = 38.0  # feet this far from the wall while hanging
 const CLIMB_FORWARD: float = 60.0  # where the feet land past the corner after ledge_climb
 const REGRAB_DELAY: float = 0.35
 const LEDGE_MIN_FALL: float = 200.0  # grab only once rising slower than this (px/s)
+## Roll: a fast dodge along the ground, low (crouch shape) and invulnerable for most of it.
+const ROLL_SPEED: float = 760.0
+const ROLL_TIME: float = 0.5
+const ROLL_INVULNERABLE: float = 0.4
+const ROLL_COOLDOWN: float = 0.25
+const ROLL_NOISE_RADIUS: float = 300.0
 ## jump_air frames: rising, apex, falling.
 const AIR_APEX_SPEED: float = 300.0
 
@@ -70,6 +76,8 @@ var _anim_info: Dictionary = {}
 var _ladder: Rect2 = Rect2()
 var _ledge: Vector2 = Vector2.ZERO
 var _regrab: float = 0.0
+var _roll_left: float = 0.0
+var _roll_cooldown: float = 0.0
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var stand_shape: CollisionShape2D = $StandShape
@@ -81,6 +89,11 @@ var _regrab: float = 0.0
 ## True while crouched (standing still or walking), when the body is shorter.
 func is_crouched() -> bool:
 	return state in [State.CROUCH, State.CROUCH_WALK, State.CROUCH_DOWN]
+
+
+## True while nothing can hurt her (right after a hit, or in the middle of a roll).
+func is_invulnerable() -> bool:
+	return Time.get_ticks_msec() < _invulnerable_until
 
 
 func _ready() -> void:
@@ -99,6 +112,7 @@ func _physics_process(delta: float) -> void:
 	_jump_buffer = JUMP_BUFFER if _pressed(&"jump") else maxf(_jump_buffer - delta, 0.0)
 
 	_regrab = maxf(_regrab - delta, 0.0)
+	_roll_cooldown = maxf(_roll_cooldown - delta, 0.0)
 	var hanging: bool = state in [State.CLIMB, State.LEDGE_HANG, State.LEDGE_CLIMB]
 	if not on_floor and not hanging:
 		velocity.y = minf(velocity.y + GRAVITY * delta, MAX_FALL)
@@ -118,7 +132,9 @@ func _physics_process(delta: float) -> void:
 					_enter(State.RUN if dir != 0.0 else State.IDLE)
 		State.CROUCH, State.CROUCH_WALK, State.CROUCH_DOWN:
 			_ground_move(dir, CROUCH_SPEED, delta)
-			if _pressed(&"shoot"):
+			if _pressed(&"roll") and on_floor and _try_roll(dir):
+				pass
+			elif _pressed(&"shoot"):
 				_try_shoot()
 			elif not on_floor:
 				_enter(State.AIR)
@@ -163,6 +179,13 @@ func _physics_process(delta: float) -> void:
 				_enter(State.AIR)
 		State.LEDGE_CLIMB:
 			velocity = Vector2.ZERO
+		State.ROLL:
+			_roll_left -= delta
+			velocity.x = ROLL_SPEED * facing * clampf(_roll_left / ROLL_TIME + 0.35, 0.0, 1.0)
+			if not on_floor:
+				_enter(State.AIR)
+			elif _roll_left <= 0.0:
+				_end_roll(dir)
 		State.PUNCH, State.KICK, State.SHOOT, State.TAKEDOWN:
 			_ground_move(0.0, RUN_SPEED, delta)
 		State.HURT:
@@ -273,6 +296,8 @@ func _try_ground_actions(on_floor: bool) -> bool:
 		return true
 	if not on_floor:
 		return false
+	if _pressed(&"roll") and _try_roll(_input_axis()):
+		return true
 	if _pressed(&"interact"):
 		var target: ConcordSoldier = takedown_target()
 		if target:
@@ -287,6 +312,28 @@ func _try_ground_actions(on_floor: bool) -> bool:
 	if _pressed(&"shoot"):
 		return _try_shoot()
 	return false
+
+
+## Rolls the way she is pushing (or facing). Fails during the cooldown.
+func _try_roll(dir: float) -> bool:
+	if _roll_cooldown > 0.0:
+		return false
+	if dir != 0.0:
+		_set_facing(1 if dir > 0.0 else -1)
+	_roll_left = ROLL_TIME
+	_invulnerable_until = maxi(_invulnerable_until, Time.get_ticks_msec() + int(ROLL_INVULNERABLE * 1000.0))
+	Alarm.make_noise(global_position, ROLL_NOISE_RADIUS)
+	_enter(State.ROLL)
+	return true
+
+
+## Ends a roll standing if there is room, crouched under low geometry.
+func _end_roll(dir: float) -> void:
+	_roll_cooldown = ROLL_COOLDOWN
+	if not _can_stand():
+		_enter(State.CROUCH_WALK if dir != 0.0 else State.CROUCH)
+	else:
+		_enter(State.RUN if dir != 0.0 else State.IDLE)
 
 
 func _try_shoot() -> bool:
@@ -378,7 +425,10 @@ func _melee_hit(damage: int) -> void:
 	params.transform = Transform2D(0.0, global_position + Vector2(center.x * facing, center.y))
 	params.collision_mask = 4  # enemies
 	for hit: Dictionary in get_world_2d().direct_space_state.intersect_shape(params, 8):
-		if hit["collider"].has_method(&"take_damage"):
+		# Targets that tell melee from gunfire (the Hauler's core) get their own call.
+		if hit["collider"].has_method(&"take_melee_hit"):
+			hit["collider"].take_melee_hit(damage, global_position.x)
+		elif hit["collider"].has_method(&"take_damage"):
 			hit["collider"].take_damage(damage, global_position.x)
 
 
@@ -413,7 +463,7 @@ func _crouch_down_from(frame: int) -> void:
 func _enter(new_state: State, anim_override: StringName = &"") -> void:
 	var previous: State = state
 	state = new_state
-	var crouched: bool = new_state in [State.CROUCH, State.CROUCH_WALK, State.CROUCH_DOWN] \
+	var crouched: bool = new_state in [State.CROUCH, State.CROUCH_WALK, State.CROUCH_DOWN, State.ROLL] \
 		or (new_state == State.SHOOT and anim_override == &"shoot_crouch")
 	stand_shape.set_deferred(&"disabled", crouched)
 	crouch_shape.set_deferred(&"disabled", not crouched)
@@ -445,6 +495,7 @@ func _anim_for(s: State) -> StringName:
 		State.CLIMB: return &"ladder_climb"
 		State.LEDGE_HANG: return &"ledge_hang"
 		State.LEDGE_CLIMB: return &"ledge_climb"
+		State.ROLL: return &"roll"
 	return &"idle"
 
 
@@ -502,7 +553,14 @@ func _body_fits(feet: Vector2) -> bool:
 	params.transform = Transform2D(0.0, feet + stand_shape.position)
 	params.collision_mask = 1
 	params.exclude = [get_rid()]
-	return get_world_2d().direct_space_state.intersect_shape(params, 1).is_empty()
+	# Shape queries ignore one-way collision, but a one-way platform is never a ceiling:
+	# Kaia stands up through it like she jumps through it.
+	for hit: Dictionary in get_world_2d().direct_space_state.intersect_shape(params, 8):
+		var body := hit.collider as CollisionObject2D
+		if body == null or not body.is_shape_owner_one_way_collision_enabled(
+				body.shape_find_owner(hit.shape)):
+			return false
+	return true
 
 
 func _input_axis() -> float:

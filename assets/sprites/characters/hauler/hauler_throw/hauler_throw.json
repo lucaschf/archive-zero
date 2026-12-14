@@ -1,0 +1,68 @@
+{
+  "name": "hauler_throw",
+  "source": "hauler_throw.jpg",
+  "frame_size": [
+    511,
+    646
+  ],
+  "frame_count": 6,
+  "pivot": {
+    "x": 246,
+    "y": 638,
+    "note": "y is the feet baseline"
+  },
+  "scale_from_source": 0.76087,
+  "fps": 10,
+  "facing": "right",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 511,
+      "h": 646,
+      "src_bottom": 898.59
+    },
+    {
+      "index": 1,
+      "x": 511,
+      "y": 0,
+      "w": 511,
+      "h": 646,
+      "src_bottom": 900.11
+    },
+    {
+      "index": 2,
+      "x": 1022,
+      "y": 0,
+      "w": 511,
+      "h": 646,
+      "src_bottom": 898.59
+    },
+    {
+      "index": 3,
+      "x": 1533,
+      "y": 0,
+      "w": 511,
+      "h": 646,
+      "src_bottom": 898.59
+    },
+    {
+      "index": 4,
+      "x": 2044,
+      "y": 0,
+      "w": 511,
+      "h": 646,
+      "src_bottom": 898.59
+    },
+    {
+      "index": 5,
+      "x": 2555,
+      "y": 0,
+      "w": 511,
+      "h": 646,
+      "src_bottom": 898.59
+    }
+  ],
+  "warnings": []
+}

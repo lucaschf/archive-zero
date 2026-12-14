@@ -1,0 +1,37 @@
+{
+  "character": "hauler",
+  "sheet": "hauler_slam_sheet.png",
+  "frame_size": [
+    386,
+    616
+  ],
+  "pivot": {
+    "x": 178,
+    "y": 608,
+    "note": "y is the feet baseline"
+  },
+  "src_bottom": [
+    854.04,
+    854.04,
+    854.04,
+    855.49,
+    855.49,
+    854.04
+  ],
+  "status": "ok",
+  "animations": [
+    {
+      "name": "slam",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 8,
+      "loop": false
+    }
+  ]
+}

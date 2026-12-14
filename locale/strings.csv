@@ -20,6 +20,7 @@ DLG_KAIA_FIRST_CONTACT_01,"Who is this? Halden was evacuated six years ago.","Qu
 MENU_BACK,Back,Voltar
 HUD_HEALTH,Health,Vida
 TOUCH_JUMP,Jump,Pular
+TOUCH_ROLL,Roll,Rolar
 TOUCH_PUNCH,Punch,Soco
 TOUCH_KICK,Kick,Chute
 TOUCH_SHOOT,Shoot,Atirar
@@ -63,3 +64,19 @@ DLG_KAIA_SCHOOL_BAG_01,"Echo... there's a school bag in here. Packed. Lunch box 
 DLG_ECHO_SCHOOL_BAG_01,"They told the families to be ready at the gates. The buses never came.","Mandaram as famílias esperar nos portões. Os ônibus nunca vieram."
 DLG_KAIA_SCHOOL_BAG_02,"Every report I read said the evacuation was complete.","Todo relatório que eu li dizia que a evacuação foi completa."
 DLG_ECHO_SCHOOL_BAG_02,"Those reports were written before anyone left. Keep moving.","Esses relatórios foram escritos antes de alguém sair. Continue andando."
+ACT1_LEVEL3_TITLE,"Halden, Freight Yard","Halden, Pátio de Cargas"
+BOSS_HAULER,The Hauler,O Carregador
+ACT1_L3_HINT_CRANE,"Its armour stops bullets. {shoot} a crane's winch to drop its container on it.","A blindagem para as balas. {shoot} no guincho de um guindaste para derrubar o contêiner em cima dele."
+ACT1_L3_HINT_CORE,"When its chest opens, hit the core with {punch}.","Quando o peito abrir, acerte o núcleo com {punch}."
+ACT1_L3_HINT_ROLL,"{roll} to roll: you slip under attacks while rolling.","{roll} para rolar: rolando você escapa dos ataques."
+ACT1_L3_HINT_TOWER,"Lure its charge into a crane tower, then roll away.","Atraia a investida dele contra a torre de um guindaste e role para longe."
+DLG_ECHO_YARD_01,"The freight yard is ahead. Concord patrols, and something big moving between the containers.","O pátio de cargas fica logo à frente. Patrulhas da Concordata, e algo grande andando entre os contêineres."
+DLG_KAIA_YARD_01,Something big?,Algo grande?
+DLG_ECHO_YARD_02,Big enough that the soldiers stay out of its way.,Grande o bastante para os soldados saírem do caminho dele.
+DLG_ECHO_HAULER_01,"That's a Hauler. They loaded the evacuation trains. The Concord rewired this one to guard the yard.","Aquilo é um Carregador. Eles carregavam os trens de evacuação. A Concordata religou este para vigiar o pátio."
+DLG_KAIA_HAULER_01,I used to repair these. Bullets won't get through that armour.,Eu consertava essas máquinas. Bala não atravessa aquela blindagem.
+DLG_ECHO_HAULER_02,Then use the cranes. Shoot a winch and the cargo drops on it.,Então use os guindastes. Atire num guincho e a carga cai em cima dele.
+DLG_KAIA_HAULER_02,"And when its chest opens, the core is mine.","E quando o peito abrir, o núcleo é meu."
+DLG_KAIA_HAULER_03,"Evacuation trains... Echo, where did those trains go?","Trens de evacuação... Eco, para onde foram esses trens?"
+DLG_ECHO_HAULER_03,Nowhere. The tracks end at the city wall.,Para lugar nenhum. Os trilhos terminam no muro da cidade.
+DLG_ECHO_HAULER_04,"Go underground. The tunnels lead to the Archive.","Desça para os túneis. Eles levam ao Arquivo."

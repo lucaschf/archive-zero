@@ -1,0 +1,37 @@
+{
+  "character": "hauler",
+  "sheet": "hauler_throw_sheet.png",
+  "frame_size": [
+    511,
+    646
+  ],
+  "pivot": {
+    "x": 246,
+    "y": 638,
+    "note": "y is the feet baseline"
+  },
+  "src_bottom": [
+    898.59,
+    900.11,
+    898.59,
+    898.59,
+    898.59,
+    898.59
+  ],
+  "status": "ok",
+  "animations": [
+    {
+      "name": "throw",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 7,
+      "loop": false
+    }
+  ]
+}

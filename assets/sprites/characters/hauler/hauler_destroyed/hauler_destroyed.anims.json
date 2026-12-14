@@ -1,0 +1,37 @@
+{
+  "character": "hauler",
+  "sheet": "hauler_destroyed_sheet.png",
+  "frame_size": [
+    418,
+    486
+  ],
+  "pivot": {
+    "x": 222,
+    "y": 478,
+    "note": "y is the feet baseline"
+  },
+  "src_bottom": [
+    823.84,
+    823.07,
+    823.07,
+    834.54,
+    838.36,
+    835.3
+  ],
+  "status": "ok",
+  "animations": [
+    {
+      "name": "destroyed",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 6,
+      "loop": false
+    }
+  ]
+}

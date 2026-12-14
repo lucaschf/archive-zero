@@ -80,6 +80,9 @@ func _run() -> void:
 	await _tap(&"shoot")
 	_check(_kaia.state != Kaia.State.SHOOT, "no shot without ammo")
 
+	await _test_roll()
+	await _test_stand_under_one_way()
+
 	await _test_ladder()
 	await _test_ledge()
 
@@ -95,6 +98,55 @@ func _run() -> void:
 
 	print("TESTS %s (%d failed)" % ["PASSED" if _fails == 0 else "FAILED", _fails])
 	get_tree().quit(1 if _fails else 0)
+
+
+func _test_roll() -> void:
+	await _ticks(30)
+	var x0: float = _kaia.global_position.x
+	var health: int = _kaia.health
+	Input.action_press(&"move_right")
+	await _tap(&"roll")
+	Input.action_release(&"move_right")
+	_check(_kaia.state == Kaia.State.ROLL and _kaia.sprite.animation == &"roll" and _kaia.facing == 1,
+		"rolls the way she pushes")
+	_check(not _kaia.crouch_shape.disabled and _kaia.stand_shape.disabled, "rolls low (crouch shape)")
+	_kaia.take_damage(1, _kaia.global_position.x + 50.0)
+	_check(_kaia.health == health and _kaia.state == Kaia.State.ROLL, "cannot be hurt mid-roll")
+	await _ticks(40)
+	_check(_kaia.state != Kaia.State.ROLL and _kaia.global_position.x > x0 + 200.0,
+		"roll covers ground and ends (%.0f px)" % (_kaia.global_position.x - x0))
+	await _tap(&"roll")
+	_check(_kaia.state != Kaia.State.ROLL, "no roll during the cooldown")
+	await _ticks(int(Kaia.ROLL_COOLDOWN * 60.0) + 2)
+	await _tap(&"roll")
+	_check(_kaia.state == Kaia.State.ROLL, "rolls again after the cooldown")
+	await _ticks(45)
+	_check(_kaia.state in [Kaia.State.IDLE, Kaia.State.CROUCH, Kaia.State.STAND_UP], "comes out of the roll")
+	# Back where she started, standing, for the next tests.
+	_kaia.global_position = Vector2(x0, 899.0)
+	_kaia.velocity = Vector2.ZERO
+	await _ticks(40)
+
+
+## A one-way platform just above her head is not a ceiling: she must still stand up under it.
+func _test_stand_under_one_way() -> void:
+	var feet: Vector2 = _kaia.global_position
+	var shelf := StaticBody2D.new()
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(400.0, 24.0)
+	shape.shape = rect
+	shape.one_way_collision = true
+	shelf.add_child(shape)
+	shelf.position = feet + Vector2(0.0, -200.0)
+	_kaia.get_parent().add_child(shelf)
+	Input.action_press(&"crouch")
+	await _ticks(30)
+	Input.action_release(&"crouch")
+	await _ticks(30)
+	_check(_kaia.state == Kaia.State.IDLE, "stands up under a one-way platform")
+	shelf.queue_free()
+	await _ticks(5)
 
 
 func _test_ladder() -> void:

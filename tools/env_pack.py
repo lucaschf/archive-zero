@@ -16,7 +16,9 @@ Tile sheets
 Parallax layers
   Wide images. "opaque" layers (sky) are kept whole; the others are keyed, cropped to
   their content from the top and keep the bottom edge as the baseline. Every layer is
-  made horizontally seamless the same way and scaled by `scale`.
+  made horizontally seamless the same way and scaled by `scale`. Optional "crop_x": [x0, x1]
+  (source px) cuts the layer where both ends match, and "wrap" sets the cross-fade width
+  (fraction of the width, default 0.12): a wide fade over different silhouettes ghosts.
 
 Writes <output_dir>/<name>.png plus <name>_preview.png (checkerboard, tiled twice side by
 side so seams are visible) and <output_dir>/environment.json with sizes for Godot.
@@ -233,7 +235,11 @@ def pack_layer(src: Path, spec: dict, out: Path, warnings: list[str]) -> dict:
         # Bottom rows must be solid so the layer has a clean baseline.
         if (img[-1, :, 3] > 128).mean() < 0.9:
             warnings.append(f"{spec['name']}: bottom edge is not solid ({(img[-1, :, 3] > 128).mean():.0%})")
-    img = wrap_x(img, 0.12)
+    if "crop_x" in spec:
+        # Cut where both ends look alike, so a short cross-fade is enough.
+        x0, x1 = spec["crop_x"]
+        img = img[:, x0:x1]
+    img = wrap_x(img, float(spec.get("wrap", 0.12)))
     s = float(spec.get("scale", 1.0))
     img = cv2.resize(img, (round(img.shape[1] * s), round(img.shape[0] * s)), interpolation=cv2.INTER_AREA)
     cv2.imwrite(str(out / f"{spec['name']}.png"), img)

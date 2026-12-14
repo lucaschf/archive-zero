@@ -150,6 +150,16 @@
       "scroll": 0.15,
       "seam_x": 0.2
     },
+    "ruins_far_debris": {
+      "type": "layer",
+      "file": "ruins_far_debris.png",
+      "size": [
+        1679,
+        400
+      ],
+      "scroll": 0.3,
+      "seam_x": 5.5
+    },
     "ruins_platforms": {
       "type": "sprites",
       "scale": 0.6,
@@ -655,6 +665,59 @@
           "size": [
             438,
             522
+          ]
+        }
+      }
+    },
+    "ruins_freight_yard": {
+      "type": "sprites",
+      "scale": 0.55,
+      "sprites": {
+        "crane_tower": {
+          "file": "ruins_freight_yard/crane_tower.png",
+          "size": [
+            1146,
+            1126
+          ]
+        },
+        "winch": {
+          "file": "ruins_freight_yard/winch.png",
+          "size": [
+            171,
+            111
+          ]
+        },
+        "container_hanging": {
+          "file": "ruins_freight_yard/container_hanging.png",
+          "size": [
+            421,
+            308
+          ]
+        },
+        "container_wreck": {
+          "file": "ruins_freight_yard/container_wreck.png",
+          "size": [
+            400,
+            200
+          ]
+        },
+        "container_stack": {
+          "file": "ruins_freight_yard/container_stack.png",
+          "size": [
+            403,
+            356
+          ],
+          "walk_top": 3,
+          "walk_span": [
+            0,
+            403
+          ]
+        },
+        "arena_gate": {
+          "file": "ruins_freight_yard/arena_gate.png",
+          "size": [
+            602,
+            418
           ]
         }
       }

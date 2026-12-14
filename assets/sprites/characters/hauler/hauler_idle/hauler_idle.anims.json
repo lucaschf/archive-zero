@@ -1,0 +1,33 @@
+{
+  "character": "hauler",
+  "sheet": "hauler_idle_sheet.png",
+  "frame_size": [
+    291,
+    536
+  ],
+  "pivot": {
+    "x": 153,
+    "y": 528,
+    "note": "y is the feet baseline"
+  },
+  "src_bottom": [
+    589.39,
+    589.39,
+    589.39,
+    589.39
+  ],
+  "status": "ok",
+  "animations": [
+    {
+      "name": "idle",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 5,
+      "loop": true
+    }
+  ]
+}

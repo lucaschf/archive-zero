@@ -1,9 +1,9 @@
 extends Node
-## Act I levels 1 and 2 test. Started by tools/test_level.gd.
+## Act I levels 1 and 2 test (level 3 and the boss: test_boss_runner.gd). Started by tools/test_level.gd.
 
 const LEVEL: String = "res://scenes/levels/act1/act1_level1.tscn"
 const LEVEL2: String = "res://scenes/levels/act1/act1_level2.tscn"
-const MAIN_MENU: String = "res://scenes/ui/main_menu.tscn"
+const LEVEL3: String = "res://scenes/levels/act1/act1_level3.tscn"
 
 var _level: Level
 var _kaia: Kaia
@@ -414,8 +414,8 @@ func _test_level2_exit() -> void:
 	_check(_level.hud.banner.visible, "end banner shown")
 	await get_tree().create_timer(Level.EXIT_DELAY + 0.3).timeout
 	await _ticks(5)
-	_check(get_tree().current_scene != null and get_tree().current_scene.scene_file_path == MAIN_MENU,
-		"returns to the main menu (end of the playable part)")
+	_check(get_tree().current_scene != null and get_tree().current_scene.scene_file_path == LEVEL3,
+		"goes on to level 3")
 
 
 # --- helpers ------------------------------------------------------------------------
