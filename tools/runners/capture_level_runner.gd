@@ -1,11 +1,23 @@
 extends Node
-## Started by tools/capture_level.gd. Walks the camera along Act I levels 1 and 2 and writes
+## Started by tools/capture_level.gd. Walks the camera along Act I levels 1, 2 and 3 and writes
 ## captures/act1_level<N>_NN_<spot>.png, with the HUD and hints as the player sees them,
-## then captures/act1_level1_radio_<speaker>.png with Echo's first contact on the radio.
+## then captures/act1_level1_radio_<speaker>.png with Echo's first contact on the radio and
+## captures/act1_level3_boss_<moment>.png along the Hauler fight.
 ## Soldiers are frozen where they stand so every shot is reproducible.
+## `-- 3` (after the script arguments) captures level 3 only.
 
 const LEVEL: String = "res://scenes/levels/act1/act1_level1.tscn"
 const LEVEL2: String = "res://scenes/levels/act1/act1_level2.tscn"
+const LEVEL3: String = "res://scenes/levels/act1/act1_level3.tscn"
+const SPOTS3: Array = [
+	["start", Vector2(300, 899)],
+	["street_scaffold", Vector2(1500, 899)],
+	["street_girder", Vector2(2050, 509)],
+	["yard_stacks", Vector2(3900, 549)],
+	["yard_catwalk", Vector2(4550, 459)],
+	["yard_end", Vector2(5900, 899)],
+	["arena_gate", Vector2(6400, 899)],
+]
 const OUT_DIR: String = "res://captures"
 const SPOTS2: Array = [
 	["start", Vector2(300, 899)],
@@ -53,6 +65,10 @@ func _run() -> void:
 		get_tree().quit(2)
 		return
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR))
+	if "3" in OS.get_cmdline_user_args():
+		await _capture_level3()
+		get_tree().quit(0)
+		return
 	# Opening illustration with its first caption fully typed.
 	var intro: IllustrationScene = (load("res://scenes/ui/intro.tscn") as PackedScene).instantiate()
 	get_tree().root.add_child(intro)
@@ -119,7 +135,84 @@ func _run() -> void:
 		var path2: String = "%s/act1_level2_%02d_%s.png" % [OUT_DIR, i + 1, SPOTS2[i][0]]
 		get_viewport().get_texture().get_image().save_png(ProjectSettings.globalize_path(path2))
 		print("saved ", path2)
+	level2.free()
+	await _capture_level3()
 	get_tree().quit(0)
+
+
+func _capture_level3() -> void:
+	Level.clear_progress()
+	var level: Level = (load(LEVEL3) as PackedScene).instantiate()
+	get_tree().root.add_child(level)
+	get_tree().current_scene = level
+	for trigger: Node in get_tree().get_nodes_in_group(&"radio_trigger"):
+		(trigger as Area2D).monitoring = false
+	await _frames(5)
+	level.get_node("Enemies").process_mode = Node.PROCESS_MODE_DISABLED
+	var kaia: Kaia = level.kaia
+	kaia.max_health = 99
+	kaia.health = 99
+	var camera: Camera2D = kaia.get_node("Camera")
+	for i: int in SPOTS3.size():
+		await _place(kaia, camera, SPOTS3[i][1])
+		_save("act1_level3_%02d_%s" % [i + 1, SPOTS3[i][0]])
+	# The fight: walk in, skip the radio, then stage each moment with the Hauler held still.
+	var hauler: Hauler = get_tree().get_first_node_in_group(&"boss") as Hauler
+	var arena: BossArena = level.get_node("Flow/Arena") as BossArena
+	await _place(kaia, camera, Vector2(arena.global_position.x + 30.0, 899.0))
+	await _frames(10)
+	while level.hud.radio.is_playing():
+		level.hud.radio.advance()
+		await _frames(2)
+	await get_tree().create_timer(1.6).timeout
+	_save("act1_level3_boss_01_start")
+	hauler.set_physics_process(false)
+	hauler.global_position = Vector2(8125.0, 900.0)
+	hauler.facing = -1
+	hauler._enter(Hauler.State.CHARGE)
+	hauler._apply_offset()
+	kaia.global_position = Vector2(7215.0, 899.0)
+	kaia.call(&"_set_facing", 1)
+	await _frames(20)
+	_save("act1_level3_boss_02_charge")
+	var crane: Crane = null
+	for node: Node in get_tree().get_nodes_in_group(&"crane"):
+		if crane == null or absf((node as Crane).drop_x() - 8125.0) < absf(crane.drop_x() - 8125.0):
+			crane = node as Crane
+	hauler._enter(Hauler.State.IDLE, 999.0)
+	hauler.set_physics_process(true)
+	crane.release()
+	await _frames(9)
+	_save("act1_level3_boss_03_container_falling")
+	await get_tree().create_timer(0.5).timeout
+	hauler.set_physics_process(false)
+	kaia.global_position = Vector2(hauler.global_position.x - 260.0, 899.0)
+	await _frames(15)
+	_save("act1_level3_boss_04_core_exposed")
+	hauler._enter(Hauler.State.SLAM, 9.0)
+	await get_tree().create_timer(0.45).timeout
+	_save("act1_level3_boss_05_slam")
+	hauler._enter(Hauler.State.DEAD)
+	await get_tree().create_timer(1.5).timeout
+	_save("act1_level3_boss_06_destroyed")
+	level.free()
+
+
+func _place(kaia: Kaia, camera: Camera2D, at: Vector2) -> void:
+	kaia.global_position = at
+	kaia.velocity = Vector2.ZERO
+	kaia.call(&"_enter", Kaia.State.IDLE)
+	kaia.reset_physics_interpolation()
+	for f: int in 3:
+		await get_tree().physics_frame
+	camera.reset_smoothing()
+	await _frames(25)
+
+
+func _save(name: String) -> void:
+	var path: String = "%s/%s.png" % [OUT_DIR, name]
+	get_viewport().get_texture().get_image().save_png(ProjectSettings.globalize_path(path))
+	print("saved ", path)
 
 
 func _frames(n: int) -> void:

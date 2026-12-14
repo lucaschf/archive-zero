@@ -54,7 +54,7 @@ Later batches, one per act: drones, tunnel tiles and Swarm (II); elite soldier, 
 The Hauler's armour ignores every attack. The fight combines the arena and Kaia's two weapons:
 
 1. **Hauler attacks.** Charges across the arena, throws debris, slams the ground with its arm.
-2. **Kaia uses the arena.** Cargo containers hang from cranes over the arena. One pistol shot on a crane hook drops the container. If it lands on the Hauler, it is stunned for about 3 s and its armour cracks open, exposing the core.
+2. **Kaia uses the arena.** Cargo containers hang from crane jibs over the arena. Kaia's pistol only fires straight ahead, so each crane has a winch box low on its tower: one shot on it drops the container. If it lands on the Hauler, it is stunned for about 3 s and its armour cracks open, exposing the core.
 3. **Punch window.** While stunned, a mechanical-arm hit on the exposed core is the only damage that counts.
 
 Three phases, one per broken core, each more aggressive:
