@@ -31,7 +31,7 @@
           ]
         },
         {
-          "source": "kaia_run_v2.png",
+          "source": "kaia_run_v3.png",
           "expected": 8,
           "status": "ok",
           "animations": [
@@ -53,25 +53,25 @@
                 0,
                 -12,
                 0,
-                -18,
+                -16,
                 0,
-                -10,
+                -13,
                 0,
                 -18
               ],
               "x_adjust": [
-                -5,
-                2,
-                -1,
+                -3,
+                -3,
                 1,
-                -1,
-                0,
                 3,
-                2
+                1,
+                0,
+                -2,
+                3
               ]
             }
           ],
-          "notes": "ChatGPT redo: strong arm swing, forward lean, contact/down/passing/up; y_adjust/x_adjust smooth the head bob and torso sway (feet-pinned packing made the head jump ~20 px every frame)",
+          "notes": "ChatGPT redo v3: mechanical left arm stays on the far side, both arms alternate (v2 kept the metal arm in front); y_adjust/x_adjust smooth the head bob and torso sway",
           "head_ratio": 4.2
         },
         {
