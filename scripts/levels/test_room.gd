@@ -1,6 +1,5 @@
 extends Node2D
 ## Test room: placeholder geometry to try Kaia's moves and the Concord soldier AI.
-## Ladder and ledge are markers only.
 
 const BULLET_SCRIPT: Script = preload("res://scripts/player/bullet.gd")
 const MAIN_MENU: String = "res://scenes/ui/main_menu.tscn"

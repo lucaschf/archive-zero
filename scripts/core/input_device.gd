@@ -29,6 +29,8 @@ const NINTENDO_NAMES: Dictionary = {
 const STICK_THRESHOLD: float = 0.5
 
 var using_gamepad: bool = false
+## True when the last input came from a touchscreen (on-screen buttons).
+var using_touch: bool = false
 var family: Family = Family.XBOX
 var _device: int = 0
 
@@ -48,8 +50,20 @@ func _input(event: InputEvent) -> void:
 		if absf((event as InputEventJoypadMotion).axis_value) < STICK_THRESHOLD:
 			return
 		pad = true
+	elif event is InputEventScreenTouch:
+		if not using_touch or using_gamepad:
+			using_touch = true
+			using_gamepad = false
+			device_changed.emit(false)
+		return
 	elif event is InputEventKey or event is InputEventMouseButton:
+		if event.device == InputEvent.DEVICE_ID_EMULATION:
+			return  # mouse events synthesized from touches
 		pad = false
+		if using_touch:
+			using_touch = false
+			if not using_gamepad:
+				device_changed.emit(false)
 	else:
 		return
 	if pad:
@@ -73,6 +87,10 @@ static func family_of(device: int) -> Family:
 
 ## Label of the first binding of `action` for the device in use ("E", "X", "□"...).
 func label(action: StringName) -> String:
+	if using_touch:
+		var key: String = "TOUCH_" + String(action).to_upper()
+		if TranslationServer.translate(key) != key:
+			return tr(key)
 	var events: Array[InputEvent] = InputMap.action_get_events(action)
 	if using_gamepad:
 		for ev: InputEvent in events:
@@ -88,7 +106,7 @@ func label(action: StringName) -> String:
 		var key: InputEventKey = ev as InputEventKey
 		if key:
 			var code: Key = KEY_NONE
-			if DisplayServer.get_name() != "headless":
+			if DisplayServer.get_name() != "headless" and not OS.has_feature("web"):  # unsupported there
 				code = DisplayServer.keyboard_get_keycode_from_physical(key.physical_keycode)
 			return OS.get_keycode_string(code if code != KEY_NONE else key.physical_keycode)
 	return "?"

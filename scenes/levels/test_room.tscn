@@ -1,6 +1,7 @@
 [gd_scene format=4]
 
 [ext_resource type="Script" path="res://scripts/levels/test_room.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="10_touch"]
 [ext_resource type="PackedScene" path="res://scenes/levels/ruins_background.tscn" id="1_anjkr"]
 [ext_resource type="PackedScene" path="res://scenes/player/kaia.tscn" id="2_kaia"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/concord_soldier.tscn" id="3_soldier"]
@@ -542,3 +543,5 @@ horizontal_alignment = 1
 
 [node name="LedgeGrab" type="Marker2D" parent="." unique_id=307405100 groups=["ledge"]]
 position = Vector2(3328, 644)
+
+[node name="TouchControls" parent="." instance=ExtResource("10_touch")]

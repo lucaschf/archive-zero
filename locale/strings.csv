@@ -19,3 +19,9 @@ DLG_ECHO_FIRST_CONTACT_01,"If you can hear this... there are still people in Hal
 DLG_KAIA_FIRST_CONTACT_01,"Who is this? Halden was evacuated six years ago.","Quem está falando? Halden foi evacuada há seis anos."
 MENU_BACK,Back,Voltar
 HUD_HEALTH,Health,Vida
+TOUCH_JUMP,Jump,Pular
+TOUCH_PUNCH,Punch,Soco
+TOUCH_KICK,Kick,Chute
+TOUCH_SHOOT,Shoot,Atirar
+TOUCH_INTERACT,Use,Usar
+TOUCH_PAUSE,II,II
