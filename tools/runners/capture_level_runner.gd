@@ -33,6 +33,13 @@ func _run() -> void:
 		get_tree().quit(2)
 		return
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR))
+	# Opening illustration with its first caption fully typed.
+	var intro: IllustrationScene = (load("res://scenes/ui/intro.tscn") as PackedScene).instantiate()
+	get_tree().root.add_child(intro)
+	await get_tree().create_timer(3.0).timeout
+	get_viewport().get_texture().get_image().save_png(ProjectSettings.globalize_path(OUT_DIR + "/intro_01.png"))
+	print("saved intro_01.png")
+	intro.free()
 	Level.clear_progress()
 	var level: Level = (load(LEVEL) as PackedScene).instantiate()
 	get_tree().root.add_child(level)

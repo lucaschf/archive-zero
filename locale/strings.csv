@@ -43,3 +43,10 @@ DLG_ECHO_FIRST_CONTACT_03,"Then keep heading east. Call me Echo. And stay out of
 DLG_KAIA_FIRST_CONTACT_03,"A voice in the static, giving orders. Great.","Uma voz na estática dando ordens. Ótimo."
 PROMPT_CONTINUE,{key} Continue ▶,{key} Continuar ▶
 PROMPT_CONTINUE_TOUCH,Tap to continue ▶,Toque para continuar ▶
+PROMPT_SKIP,{key} Skip,{key} Pular
+INTRO_CAPTION_01,"Six years ago, the city of Halden fell in the Collapse.","Há seis anos, a cidade de Halden caiu no Colapso."
+INTRO_CAPTION_02,"The Concord called it an accident: a chain failure in the factories. Everyone, they said, was evacuated in time.","A Concordata chamou de acidente: uma falha em cadeia nas fábricas. Todos, disseram, foram evacuados a tempo."
+INTRO_CAPTION_03,"Then they sealed the city. Halden became a forbidden zone, and the Iron Belt learned not to ask.","Depois lacraram a cidade. Halden virou zona proibida, e a Faixa de Ferro aprendeu a não perguntar."
+INTRO_CAPTION_04,"Kaia Voss was there. A Concord engineer who lost her arm in the Collapse, and every memory of the weeks before it.","Kaia Voss estava lá. Uma engenheira da Concordata que perdeu o braço no Colapso, e toda lembrança das semanas antes dele."
+INTRO_CAPTION_05,"Now she repairs cargo mechs on the edge of the Iron Belt. Until, one night, an old radio caught a voice from inside Halden.","Hoje ela conserta mechs de carga na beira da Faixa de Ferro. Até que, numa noite, um rádio velho captou uma voz vinda de dentro de Halden."
+INTRO_CAPTION_06,"Someone is still alive in there. And they know what really happened.","Ainda tem alguém vivo lá dentro. E essa pessoa sabe o que realmente aconteceu."

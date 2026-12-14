@@ -15,6 +15,7 @@ func _ready() -> void:
 
 func _run() -> void:
 	await _test_start()
+	await _test_intro()
 	await _test_radio()
 	await _test_ledge_climb()
 	await _test_ladder()
@@ -35,6 +36,32 @@ func _test_start() -> void:
 	_check(not Alarm.active, "no alarm at the start")
 
 
+func _test_intro() -> void:
+	print("opening illustration before Act I")
+	var tree: SceneTree = get_tree()
+	var intro: IllustrationScene = (load("res://scenes/ui/intro.tscn") as PackedScene).instantiate()
+	tree.root.add_child(intro)
+	tree.current_scene = intro
+	await _ticks(5)
+	var caption: Label = intro.get_node("%Caption")
+	_check(intro.get_node("%Picture").texture != null, "illustration is loaded")
+	_check(caption.text == tr("INTRO_CAPTION_01"), "starts on the first caption")
+	await tree.create_timer(4.0).timeout
+	_check(caption.text == tr("INTRO_CAPTION_01"), "a caption waits for the player")
+	await _press_advance()
+	_check(caption.text == tr("INTRO_CAPTION_02"), "a press goes to the next caption")
+	var skip := InputEventAction.new()
+	skip.action = &"pause"
+	skip.pressed = true
+	Input.parse_input_event(skip)
+	await _ticks(2)
+	skip = InputEventAction.new()
+	skip.action = &"pause"
+	Input.parse_input_event(skip)
+	await tree.create_timer(IllustrationScene.FADE + 0.5).timeout
+	_check(tree.current_scene != null and tree.current_scene.scene_file_path == LEVEL, "skip goes on to Act I level 1")
+
+
 func _test_radio() -> void:
 	print("Echo's first contact on the radio")
 	Level.clear_progress()
@@ -43,6 +70,7 @@ func _test_radio() -> void:
 	var radio: RadioBox = _level.hud.radio
 	_check(not radio.visible, "radio silent at the start")
 	var trigger_x: float = (_level.get_node("Flow/RadioFirstContact") as Node2D).global_position.x
+	var touch_was: bool = (_level.get_node("TouchControls") as CanvasLayer).visible
 	_place(Vector2(trigger_x - 120.0, 899.0))
 	Input.action_press(&"move_right")
 	await _ticks(30)
@@ -73,7 +101,7 @@ func _test_radio() -> void:
 	await get_tree().create_timer(1.0).timeout
 	_check(done[0] and presses == 5, "six lines, then the radio closes")
 	_check(not get_tree().paused and not radio.visible, "game resumes afterwards")
-	_check(_level.get_node("TouchControls").visible and is_equal_approx(_level.hud.status.self_modulate.a, 1.0), "HUD comes back")
+	_check(_level.get_node("TouchControls").visible == touch_was and is_equal_approx(_level.hud.status.self_modulate.a, 1.0), "HUD comes back, touch controls as they were")
 	# Walking back in does not replay it, and neither does a respawn.
 	_place(Vector2(trigger_x - 300.0, 899.0))
 	await _ticks(5)
@@ -197,8 +225,11 @@ func _test_exit() -> void:
 
 func _load_level() -> void:
 	var tree: SceneTree = get_tree()
-	if tree.current_scene and tree.current_scene != self:
-		tree.current_scene.queue_free()
+	# Free every level left in the tree, not only current_scene: the intro test hands over
+	# to a level through change_scene_to_file.
+	for node: Node in tree.root.get_children():
+		if node is Level or node is IllustrationScene:
+			node.queue_free()
 	await _ticks(1)
 	var level: Node = (load(LEVEL) as PackedScene).instantiate()
 	tree.root.add_child(level)

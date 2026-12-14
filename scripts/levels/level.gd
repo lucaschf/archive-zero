@@ -103,8 +103,10 @@ func _on_radio_triggered(trigger: RadioTrigger) -> void:
 	_radio_played[id] = true
 	var touch: CanvasLayer = get_node_or_null(^"TouchControls") as CanvasLayer
 	if touch and not hud.radio.is_playing():
+		# Restore whatever the controls showed before: they stay hidden on desktop.
+		var was_visible: bool = touch.visible
 		touch.hide()
-		hud.radio.finished.connect(touch.show, CONNECT_ONE_SHOT)
+		hud.radio.finished.connect(func() -> void: touch.visible = was_visible, CONNECT_ONE_SHOT)
 	hud.radio.play(trigger.conversation)
 
 
