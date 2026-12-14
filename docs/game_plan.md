@@ -64,3 +64,12 @@ Three phases, one per broken core, each more aggressive:
 - **Phase 3:** calls two soldier reinforcements (alarm system); fewer containers left, ammo must be spent carefully.
 
 Ammo crates in the arena respawn so the player never soft-locks without bullets. The exposed core needs its own art (chest open, glowing).
+
+### Kaia's defence
+
+The Hauler is taller than Kaia's jump and faster than her run, so the arena and her moves give her ways out:
+
+- **Roll.** A new move for the whole game (Shift / left trigger / touch button): a quick ground roll with a short invulnerable window. Rolling through a charge or a slam is the main way to dodge on the floor.
+- **Dodgeable charge.** A long, readable wind-up (the Hauler flashes red, eyes first) and the charge stops at the spot Kaia stood when it started, instead of running far past her. A charge hit costs 1 health, not 2.
+- **Charge into a crane.** If a charge runs into a crane tower, the Hauler crashes: it is stunned (core exposed) and the shock drops that crane's container. Luring it into a tower and rolling or climbing away is the second way to open the core. It never starts a charge with a tower already between it and Kaia, so she has to stand near the tower as bait.
+- **High ground.** Each side of the arena has a low step and a high catwalk above the Hauler's reach, climbed with jumps and ledge grabs. Up there the charge and the slam cannot reach her, but the winches can only be shot from the floor, and the Hauler throws debris at her when she stays high.

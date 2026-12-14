@@ -34,6 +34,9 @@ const SOUND_CRASH: AudioStream = preload("res://assets/audio/sfx/container_crash
 ## Hook ring relative to the Container sprite's centre: the cable ends there.
 @export var hook_offset_y: float = -150.0
 @export var body_height: float = 190.0
+## The tower's lattice legs, x from the node origin (facing right): a charging Hauler crashes there.
+@export var tower_left: float = -120.0
+@export var tower_right: float = 125.0
 
 var _phase: Phase = Phase.HANGING
 var _speed: float = 0.0
@@ -75,6 +78,21 @@ func is_loaded() -> bool:
 func body_rect() -> Rect2:
 	var center: Vector2 = container.global_position + Vector2(0.0, body_offset_y)
 	return Rect2(center - Vector2(half_width, body_height * 0.5), Vector2(half_width * 2.0, body_height))
+
+
+## World box of the tower legs, from the floor up to the jib.
+func tower_rect() -> Rect2:
+	var left: float = -tower_right if flipped else tower_left
+	var right: float = -tower_left if flipped else tower_right
+	return Rect2(global_position.x + left, global_position.y - 1300.0, right - left, 1300.0)
+
+
+## Shakes the whole crane after a hit on its tower.
+func shake() -> void:
+	var tween := create_tween()
+	for i: int in 4:
+		tween.tween_property(tower, ^"rotation", 0.012 * (1.0 if i % 2 == 0 else -1.0), 0.06)
+	tween.tween_property(tower, ^"rotation", 0.0, 0.06)
 
 
 ## World x the container falls along.

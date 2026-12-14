@@ -22,9 +22,16 @@ const CORES: int = 3
 const GRAVITY: float = 3000.0
 const WALK_SPEED: float = 170.0
 const CHARGE_SPEED: Array[float] = [820.0, 900.0, 980.0]
-const CHARGE_WINDUP: Array[float] = [0.9, 0.7, 0.6]
+const CHARGE_WINDUP: Array[float] = [1.25, 1.05, 0.9]
 ## A charge runs this far past where Kaia stood, unless a wall stops it first.
-const CHARGE_OVERRUN: float = 320.0
+const CHARGE_OVERRUN: float = 60.0
+## A crane tower this close behind Kaia when the charge starts is where the charge ends.
+const TOWER_BAIT: float = 260.0
+const TOWER_CRASH_STUN: float = 2.6
+## Kaia this far above its feet is out of reach of charges and slams: it throws instead.
+const HIGH_GROUND: float = 220.0
+## Wind-up warning: the Hauler pulses red, faster as the charge comes.
+const WINDUP_COLOR: Color = Color(1.9, 0.55, 0.45)
 const RECOVER_TIME: Array[float] = [1.3, 1.0, 0.8]
 const THINK_TIME: Array[float] = [1.1, 0.8, 0.6]
 ## Slam: when Kaia is this close in front; the shockwave hits along the ground.
@@ -39,7 +46,7 @@ const THROW_MIN_DISTANCE: float = 520.0
 const DEBRIS_DAMAGE: int = 1
 const DEBRIS_FLIGHT_TIME: float = 0.9
 const CONTACT_DAMAGE: int = 1
-const CHARGE_DAMAGE: int = 2
+const CHARGE_DAMAGE: int = 1
 const STUN_TIME: float = 3.2
 const CORE_HIT_TIME: float = 1.0
 const BODY_HALF_WIDTH: float = 130.0
@@ -153,7 +160,7 @@ func _physics_process(delta: float) -> void:
 	velocity.y = minf(velocity.y + GRAVITY * delta, 1800.0) if not is_on_floor() else 0.0
 	_timer -= delta
 	_flash = maxf(_flash - delta, 0.0)
-	sprite.modulate = Color(1.6, 1.6, 1.6) if _flash > 0.0 else Color.WHITE
+	sprite.modulate = Color(1.6, 1.6, 1.6) if _flash > 0.0 else _windup_tint()
 	_update_core_glow()
 	match state:
 		State.DORMANT, State.DEAD:
@@ -177,9 +184,13 @@ func _physics_process(delta: float) -> void:
 			var past: bool = (global_position.x - _charge_target) * facing >= 0.0
 			var wall: bool = global_position.x <= arena_left + BODY_HALF_WIDTH and facing < 0 \
 					or global_position.x >= arena_right - BODY_HALF_WIDTH and facing > 0
-			if past or wall or is_on_wall():
+			var tower: Node = _tower_hit()
+			if tower:
+				_crash_into(tower)
+			elif past or wall or is_on_wall():
 				if wall or is_on_wall():
 					_shake_hooks()
+				velocity.x *= 0.5  # digs its feet in: a short skid, not a slide across the arena
 				_enter(State.RECOVER, RECOVER_TIME[phase - 1])
 		State.RECOVER, State.SLAM, State.THROW, State.STUNNED, State.CORE_HIT:
 			velocity.x = move_toward(velocity.x, 0.0, 3000.0 * delta)
@@ -211,14 +222,30 @@ func _choose_attack() -> void:
 		return
 	_face_kaia()
 	var dist: float = _kaia_dx_abs()
+	if kaia.global_position.y < global_position.y - HIGH_GROUND:
+		# Out of reach on a catwalk: knock her off with debris, or wait under her.
+		if randf() < 0.75:
+			_enter(State.THROW, _anim_length(&"throw", 0.9))
+		else:
+			_enter(State.WALK, 0.8)
+		return
 	if dist < SLAM_RANGE:
 		_enter(State.SLAM, _anim_length(&"slam", 0.9))
 	elif phase >= 2 and dist > THROW_MIN_DISTANCE and randf() < 0.45:
 		_enter(State.THROW, _anim_length(&"throw", 0.9))
 	elif dist > 900.0 and phase == 1 and randf() < 0.3:
 		_enter(State.WALK, 1.2)
+	elif _tower_between():
+		# It will not charge into a tower on purpose: close in or throw instead.
+		if phase >= 2 or randf() < 0.5:
+			_enter(State.THROW, _anim_length(&"throw", 0.9))
+		else:
+			_enter(State.WALK, 1.2)
 	else:
 		_charge_target = kaia.global_position.x + CHARGE_OVERRUN * facing
+		var bait: float = _tower_edge_behind(kaia.global_position.x)
+		if not is_nan(bait):
+			_charge_target = bait + BODY_HALF_WIDTH * facing  # runs on into the tower
 		_enter(State.CHARGE_WINDUP, CHARGE_WINDUP[phase - 1])
 
 
@@ -286,6 +313,60 @@ func _throw_debris() -> void:
 	debris.set(&"velocity", Vector2((target.x - start.x) / t, (target.y - start.y) / t - 0.5 * 2200.0 * t))
 	get_parent().add_child(debris)
 	debris.global_position = start
+
+
+func _windup_tint() -> Color:
+	if state != State.CHARGE_WINDUP:
+		return Color.WHITE
+	var total: float = CHARGE_WINDUP[phase - 1]
+	var progress: float = clampf(1.0 - _timer / total, 0.0, 1.0)
+	var pulse: float = 0.55 + 0.45 * sin(Time.get_ticks_msec() * 0.001 * lerpf(10.0, 32.0, progress))
+	return Color.WHITE.lerp(WINDUP_COLOR, (0.35 + 0.65 * progress) * pulse)
+
+
+## The crane tower the charging body is running into, or null.
+func _tower_hit() -> Node:
+	var front: Rect2 = body_rect().grow_individual(-BODY_HALF_WIDTH if facing > 0 else 0.0, 0.0,
+			0.0 if facing > 0 else -BODY_HALF_WIDTH, 0.0)
+	for node: Node in get_tree().get_nodes_in_group(&"crane"):
+		var tower: Rect2 = node.call(&"tower_rect")
+		var ahead: bool = (tower.get_center().x - global_position.x) * facing > 0.0
+		if ahead and tower.intersects(front):
+			return node
+	return null
+
+
+## True when a tower stands between the Hauler and Kaia.
+func _tower_between() -> bool:
+	var lo: float = minf(global_position.x, kaia.global_position.x)
+	var hi: float = maxf(global_position.x, kaia.global_position.x)
+	for node: Node in get_tree().get_nodes_in_group(&"crane"):
+		var tower: Rect2 = node.call(&"tower_rect")
+		if tower.get_center().x > lo and tower.get_center().x < hi:
+			return true
+	return false
+
+
+## Near edge of a tower standing just behind x (seen from the Hauler), or NAN.
+func _tower_edge_behind(x: float) -> float:
+	for node: Node in get_tree().get_nodes_in_group(&"crane"):
+		var tower: Rect2 = node.call(&"tower_rect")
+		var edge: float = tower.position.x if facing > 0 else tower.end.x
+		var gap: float = (edge - x) * facing
+		if gap >= -40.0 and gap <= TOWER_BAIT:
+			return edge
+	return NAN
+
+
+## A charge into a crane tower: the Hauler is stunned and the crane drops its container.
+func _crash_into(tower: Node) -> void:
+	velocity.x = 0.0
+	Sfx.play_at(SOUND_SLAM, global_position + Vector2(BODY_HALF_WIDTH * facing, -200.0))
+	InputDevice.rumble(0.6, 0.8, 0.3)
+	tower.call(&"shake")
+	tower.call(&"release")
+	_enter(State.STUNNED, TOWER_CRASH_STUN)
+	stunned.emit()
 
 
 ## Hitting a wall or slamming in later phases drops one loaded container on its own.
@@ -395,5 +476,5 @@ func _update_core_glow() -> void:
 	if not _core_glow.visible:
 		return
 	_core_glow.position = Vector2(CORE_POINT.x * facing, CORE_POINT.y)
-	var pulse: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.012)
+	var pulse: float = 0.55 + 0.45 * sin(Time.get_ticks_msec() * 0.012)
 	_core_glow.scale = Vector2.ONE * (0.9 + 0.35 * pulse)

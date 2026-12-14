@@ -166,6 +166,20 @@ func _capture_level3() -> void:
 		await _frames(2)
 	await get_tree().create_timer(1.6).timeout
 	_save("act1_level3_boss_01_start")
+	# Wind-up warning (red), then Kaia up on the right catwalk with the Hauler under her.
+	hauler.global_position = Vector2(8300.0, 900.0)
+	hauler.phase = 1
+	kaia.global_position = Vector2(7700.0, 899.0)
+	hauler._choose_attack()
+	await get_tree().create_timer(0.7).timeout
+	_save("act1_level3_boss_02a_windup")
+	hauler._enter(Hauler.State.IDLE, 999.0)
+	var catwalk: Node2D = level.get_node("Geometry/ArenaCatwalkR")
+	await _place(kaia, camera, catwalk.global_position + Vector2(0.0, -1.0))
+	hauler.global_position = Vector2(8900.0, 900.0)
+	hauler._enter(Hauler.State.THROW, 9.0)
+	await get_tree().create_timer(0.6).timeout
+	_save("act1_level3_boss_02b_catwalk")
 	hauler.set_physics_process(false)
 	hauler.global_position = Vector2(8125.0, 900.0)
 	hauler.facing = -1

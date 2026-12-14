@@ -37,14 +37,21 @@ lv.piece("YardSlab1", "slab_medium_solid", 3900, 560)
 lv.piece("YardCatwalk", "catwalk_solid", 4550, 470)
 lv.piece("YardSlab2", "slab_medium_solid", 5250, 560)
 lv.piece("YardScaffold", "scaffold", 5900, 721)
+# Arena high ground (Kaia's defence): a low step and a catwalk on the outer crane towers, above
+# the Hauler's head. Charges and slams cannot reach the catwalks; the winches can only be shot
+# from the floor, and the Hauler throws debris at her up there.
+lv.piece("ArenaStepL", "slab_short", 6620, 650)
+lv.piece("ArenaCatwalkL", "catwalk", 6850, 420)
+lv.piece("ArenaStepR", "slab_short", 9180, 650)
+lv.piece("ArenaCatwalkR", "catwalk", 9450, 420)
 
 lv.props([("Drums", "ruins_dressing/drum_stack", 650, 281), ("Lamp", "ruins_dressing/streetlamp", 1050, 482),
           ("Crate", "ruins_props/crate", 2300, 131), ("Bags", "ruins_dressing/sandbags", 2900, 159),
           ("Stack1", YARD + "container_stack", 3500, 356), ("Wreck1", YARD + "container_wreck", 4250, 200),
           ("Stack2", YARD + "container_stack", 4900, 356), ("Stack3", YARD + "container_stack", 5600, 356),
           ("Drum", "ruins_props/oil_drum", 6150, 104),
-          ("ArenaStackL", YARD + "container_stack", 6300, 356), ("ArenaWreck", YARD + "container_wreck", 9420, 200)],
-         flipped=("Stack2", "ArenaWreck"))
+          ("ArenaStackL", YARD + "container_stack", 6300, 356)],
+         flipped=("Stack2",))
 
 lv.pickups("ammo", [("Ammo1", 2050, 520), ("Ammo2", 4550, 470)])
 lv.pickups("medkit", [("Medkit1", 5250, 560), ("Medkit2", 6250, GROUND)])
@@ -74,7 +81,9 @@ for name, x in (("BossReinforcementL", ARENA_LEFT + 80), ("BossReinforcementR", 
 
 lv.flow()
 lv.radio("RadioYard", 500, "res://scenes/levels/act1/radio/echo_yard.tres")
-lv.hints([("HintCrane", ARENA_TRIGGER, ARENA_TRIGGER + 900, "ACT1_L3_HINT_CRANE", ["shoot"])])
+lv.hints([("HintRoll", 5650, 6350, "ACT1_L3_HINT_ROLL", ["roll"]),
+          ("HintCrane", ARENA_TRIGGER, ARENA_TRIGGER + 900, "ACT1_L3_HINT_CRANE", ["shoot"]),
+          ("HintTower", 8300, 9100, "ACT1_L3_HINT_TOWER", [])])
 lv.checkpoints([(3300, GROUND), (6350, GROUND)])
 
 ARENA = "Flow/Arena"
@@ -87,8 +96,9 @@ lv.node("Shape", ARENA, "CollisionShape2D", position=v(0, -350), shape=lv.rect("
 lv.node("Gate", ARENA, "StaticBody2D", position=v(ARENA_LEFT - ARENA_TRIGGER, 0))
 lv.node("Shape", ARENA + "/Gate", "CollisionShape2D", position=v(0, -900), shape=lv.rect("Shape_gate", 60, 1800),
         disabled="true")
+# The gate leaf stands outside the arena, its right edge on the gate line.
 lv.node("Visual", ARENA + "/Gate", "Sprite2D", visible="false", scale="Vector2(0.9, 0.9)",
-        position=v(0, -209 * 0.9), texture=lv.res("Texture2D", "res://assets/environments/ruins/ruins_freight_yard/arena_gate.png"))
+        position=v(-301 * 0.9 + 30, -209 * 0.9), texture=lv.res("Texture2D", "res://assets/environments/ruins/ruins_freight_yard/arena_gate.png"))
 lv.node("Exit", ARENA, instance=lv.res("PackedScene", "res://scenes/levels/common/level_exit.tscn"),
         position=v(END - 150 - ARENA_TRIGGER, 0))
 

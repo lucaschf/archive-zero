@@ -25,6 +25,7 @@ func _run() -> void:
 	await _test_crane_reload()
 	await _test_ammo_respawn()
 	await _test_slam()
+	await _test_defence()
 	await _test_phases_and_win()
 	print("TESTS %s (%d failed)" % ["PASSED" if _fails == 0 else "FAILED", _fails])
 	get_tree().quit(1 if _fails else 0)
@@ -138,6 +139,66 @@ func _test_slam() -> void:
 	_check(_kaia.health < _kaia.max_health, "slam shockwave hit (%d/%d)" % [_kaia.health, _kaia.max_health])
 	_kaia.max_health = 99
 	_kaia.health = 99
+
+
+func _test_defence() -> void:
+	print("Kaia's defence: readable, short charges, tower crashes, high ground")
+	var phase: int = _hauler.phase
+	_hauler.phase = 1  # phase 1 always charges at mid range: no random throw
+	# Open floor: the charge stops near where Kaia stood instead of running far past her.
+	_freeze_hauler(9000.0)
+	_teleport(8300.0)
+	_kaia.max_health = 99
+	_kaia.health = 99
+	_hauler._choose_attack()
+	_check(_hauler.state == Hauler.State.CHARGE_WINDUP, "winds up a charge")
+	await _ticks(30)
+	_check(_hauler.sprite.modulate != Color.WHITE, "flashes red while winding up")
+	_check(absf(_hauler._charge_target - (8300.0 - Hauler.CHARGE_OVERRUN)) < 1.0, "aims at where Kaia stands")
+	var guard: int = 0
+	while _kaia.health == 99 and guard < 150:
+		await _ticks(1)
+		guard += 1
+	var first_hit: int = 99 - _kaia.health
+	await get_tree().create_timer(2.2 - guard / 60.0).timeout
+	_check(_hauler.state != Hauler.State.CHARGE
+		and absf(_hauler.global_position.x - (8300.0 - Hauler.CHARGE_OVERRUN)) < 120.0,
+		"stops right past her (x %.0f)" % _hauler.global_position.x)
+	_check(first_hit == Hauler.CHARGE_DAMAGE and Hauler.CHARGE_DAMAGE == 1, "a charge hit costs 1 health (%d)" % first_hit)
+	# Bait in front of a tower: the charge runs on into it.
+	var crane: Crane = _crane_with_drop_near(8125.0)  # CraneB, tower at x 7285
+	await get_tree().create_timer(maxf(0.0, crane.reload_time)).timeout
+	_check(crane.is_loaded(), "crane loaded before the crash")
+	_freeze_hauler(8500.0)
+	_teleport(crane.tower_rect().end.x + 70.0)
+	_kaia.health = 99
+	_hauler._choose_attack()
+	await get_tree().create_timer(Hauler.CHARGE_WINDUP[0] + 1.4).timeout
+	_check(_hauler.state == Hauler.State.STUNNED and _hauler.is_core_exposed(),
+		"crashes into the tower and is stunned (%s)" % Hauler.State.keys()[_hauler.state])
+	_check(not crane.is_loaded(), "the crash drops that crane's container")
+	# A tower between them: no charge.
+	var charged: bool = false
+	for i: int in 12:
+		_freeze_hauler(8500.0)
+		_teleport(6600.0)
+		_hauler._choose_attack()
+		charged = charged or _hauler.state == Hauler.State.CHARGE_WINDUP
+	_check(not charged, "never charges with a tower in the way")
+	# On the high catwalk: no charge or slam, it throws or waits under her.
+	var catwalk: Node2D = _level.get_node(^"Geometry/ArenaCatwalkR")
+	var reachable: bool = false
+	for i: int in 12:
+		_freeze_hauler(8600.0)
+		_kaia.global_position = catwalk.global_position + Vector2(0.0, -1.0)
+		_hauler._choose_attack()
+		reachable = reachable or _hauler.state in [Hauler.State.CHARGE_WINDUP, Hauler.State.SLAM]
+	_check(not reachable, "no charge or slam at Kaia on the catwalk")
+	_teleport(8000.0)
+	await _ticks(10)
+	_check(_kaia.is_on_floor(), "back on the floor")
+	_hauler.phase = phase
+	_freeze_hauler(8300.0)
 
 
 func _test_phases_and_win() -> void:
