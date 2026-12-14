@@ -6,8 +6,7 @@ const MAIN_MENU: String = "res://scenes/ui/main_menu.tscn"
 const RESTART_DELAY: float = 2.5
 
 @onready var kaia: Kaia = $Kaia
-@onready var ammo_label: Label = $Hud/AmmoLabel
-@onready var health_label: Label = $Hud/HealthLabel
+@onready var status: HudStatus = $Hud/Status
 @onready var alert_label: Label = $Hud/AlertLabel
 @onready var takedown_prompt: Label = $Hud/TakedownPrompt
 
@@ -47,7 +46,7 @@ func _on_kaia_died() -> void:
 
 
 func _refresh_hud() -> void:
-	ammo_label.text = "%s: %d" % [tr("HUD_AMMO"), kaia.ammo]
-	health_label.text = "%s: %d" % [tr("HUD_HEALTH"), kaia.health]
+	status.set_ammo(kaia.ammo, kaia.max_ammo)
+	status.set_health(kaia.health, kaia.max_health)
 	takedown_prompt.text = tr("PROMPT_TAKEDOWN").format({"key": InputDevice.label(&"interact")})
 
