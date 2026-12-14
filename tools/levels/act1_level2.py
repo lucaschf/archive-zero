@@ -1,0 +1,93 @@
+"""Act I, level 2: Halden, Fallen Quarter. Writes scenes/levels/act1/act1_level2.tscn.
+
+Run from the repo root: .venv/Scripts/python tools/levels/act1_level2.py
+Uses what level 1 taught, with two ways through each part: the street, watched by more
+soldiers, or the rooftops, where a missed jump drops Kaia among them.
+  A (0-3700)       street with two guards back to back; slabs and a girder above them lead up
+  B (3600-6700)    rooftops: slab, hanging slab, girder (guarded), catwalk, long slab;
+                   a sandbag nest and a patrol on the street below
+  C (6700-9100)    collapsed building: upper floor with a hole and a guard, ground floor
+                   guard, ladder between them
+  D (9100-12500)   Concord checkpoint: girder guard over the yard, two guards at the gate
+"""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from level_builder import GROUND, Level  # noqa: E402
+
+END = 12500
+ROOF = 470  # rooftop slabs
+UPPER = 240  # building upper floor: its slabs are 372 px deep, so the ground floor keeps 288 px of headroom
+BUILD_X0 = 6900  # building interior backdrop starts here (5 wall columns)
+
+lv = Level("Act1Level2", "ACT1_LEVEL2_TITLE", END)
+lv.background()
+lv.facades([("ruins_walls_2/wall_office", -120, 84), ("ruins_walls/wall_a", 400, 49),
+            ("ruins_walls_2/wall_shop", 1130, 83), ("ruins_walls/wall_b", 1640, 49),
+            ("ruins_walls_2/wall_brick", 2390, 84), ("ruins_walls/wall_a", 2900, 49),
+            ("ruins_walls_2/wall_office", 3630, 84), ("ruins_walls/wall_b", 4150, 49),
+            ("ruins_walls_2/wall_brick", 4900, 84), ("ruins_walls/wall_a", 5410, 49),
+            ("ruins_walls_2/wall_shop", 6140, 83),
+            ("ruins_walls/wall_b", 9150, 49), ("ruins_walls_2/wall_office", 9900, 84),
+            ("ruins_walls/wall_a", 10420, 49), ("ruins_walls_2/wall_brick", 11150, 84),
+            ("ruins_walls/wall_b", 11660, 49)])
+lv.interior(BUILD_X0, 5, bricks=(1, 3), broken=(2,))
+lv.ground()
+
+lv.node("Geometry", type_="Node2D")
+# A: low slab, high slab (ammo), then a thin girder and catwalk over the two street guards
+# (thin, so the guards' helmets clear them) up to the rooftops. The street goes on below.
+lv.piece("StreetSlab", "slab_short", 1850, 700)
+lv.piece("StreetSlabHigh", "slab_medium", 2350, 560)
+lv.piece("StreetGirder", "girder_bridge", 2900, 510)
+lv.piece("StreetCatwalk", "catwalk", 3350, 500)
+# B: rooftops.
+lv.piece("Roof1", "slab_medium_solid", 3950, ROOF)
+lv.piece("RoofHanging", "hanging_slab_solid", 4480, 420)
+lv.piece("RoofGirder", "girder_bridge_solid", 4950, 400)
+lv.piece("RoofCatwalk", "catwalk_solid", 5450, 430)
+lv.piece("Roof2", "slab_long_solid", 6200, 400)  # a step up toward the building's upper floor
+# C: building upper floor. The first slab is a hatch the ladder comes through; a hole
+# after the second drops to the ground floor.
+lv.piece("BuildHatch", "interior_slab", 7020, UPPER)
+lv.piece("BuildUpper1", "interior_slab_solid", 7451, UPPER)
+lv.piece("BuildUpper2", "interior_slab_solid", 8100, UPPER)
+lv.piece("BuildUpperBroken", "interior_slab_broken_solid", 8100 + 218.5 - 6 + 148.5, UPPER)
+lv.piece("BuildPillar", "interior_column_solid", 8950, GROUND - 425)
+# D: checkpoint yard. Scaffold up to a guarded girder.
+lv.piece("YardScaffold", "scaffold", 10250, 721)
+lv.piece("YardGirder", "girder_bridge_solid", 10750, 520)
+
+lv.ladder("Ladder", 6830, UPPER)
+
+lv.props([("Car", "ruins_dressing/car_wreck", 1150, 200), ("Lamp", "ruins_dressing/streetlamp", 1550, 482),
+          ("Crate", "ruins_props/crate", 2600, 131), ("Rubble", "ruins_props/rubble", 3350, 95),
+          ("Bags", "ruins_dressing/sandbags", 4850, 159), ("Drum", "ruins_props/oil_drum", 5800, 104),
+          ("Trash", "ruins_dressing/trash_heap", 7650, 159), ("Crate2", "ruins_props/crate", 8450, 131),
+          ("Pillar", "ruins_dressing/fallen_pillar", 9450, 150), ("Bags2", "ruins_dressing/sandbags", 9950, 159),
+          ("Drums", "ruins_dressing/drum_stack", 10450, 281), ("Bags3", "ruins_dressing/sandbags", 11450, 159),
+          ("Tree", "ruins_dressing/dead_tree", 11750, 381), ("Gate", "ruins_dressing/checkpoint_gate", 12150, 169)],
+         flipped=("Car", "Bags2", "Bags3"))
+
+lv.pickups("ammo", [("Ammo1", 2350, 560), ("Ammo2", 7300, GROUND), ("Ammo3", 10850, 520)])
+lv.pickups("medkit", [("Medkit1", 5450, 430), ("Medkit2", 8460, UPPER)])
+
+lv.soldiers([("SoldierPairA", 2850, GROUND, 160, 1), ("SoldierPairB", 3400, GROUND, 120, -1),
+             ("SoldierNest", 4700, GROUND, 0, -1), ("SoldierRoof", 4950, 400, 110, 1),
+             ("SoldierStreet", 5700, GROUND, 300, 1),
+             ("SoldierBuildUpper", 7500, UPPER, 180, 1), ("SoldierBuildGround", 7900, GROUND, 350, -1),
+             ("SoldierGirder", 10750, 520, 110, -1),
+             ("SoldierGateA", 11050, GROUND, 250, -1), ("SoldierGateB", 11900, GROUND, 150, -1)],
+            [("ReinforcementsStart", 3000), ("ReinforcementsRoofs", 6600), ("ReinforcementsBuilding", 9300),
+             ("ReinforcementsGate", 12400)])
+
+lv.flow()
+lv.radio("RadioRooftops", 650, "res://scenes/levels/act1/radio/echo_rooftops.tres")
+lv.radio("RadioSchoolBag", 6750, "res://scenes/levels/act1/radio/kaia_school_bag.tres")
+lv.checkpoints([(3250, GROUND), (6650, GROUND), (9300, GROUND)])
+lv.exit(12350)
+
+lv.player(250)
+lv.write("scenes/levels/act1/act1_level2.tscn", music="res://assets/audio/music/act1_ambient.wav")

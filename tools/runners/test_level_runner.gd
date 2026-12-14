@@ -1,7 +1,8 @@
 extends Node
-## Act I level 1 test. Started by tools/test_level.gd.
+## Act I levels 1 and 2 test. Started by tools/test_level.gd.
 
 const LEVEL: String = "res://scenes/levels/act1/act1_level1.tscn"
+const LEVEL2: String = "res://scenes/levels/act1/act1_level2.tscn"
 const MAIN_MENU: String = "res://scenes/ui/main_menu.tscn"
 
 var _level: Level
@@ -25,6 +26,9 @@ func _run() -> void:
 	await _test_medkit_pickup()
 	await _test_checkpoint_and_respawn()
 	await _test_exit()
+	await _test_level2_start()
+	await _test_level2_routes()
+	await _test_level2_exit()
 	print("TESTS %s (%d failed)" % ["PASSED" if _fails == 0 else "FAILED", _fails])
 	get_tree().quit(1 if _fails else 0)
 
@@ -298,13 +302,125 @@ func _test_exit() -> void:
 	_check(not _kaia.input_enabled, "control taken away at the exit")
 	await get_tree().create_timer(Level.EXIT_DELAY + 0.3).timeout
 	await _ticks(5)
+	_check(get_tree().current_scene != null and get_tree().current_scene.scene_file_path == LEVEL2,
+		"goes on to level 2")
+
+
+func _test_level2_start() -> void:
+	print("level 2: start")
+	Level.clear_progress()
+	await _load_level(LEVEL2)
+	_check(_kaia.is_on_floor(), "Kaia starts on the ground")
+	_check(_level.hud.toast_label.text == tr("ACT1_LEVEL2_TITLE"), "level title shown")
+	_check(_level.music != null, "Act I ambient music")
+	_check(get_tree().get_nodes_in_group(&"checkpoint").size() == 3, "three checkpoints")
+	for node: Node in _level.get_node("Enemies").get_children():
+		var soldier: ConcordSoldier = node as ConcordSoldier
+		if soldier:
+			await _ticks(1)
+			_check(soldier.is_on_floor(), "%s stands on a floor" % soldier.name)
+	for key: String in ["DLG_ECHO_ROOFTOPS_01", "DLG_KAIA_SCHOOL_BAG_01", "DLG_ECHO_SCHOOL_BAG_02"]:
+		_check(tr(key) != key, "%s is translated" % key)
+
+
+## Every jump the layout relies on, with soldiers frozen: run at the next piece and jump
+## off the edge (climbing up if she catches the ledge instead).
+func _test_level2_routes() -> void:
+	print("level 2: every jump of both routes")
+	await _load_level(LEVEL2)
+	_freeze_enemies()
+	for trigger: Node in get_tree().get_nodes_in_group(&"radio_trigger"):
+		(trigger as Area2D).set_deferred(&"monitoring", false)  # no pauses mid-jump
+	_kaia.health = 99
+	var chains: Array = [
+		["", "StreetSlab", "StreetSlabHigh", "StreetGirder", "StreetCatwalk", "Roof1", "RoofHanging", "RoofGirder", "RoofCatwalk", "Roof2", "BuildHatch"],
+		["BuildUpper1", "BuildUpper2"],
+		["", "BuildPillar"],
+		["", "YardScaffold", "YardGirder"],
+	]
+	for chain: Array in chains:
+		for i: int in range(1, chain.size()):
+			await _hop(chain[i - 1], chain[i])
+	# The street runs under the rooftops and through the building's ground floor.
+	_place(Vector2(3300.0, 899.0))
+	Input.action_press(&"move_right")
+	await _ticks(700)
+	Input.action_release(&"move_right")
+	_check(_kaia.global_position.x > 8700.0, "street walkable under the roofs and the building (x %.0f)" % _kaia.global_position.x)
+	var ladder: Node2D = _level.get_node("Ladder")
+	_place(Vector2(ladder.global_position.x, 899.0))
+	Input.action_press(&"move_up")
+	await _ticks(200)
+	Input.action_release(&"move_up")
+	await _ticks(20)
+	_check(_kaia.is_on_floor() and absf(_kaia.global_position.y - 240.0) < 4.0, "ladder up to the building's upper floor (y %.0f)" % _kaia.global_position.y)
+
+
+func _hop(from_name: String, to_name: String) -> void:
+	var to: Node2D = _level.get_node("Geometry/" + to_name)
+	var to_half: float = _half_width(to)
+	var start: Vector2
+	var take_off: float
+	if from_name == "":
+		start = Vector2(to.global_position.x - to_half - 420.0, 899.0)
+		take_off = to.global_position.x - to_half - 220.0
+	else:
+		var from: Node2D = _level.get_node("Geometry/" + from_name)
+		var edge: float = from.global_position.x + _half_width(from)
+		start = Vector2(edge - 200.0, from.global_position.y - 1.0)
+		take_off = edge - 25.0
+	_place(start)
+	await _ticks(3)
+	Input.action_press(&"move_right")
+	var since_jump: int = -1
+	for i: int in 240:
+		await _ticks(1)
+		if since_jump < 0 and _kaia.global_position.x >= take_off:
+			Input.action_press(&"jump")
+			since_jump = 0
+		elif since_jump >= 0:
+			since_jump += 1
+			if _kaia.global_position.x >= to.global_position.x:
+				Input.action_release(&"move_right")  # like a player: stop over the target
+		var landed: bool = _kaia.is_on_floor() and _kaia.state != Kaia.State.JUMP_TAKEOFF
+		if since_jump > 15 and (landed or _kaia.state == Kaia.State.LEDGE_HANG):
+			break
+	Input.action_release(&"jump")
+	Input.action_release(&"move_right")
+	if _kaia.state == Kaia.State.LEDGE_HANG:
+		Input.action_press(&"move_up")
+		await _ticks(90)
+		Input.action_release(&"move_up")
+	await _ticks(10)
+	var on_it: bool = _kaia.is_on_floor() and absf(_kaia.global_position.y - to.global_position.y) < 4.0 \
+		and absf(_kaia.global_position.x - to.global_position.x) <= to_half + 10.0
+	_check(on_it, "%s -> %s (Kaia at %s, %s, paused %s, input %s)" % [from_name if from_name != "" else "street", to_name, _kaia.global_position.round(), Kaia.State.keys()[_kaia.state], get_tree().paused, _kaia.input_enabled])
+
+
+func _half_width(piece: Node2D) -> float:
+	var shape: CollisionShape2D = piece.get_node("Shape") as CollisionShape2D
+	return (shape.shape as RectangleShape2D).size.x * 0.5
+
+
+func _test_level2_exit() -> void:
+	print("level 2: exit")
+	await _load_level(LEVEL2)
+	_freeze_enemies()
+	var exit: Node2D = _level.get_node("Flow/Exit")
+	_place(exit.global_position + Vector2(-200.0, -1.0))
+	Input.action_press(&"move_right")
+	await _ticks(40)
+	Input.action_release(&"move_right")
+	_check(_level.hud.banner.visible, "end banner shown")
+	await get_tree().create_timer(Level.EXIT_DELAY + 0.3).timeout
+	await _ticks(5)
 	_check(get_tree().current_scene != null and get_tree().current_scene.scene_file_path == MAIN_MENU,
-		"returns to the main menu")
+		"returns to the main menu (end of the playable part)")
 
 
 # --- helpers ------------------------------------------------------------------------
 
-func _load_level() -> void:
+func _load_level(path: String = LEVEL) -> void:
 	var tree: SceneTree = get_tree()
 	# Free every level left in the tree, not only current_scene: the intro test hands over
 	# to a level through change_scene_to_file.
@@ -312,7 +428,7 @@ func _load_level() -> void:
 		if node is Level or node is IllustrationScene:
 			node.queue_free()
 	await _ticks(1)
-	var level: Node = (load(LEVEL) as PackedScene).instantiate()
+	var level: Node = (load(path) as PackedScene).instantiate()
 	tree.root.add_child(level)
 	tree.current_scene = level
 	_bind_current()
