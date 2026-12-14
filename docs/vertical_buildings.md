@@ -1,6 +1,7 @@
 # Vertical buildings (Act I, levels 1 and 2)
 
-Status: **proposal, waiting for Lucas's OK.** Not covered by `game_plan.md`.
+Status: **approved by Lucas and built** (levels 1 and 2). Positions below are the built ones;
+`tools/levels/act1_level1.py` and `act1_level2.py` are the reference.
 
 ## Goal
 
@@ -21,8 +22,10 @@ on each floor. The mechanic only: no level or art is taken from any existing gam
   - **down:** drop through a hole (a gap between slabs, or the broken end of
     `interior_slab_broken`) or climb down a ladder.
 - **Blockages force the route.** Each floor is cut by a floor-to-ceiling plug of debris
-  (solid), so Kaia has to change floors to get past it. Until the rubble art exists, the
-  plug is an `interior_column_solid` wedged under the slab above.
+  (solid, no ledges), so Kaia has to change floors to get past it. Until the rubble art
+  exists, the plug is the interior column art wedged under the slab above
+  (`Level.plug()`). A plug only goes under a solid slab: under a one-way hatch Kaia could
+  jump onto its top.
 - **One guard per floor**, patrolling his own slab (`_floor_ahead` already turns soldiers
   at slab ends and holes). Hatches are where guards on two floors see each other (already
   tested: `seen_through_hatch`). A gunshot (1100 px radius) is heard one floor up and down,
@@ -36,48 +39,51 @@ Teaching level, so three floors and a simple switchback. The building keeps its 
 (x 4840-7440, 6 wall columns); nothing else in the level moves.
 
 ```
-F2 -420           [hatch]==== medkit ===SoldierF2===========)   hole
-                     H                                          v
-F1  240  [hatch]=====H===SoldierF1====|plug|        (=====  [==== ammo ===)  hole
-            H                         |    |                                v
-F0  900  ===H=====SoldierF0=====|plug|=======================================>  courtyard
-       4840   5106     ...     6350   6500        6950         7200        7440
+F2 -420  [=medkit=][hatch]==========SoldierTop==========)  hole
+                     H                                  v
+F1  240  [hatch]=====H==SoldierUpper==|plug|      [==ammo=======)  hole
+            H                         |    |                     v
+F0  900  ===H======SoldierGround======|plug|======================== grenade ==> courtyard
+       4840  5106     5640           6180-6380     6781-7219  (F2 ends 7090)     7440
 ```
 
-- **F0:** enter from the street; ground guard (5600 ±250). Plug at ~6350 blocks the floor.
-- **Ladder A** (5106, existing) to **F1**: guard (6050 ±250, existing). Plug at ~6500.
-- **Ladder B** (~6300) to **F2**: guard facing the hatch's far side, so climbing out
-  behind him is the takedown lesson again, one floor up. Medkit at F2's left end (detour).
-- **Down:** F2 ends broken at ~6950: drop onto F1's right part (past its plug, ammo there),
-  whose hole at ~7200 drops to F0 past the ground plug, out to the courtyard.
+- **F0:** enter from the street; ground guard (5700 ±300). A plug at 6180-6380 blocks the floor.
+- **Ladder A** (5106) to **F1**: guard (5850 ±200), with ladder B (5640) inside his patrol,
+  so he has to be dealt with or timed. The same plug blocks F1.
+- **Ladder B** to **F2**: guard (6550 ±200) facing away from the hatch, so climbing out behind
+  him is the takedown lesson again, one floor up. Medkit at F2's left end (5300, detour).
+- **Down:** F2 ends broken at 7090: drop onto F1's far slab (6781-7219, ammo there), whose
+  right edge drops to F0 past the plug, out to the courtyard.
 
 ## Level 2: Fallen Quarter (4 floors, up the left, down the right)
 
 The apartment block grows to 7 wall columns (x 6900-9930) and four floors; section D
-(checkpoint yard) moves 800 px right (`END` 12500 -> 13300).
+(checkpoint yard) moves 1200 px right (`END` 12500 -> 13700), so the yard scaffold keeps a
+run-up clear of the building's first floor.
 
 ```
-F3 -1080  [hatch]=====roof, open sky====Lookout(still)====)  hole
-             H                                               v
-F2  -420  ===H======SoldierF2======[hatch]==== medkit    [=========)  hole
-                                      H                              v
-F1   240  [hatch]==teddy==SoldierF1===H==|plug|     [==== ammo ========)  hole
-             H                           |    |                         v
-F0   900  ===H====school bag===SoldierF0=|plug|==============================> yard
-        6900                            ~8300                        ~9930
+F3 -1080  [hatch]=====roof, open sky=====Lookout(still, facing right)====)  hole
+             H                                                          v
+F2  -420  [==H==][hatch]====SoldierSecond== medkit |plug|       [===========)  hole
+                    H                                                          v
+F1   240  [hatch]===H==teddy==SoldierUpper==|plug|       [===SoldierFar== ammo ==]
+             H                              |    |                             v
+F0   900  ===H====school bag===SoldierGround|plug|================================> yard
+        6830 7230 7720                    8020-8220  8680-8880  9050-9919     ~9930
 ```
 
-- **Entry:** from the rooftop route (Roof2 at 400) or the street, ladder (6830) to F1, as now.
-- **F1:** the child's room (teddy bear stays); guard (7500 ±180). Plug at ~8300 on F0 and F1.
-- **Ladder** (~8100) to **F2**: guard walking toward the ladder; Kaia waits on the ladder
-  below the hatch until he turns. Medkit at F2's right end (detour).
-- **Ladder** at F2's left end (~7200) to **F3, the roof**: broken walls, open sky. A lookout
-  stands still facing out (right): sneak up behind him.
-- **Down the light well:** the roof ends broken at ~9300; Kaia drops floor by floor through
-  holes at alternating ends of short slabs (F2 right, F1 right with ammo) and lands each
-  time near a guard's back, ending on F0 past the plug, out to the yard.
-- A third checkpoint on F2 by the roof ladder, so a fall from the roof does not cost the
-  whole building.
+- **Entry:** from the rooftop route (Roof2 at 400) or the street, ladder (6830) to F1, as before.
+- **F1:** the child's room (teddy bear stays); guard (7500 ±180). A plug at 8020-8220
+  blocks F0 and F1.
+- **Ladder** (7720) to **F2**: guard (8150 ±220) walking toward that hatch; Kaia waits on the
+  ladder below it until he turns. Medkit at 8560, before a second plug (8680-8880).
+- **Ladder** at F2's left end (7230) to **F3, the roof**: broken walls, open sky. A lookout
+  (8700) stands still facing out (right): sneak up behind him.
+- **Down the light well:** the roof ends broken at 9533; Kaia drops onto a short F2 slab
+  (9381-9819), off its right end onto F1's far slabs (9050-9919) behind a guard facing left
+  (ammo there), then down to F0 past the plug and out to the yard.
+- A checkpoint on F2 by the roof ladder (7450), so a fall from the roof does not cost the
+  whole building. The building's reinforcement spawn is on F2 too (7369).
 
 ## Camera and backdrop
 

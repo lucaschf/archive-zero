@@ -20,6 +20,7 @@ const SPOTS3: Array = [
 	["arena_gate", Vector2(6400, 899)],
 ]
 const OUT_DIR: String = "res://captures"
+## Name, Kaia's feet position, and "climb" to show her on the ladder there.
 const SPOTS2: Array = [
 	["start", Vector2(300, 899)],
 	["school", Vector2(1300, 899)],
@@ -32,12 +33,19 @@ const SPOTS2: Array = [
 	["building_entry", Vector2(6600, 899)],
 	["teddy_bear", Vector2(7300, 239)],
 	["building_upper", Vector2(7600, 239)],
-	["building_ground", Vector2(8000, 899)],
-	["pillar", Vector2(8950, 474)],
-	["bus", Vector2(9600, 899)],
-	["yard", Vector2(10100, 899)],
-	["yard_girder", Vector2(10700, 519)],
-	["gate", Vector2(11900, 899)],
+	["building_ground_plug", Vector2(7800, 899)],
+	["building_ladder_second", Vector2(7720, -100), "climb"],
+	["building_second", Vector2(8300, -421)],
+	["building_ladder_roof", Vector2(7230, -760), "climb"],
+	["building_roof", Vector2(8300, -1081)],
+	["building_roof_end", Vector2(9350, -1081)],
+	["building_well_second", Vector2(9650, -421)],
+	["building_well_upper", Vector2(9700, 239)],
+	["building_exit", Vector2(9800, 899)],
+	["bus", Vector2(10800, 899)],
+	["yard", Vector2(11300, 899)],
+	["yard_girder", Vector2(11900, 519)],
+	["gate", Vector2(13100, 899)],
 ]
 ## Name, Kaia's feet position, and "climb" to show her on the ladder there.
 const SPOTS: Array = [
@@ -49,7 +57,12 @@ const SPOTS: Array = [
 	["building_ladder", Vector2(5050, 899)],
 	["building_ladder_climb", Vector2(5106, 520), "climb"],
 	["building_upper", Vector2(5700, 239)],
-	["building_ground", Vector2(6500, 899)],
+	["building_plug", Vector2(6000, 899)],
+	["building_ladder_top", Vector2(5639, -100), "climb"],
+	["building_top", Vector2(6400, -421)],
+	["building_top_end", Vector2(7000, -421)],
+	["building_upper_far", Vector2(7100, 239)],
+	["building_ground", Vector2(6700, 899)],
 	["yard", Vector2(7700, 899)],
 	["yard_girder", Vector2(8300, 519)],
 	["exit", Vector2(9450, 899)],
@@ -128,10 +141,14 @@ func _run() -> void:
 	level2.get_node("Enemies").process_mode = Node.PROCESS_MODE_DISABLED
 	var kaia2: Kaia = level2.get_node("Kaia")
 	var camera2: Camera2D = kaia2.get_node("Camera")
+	# The building's floors are far apart: with smoothing on, the camera still trailed from the
+	# previous spot in some shots.
+	camera2.position_smoothing_enabled = false
 	for i: int in SPOTS2.size():
 		kaia2.global_position = SPOTS2[i][1]
 		kaia2.velocity = Vector2.ZERO
-		kaia2.call(&"_enter", Kaia.State.IDLE)
+		kaia2.call(&"_set_world_collision", SPOTS2[i].size() < 3)
+		kaia2.call(&"_enter", Kaia.State.CLIMB if SPOTS2[i].size() > 2 else Kaia.State.IDLE)
 		kaia2.reset_physics_interpolation()
 		for f: int in 3:  # let the camera pick up the new position first
 			await get_tree().physics_frame
