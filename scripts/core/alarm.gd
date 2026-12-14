@@ -9,7 +9,7 @@ extends Node
 
 signal raised(position: Vector2)
 signal cleared
-signal noise_made(position: Vector2, radius: float)
+signal noise_made(position: Vector2, radius: float, target: Vector2)
 
 const DURATION: float = 25.0
 const REINFORCEMENTS_PER_SPAWN: int = 1
@@ -42,9 +42,10 @@ func report_sighting(position: Vector2) -> void:
 		_remaining = DURATION
 
 
-## Loud sound (gunshot): soldiers within radius search the position.
-func make_noise(position: Vector2, radius: float) -> void:
-	noise_made.emit(position, radius)
+## A sound at position heard within radius. Soldiers who hear it go to target, which is
+## the position itself unless given (a soldier shouting where he saw Kaia).
+func make_noise(position: Vector2, radius: float, target: Variant = null) -> void:
+	noise_made.emit(position, radius, position if target == null else target)
 
 
 func _process(delta: float) -> void:

@@ -19,6 +19,11 @@ func _run() -> void:
 	await _test_no_takedown_from_front()
 	await _test_damage()
 	await _test_noise()
+	await _test_hears_running()
+	await _test_sneak_is_silent()
+	await _test_calls_allies()
+	await _test_finds_body()
+	await _test_burst_fire()
 	print("TESTS %s (%d failed)" % ["PASSED" if _fails == 0 else "FAILED", _fails])
 	get_tree().quit(1 if _fails else 0)
 
@@ -114,6 +119,91 @@ func _test_noise() -> void:
 	await _tap(&"shoot")
 	await _ticks(3)
 	_check(_soldier.state == ConcordSoldier.State.SEARCH, "hears the shot and searches")
+
+
+func _test_hears_running() -> void:
+	print("hears Kaia running behind him")
+	await _load_room()
+	var f: int = _soldier.facing
+	_place_kaia(_soldier.global_position.x - 300.0 * f)
+	_kaia.health = 99
+	var run: StringName = &"move_right" if f > 0 else &"move_left"  # run toward his back
+	Input.action_press(run)
+	await _ticks(8)
+	Input.action_release(run)
+	await _ticks(4)
+	_check(_soldier.facing == -f, "turns around toward the footsteps")
+	_check(_soldier.state in [ConcordSoldier.State.SUSPICIOUS, ConcordSoldier.State.COMBAT], "becomes suspicious")
+
+
+func _test_sneak_is_silent() -> void:
+	print("crouch-walking behind him is silent")
+	await _load_room()
+	_soldier.patrol_left = 0.0  # guard in place, so only hearing could turn him
+	_soldier.patrol_right = 0.0
+	var f: int = _soldier.facing
+	_place_kaia(_soldier.global_position.x - 300.0 * f)
+	var sneak: StringName = &"move_right" if f > 0 else &"move_left"
+	Input.action_press(&"crouch")
+	Input.action_press(sneak)
+	await _ticks(66)
+	Input.action_release(sneak)
+	_check(_soldier.facing == f and _soldier.state == ConcordSoldier.State.PATROL, "does not notice")
+	_check(_kaia.takedown_target() == _soldier, "takedown available after sneaking up")
+	Input.action_release(&"crouch")
+
+
+func _test_calls_allies() -> void:
+	print("calls the soldiers nearby when a fight starts")
+	await _load_room()
+	var f: int = _soldier.facing
+	var ally: ConcordSoldier = _add_soldier(_soldier.global_position.x - 700.0 * f, -f)
+	await _ticks(5)
+	_place_kaia(_soldier.global_position.x + 420.0 * f)
+	_kaia.health = 99
+	await _ticks(60)
+	_check(_soldier.state == ConcordSoldier.State.COMBAT, "first soldier fights")
+	_check(ally.state in [ConcordSoldier.State.SEARCH, ConcordSoldier.State.COMBAT], "the ally comes to help")
+
+
+func _test_finds_body() -> void:
+	print("finds a downed comrade")
+	await _load_room()
+	var f: int = _soldier.facing
+	_place_kaia(_soldier.global_position.x - 1500.0 * f)  # far away and out of sight
+	var x: float = _soldier.global_position.x
+	_soldier.knock_out()
+	var finder: ConcordSoldier = _add_soldier(x + 450.0 * f, -f)  # facing the body
+	var far: ConcordSoldier = _add_soldier(x + 1200.0 * f, f)  # facing away, within call range
+	await _ticks(30)
+	_check(_soldier.has_meta(&"discovered"), "the body is spotted")
+	_check(finder.state == ConcordSoldier.State.SEARCH and finder.get(&"_alerted"), "he searches, now on edge")
+	_check(far.state == ConcordSoldier.State.SEARCH, "and calls the others")
+
+
+func _test_burst_fire() -> void:
+	print("fires in bursts")
+	await _load_room()
+	var shots: Array[int] = [0]
+	get_tree().node_added.connect(func(n: Node) -> void:
+		if n is Bullet and (n as Bullet).style == &"enemy":
+			shots[0] += 1)
+	_place_kaia(_soldier.global_position.x + 420.0 * _soldier.facing)
+	_kaia.health = 99
+	await _ticks(90)  # ~1.5 s: detect, aim, one burst
+	_check(shots[0] >= 3, "three rounds in the first burst (%d)" % shots[0])
+	_check(_kaia.health >= 97, "Kaia's hurt time keeps one burst from landing every round")
+
+
+func _add_soldier(x: float, facing_dir: int) -> ConcordSoldier:
+	var s: ConcordSoldier = (load("res://scenes/enemies/concord_soldier.tscn") as PackedScene).instantiate()
+	s.patrol_left = 0.0
+	s.patrol_right = 0.0
+	s.start_facing = facing_dir
+	_room.get_node("Enemies").add_child(s)
+	s.global_position = Vector2(x, 899.0)
+	s.set(&"_home_x", x)
+	return s
 
 
 # --- helpers -----------------------------------------------------------------

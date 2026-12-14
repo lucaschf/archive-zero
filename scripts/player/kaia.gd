@@ -32,6 +32,10 @@ const PUNCH_ACTIVE_FRAME: int = 2  # impact frame of punch (wind-up, strike, imp
 const KICK_ACTIVE_FRAME: int = 1
 ## Gunshots are loud: soldiers within this radius come to look.
 const SHOT_NOISE_RADIUS: float = 1100.0
+## Landing from a jump: soldiers this close turn to look (running is heard by them directly).
+const LAND_NOISE_RADIUS: float = 420.0
+## After a hit Kaia cannot be hurt again for this long, so one burst is not a death.
+const HURT_INVULNERABLE: float = 0.6
 ## Takedown: where Kaia stands relative to the soldier (behind him).
 const TAKEDOWN_GAP: float = 70.0
 ## Back/front views: mirroring them would move the mechanical arm to the wrong side.
@@ -54,6 +58,7 @@ const AIR_APEX_SPEED: float = 300.0
 @export var max_ammo: int = 12
 @export var input_enabled: bool = true
 
+var _invulnerable_until: int = 0
 var state: State = State.IDLE
 var facing: int = 1  # 1 = right, -1 = left
 var health: int = 5
@@ -146,6 +151,7 @@ func _physics_process(delta: float) -> void:
 				pass
 			elif on_floor and velocity.y >= 0.0 and state == State.AIR:
 				_enter(State.LAND)
+				Alarm.make_noise(global_position, LAND_NOISE_RADIUS)
 		State.CLIMB:
 			_climb()
 		State.LEDGE_HANG:
@@ -316,8 +322,9 @@ func _update_air_frame() -> void:
 
 ## Public: damage from enemies or hazards. from_x is the attacker's x.
 func take_damage(amount: int, from_x: float) -> void:
-	if state == State.DEATH:
+	if state == State.DEATH or Time.get_ticks_msec() < _invulnerable_until:
 		return
+	_invulnerable_until = Time.get_ticks_msec() + int(HURT_INVULNERABLE * 1000.0)
 	health = maxi(health - amount, 0)
 	health_changed.emit(health)
 	var push: float = signf(global_position.x - from_x)

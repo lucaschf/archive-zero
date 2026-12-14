@@ -7,6 +7,11 @@ extends CharacterBody2D
 ## makes him search the last known position, then go back to patrol. Kaia can take him
 ## down silently from behind while he is not in combat.
 ##
+## He also hears: Kaia running or landing close by makes him turn and look, gunshots send
+## him to search. Entering combat (and every shot he fires) calls the soldiers nearby.
+## Finding a downed comrade puts him on edge for good and sends him and his neighbours
+## to search the body.
+##
 ## The node origin is the soldier's feet. Until his art exists he is drawn as a
 ## placeholder (see _draw); with sprite_frames set, the AnimatedSprite2D is used.
 
@@ -30,9 +35,16 @@ const SUSPICIOUS_AT: float = 0.15
 ## Combat
 const ALARM_DELAY: float = 5.0
 const LOSE_SIGHT_TIME: float = 1.5
-const AIM_TIME: float = 0.45
-const SHOT_COOLDOWN: float = 0.9
+const AIM_TIME: float = 0.35
+const AIM_TIME_ALARM: float = 0.25
+const BURST: int = 3
+const BURST_GAP: float = 0.14
+const BURST_SPREAD: float = 0.05  # slope jitter, so a burst rarely lands every round
+const SHOT_COOLDOWN: float = 1.2
 const PREFERRED_DISTANCE: Vector2 = Vector2(280.0, 560.0)  # min, max distance to Kaia
+## The longer the fight, the closer he pushes: max distance shrinks to this over CLOSE_IN_TIME.
+const CLOSE_IN_DISTANCE: float = 330.0
+const CLOSE_IN_TIME: float = 4.0
 const AIM_HEIGHT: float = 140.0
 const AIM_HEIGHT_CROUCH: float = 85.0
 const MAX_AIM_SLOPE: float = 0.35
@@ -40,10 +52,21 @@ const MUZZLE: Vector2 = Vector2(108.0, -212.0)  # rifle tip in the shoot frames 
 const BULLET_DAMAGE: int = 1
 const SHOOT_ANIM_TIME: float = 0.33  # 4 frames at 12 fps
 ## Search
-const SEARCH_TIME: float = 6.0
+const SEARCH_TIME: float = 9.0
+const BODY_SEARCH_TIME: float = 12.0
 const LOOK_AROUND_INTERVAL: float = 1.2
+## Once at the last known position he sweeps this far to each side.
+const SEARCH_SWEEP: float = 240.0
 const HURT_TIME: float = 0.3
 const HEARING_RADIUS_SCALE: float = 1.0
+## Hearing Kaia: running feet within this distance (crouch-walking is silent).
+const STEP_HEAR_RADIUS: float = 340.0
+## Noises smaller than this make him turn and look; louder ones send him to search.
+const LOUD_NOISE: float = 600.0
+## Soldiers within this distance come when he starts a fight or fires.
+const CALL_RADIUS: float = 1100.0
+const SHOT_CALL_RADIUS: float = 900.0
+const BODY_CHECK_INTERVAL: float = 0.2
 ## Takedown: Kaia must be behind him, this close.
 const TAKEDOWN_RANGE: Vector2 = Vector2(120.0, 40.0)
 
@@ -74,6 +97,13 @@ var _cooldown: float = 0.0
 var _look_timer: float = 0.0
 var _shoot_anim: float = 0.0
 var _anim_info: Dictionary = {}
+var _burst_left: int = 0
+## Set after he finds a body or takes a hit: he stays quicker to spot Kaia.
+var _alerted: bool = false
+var _body_check: float = 0.0
+var _sweep_dir: int = 1
+var _sweep_center: float = 0.0
+var _reached_search_spot: bool = false
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var shape: CollisionShape2D = $Shape
@@ -102,6 +132,8 @@ func _physics_process(delta: float) -> void:
 	if sees_player:
 		last_known = player.global_position
 	_update_suspicion(player, delta)
+	_listen(player)
+	_look_for_bodies(delta)
 
 	match state:
 		State.PATROL:
@@ -141,7 +173,7 @@ func _update_suspicion(player: Kaia, delta: float) -> void:
 	if sees_player:
 		var dist: float = global_position.distance_to(player.global_position)
 		var rate: float = lerpf(DETECT_RATE_NEAR, DETECT_RATE_FAR, clampf(dist / VIEW_RANGE, 0.0, 1.0))
-		if state == State.SEARCH or Alarm.active:
+		if state == State.SEARCH or Alarm.active or _alerted:
 			rate *= 2.0
 		suspicion = minf(suspicion + rate * delta, 1.0)
 	elif state != State.COMBAT:
@@ -158,17 +190,62 @@ func _update_suspicion(player: Kaia, delta: float) -> void:
 func _can_see(player: Kaia) -> bool:
 	if not is_alive() or player.state == Kaia.State.DEATH:
 		return false
-	var eye: Vector2 = global_position + EYE
 	for target: Vector2 in [player.global_position + Vector2(0.0, -150.0), player.global_position + Vector2(0.0, -40.0)]:
-		var to: Vector2 = target - eye
-		if to.length() > VIEW_RANGE or to.x * facing <= 0.0:
-			continue
-		if absf(atan2(to.y, absf(to.x))) > VIEW_HALF_ANGLE:
-			continue
-		var query := PhysicsRayQueryParameters2D.create(eye, target, 1)
-		if get_world_2d().direct_space_state.intersect_ray(query).is_empty():
+		if _sees_point(target):
 			return true
 	return false
+
+
+## Inside the view cone and not behind world geometry.
+func _sees_point(target: Vector2) -> bool:
+	var eye: Vector2 = global_position + EYE
+	var to: Vector2 = target - eye
+	if to.length() > VIEW_RANGE or to.x * facing <= 0.0:
+		return false
+	if absf(atan2(to.y, absf(to.x))) > VIEW_HALF_ANGLE:
+		return false
+	var query := PhysicsRayQueryParameters2D.create(eye, target, 1)
+	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
+
+
+## Running feet behind him: turn and look.
+func _listen(player: Kaia) -> void:
+	if player == null or sees_player or not is_alive():
+		return
+	if not state in [State.PATROL, State.SUSPICIOUS, State.RETURN, State.SEARCH]:
+		return
+	if player.state == Kaia.State.RUN and player.is_on_floor() \
+			and global_position.distance_to(player.global_position) <= STEP_HEAR_RADIUS:
+		_hear(player.global_position)
+
+
+func _hear(position: Vector2) -> void:
+	_set_facing(position.x)
+	last_known = position
+	suspicion = maxf(suspicion, SUSPICIOUS_AT + 0.25)
+	if state in [State.PATROL, State.RETURN]:
+		_enter(State.SUSPICIOUS)
+
+
+## A comrade down where he can see it: search there and call the others.
+func _look_for_bodies(delta: float) -> void:
+	if not state in [State.PATROL, State.SUSPICIOUS, State.RETURN, State.SEARCH]:
+		return
+	_body_check -= delta
+	if _body_check > 0.0:
+		return
+	_body_check = BODY_CHECK_INTERVAL
+	for node: Node in get_tree().get_nodes_in_group(&"enemies"):
+		var other: ConcordSoldier = node as ConcordSoldier
+		if other == null or other == self or other.is_alive() or other.has_meta(&"discovered"):
+			continue
+		if _sees_point(other.global_position + Vector2(0.0, -40.0)):
+			other.set_meta(&"discovered", true)
+			_alerted = true
+			start_search(other.global_position)
+			_timer = BODY_SEARCH_TIME
+			Alarm.make_noise(global_position, CALL_RADIUS, other.global_position)
+			return
 
 
 # --- Behaviours ---------------------------------------------------------------
@@ -199,8 +276,9 @@ func _combat(player: Kaia, delta: float) -> void:
 		Alarm.report_sighting(last_known)
 		_set_facing(player.global_position.x)
 		var dist: float = absf(player.global_position.x - global_position.x)
+		var max_dist: float = lerpf(PREFERRED_DISTANCE.y, CLOSE_IN_DISTANCE, clampf(combat_time / CLOSE_IN_TIME, 0.0, 1.0))
 		var move: float = 0.0
-		if dist > PREFERRED_DISTANCE.y:
+		if dist > max_dist:
 			move = float(facing)
 		elif dist < PREFERRED_DISTANCE.x:
 			move = -float(facing)
@@ -208,10 +286,11 @@ func _combat(player: Kaia, delta: float) -> void:
 		_cooldown -= delta
 		if _cooldown <= 0.0:
 			_aim += delta
-			if _aim >= AIM_TIME:
+			if _burst_left > 0 or _aim >= (AIM_TIME_ALARM if Alarm.active else AIM_TIME):
 				_fire()
 	else:
 		_aim = 0.0
+		_burst_left = 0
 		_unseen_time += delta
 		_walk_to(last_known.x, CHASE_SPEED)
 		if _unseen_time >= LOSE_SIGHT_TIME:
@@ -220,14 +299,28 @@ func _combat(player: Kaia, delta: float) -> void:
 
 func _search(delta: float) -> void:
 	_timer -= delta
-	if absf(last_known.x - global_position.x) > 20.0 and _floor_ahead(int(signf(last_known.x - global_position.x))):
-		_walk_to(last_known.x, CHASE_SPEED if Alarm.active else WALK_SPEED)
-	else:
+	var speed: float = CHASE_SPEED if Alarm.active else WALK_SPEED
+	if not _reached_search_spot and absf(last_known.x - global_position.x) > 20.0 \
+			and _floor_ahead(int(signf(last_known.x - global_position.x))):
+		_walk_to(last_known.x, speed)
+		return
+	if not _reached_search_spot:
+		_reached_search_spot = true
+		_sweep_center = global_position.x
+		_look_timer = LOOK_AROUND_INTERVAL
+		velocity.x = 0.0
+	# Look around a moment, then sweep to one side, look again, sweep to the other.
+	if _look_timer > 0.0:
 		velocity.x = 0.0
 		_look_timer -= delta
-		if _look_timer <= 0.0:
-			_look_timer = LOOK_AROUND_INTERVAL
+		if _look_timer <= LOOK_AROUND_INTERVAL * 0.5 and _look_timer + delta > LOOK_AROUND_INTERVAL * 0.5:
 			facing = -facing
+		return
+	var goal: float = _sweep_center + SEARCH_SWEEP * _sweep_dir
+	if _walk_to(goal, WALK_SPEED) or not _floor_ahead(_sweep_dir):
+		velocity.x = 0.0
+		_sweep_dir = -_sweep_dir
+		_look_timer = LOOK_AROUND_INTERVAL
 	if _timer <= 0.0:
 		if Alarm.active:
 			_timer = SEARCH_TIME  # keep searching while the alarm is on
@@ -241,12 +334,18 @@ func start_search(position: Vector2) -> void:
 	if not is_alive():
 		return
 	last_known = position
+	_reached_search_spot = false
+	if state == State.SEARCH:
+		_timer = maxf(_timer, SEARCH_TIME)
 	_enter(State.SEARCH)
 
 
 func _fire() -> void:
 	_aim = 0.0
-	_cooldown = SHOT_COOLDOWN
+	if _burst_left <= 0:
+		_burst_left = BURST
+	_burst_left -= 1
+	_cooldown = BURST_GAP if _burst_left > 0 else SHOT_COOLDOWN
 	_shoot_anim = SHOOT_ANIM_TIME
 	if sprite_frames:
 		sprite.play(&"shoot")
@@ -263,10 +362,12 @@ func _fire() -> void:
 		var target: Vector2 = player.global_position + Vector2(0.0, -AIM_HEIGHT_CROUCH if player.is_crouched() else -AIM_HEIGHT)
 		var dx: float = absf(target.x - muzzle.x)
 		if dx > 1.0:
-			bullet.slope = clampf((target.y - muzzle.y) / dx, -MAX_AIM_SLOPE, MAX_AIM_SLOPE)
+			var spread: float = randf_range(-BURST_SPREAD, BURST_SPREAD)
+			bullet.slope = clampf((target.y - muzzle.y) / dx + spread, -MAX_AIM_SLOPE, MAX_AIM_SLOPE)
 	get_parent().add_child(bullet)
 	bullet.global_position = muzzle
 	Sfx.play_at(Sfx.PISTOL_SHOT, muzzle, 0.85, -3.0)  # a little deeper than Kaia's pistol
+	Alarm.make_noise(global_position, SHOT_CALL_RADIUS, last_known)
 	bullet.fired_from = global_position + Vector2(0.0, MUZZLE.y)
 
 
@@ -281,6 +382,7 @@ func take_damage(amount: int, from_x: float) -> void:
 	if player:
 		last_known = player.global_position
 	suspicion = 1.0
+	_alerted = true
 	if health == 0:
 		_die(State.DEAD)
 	else:
@@ -320,6 +422,9 @@ func _enter(new_state: State) -> void:
 	state = new_state
 	match new_state:
 		State.COMBAT:
+			# Shout for help: the soldiers nearby come to where he saw her.
+			Alarm.make_noise.call_deferred(global_position, CALL_RADIUS, last_known)
+			_burst_left = 0
 			combat_time = 0.0 if not Alarm.active else combat_time
 			_unseen_time = 0.0
 			_aim = 0.0
@@ -328,6 +433,7 @@ func _enter(new_state: State) -> void:
 		State.SEARCH:
 			_timer = SEARCH_TIME
 			_look_timer = LOOK_AROUND_INTERVAL
+			_reached_search_spot = false
 		State.PATROL:
 			_timer = 0.0
 	_update_sprite(true)
@@ -405,11 +511,15 @@ func _on_alarm_raised(position: Vector2) -> void:
 		start_search(position)
 
 
-func _on_noise(position: Vector2, radius: float) -> void:
+func _on_noise(position: Vector2, radius: float, target: Vector2) -> void:
 	if radius <= 0.0 or not is_alive() or state == State.COMBAT:
 		return
-	if global_position.distance_to(position) <= radius * HEARING_RADIUS_SCALE:
-		start_search(position)
+	if global_position.distance_to(position) > radius * HEARING_RADIUS_SCALE:
+		return
+	if radius < LOUD_NOISE:
+		_hear(target)
+	else:
+		start_search(target)
 
 
 # --- Placeholder visual (until the Gemini sheets exist) -----------------------

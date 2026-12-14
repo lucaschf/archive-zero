@@ -30,7 +30,7 @@ HUD_LEVEL_COMPLETE,Area cleared,Área concluída
 ACT1_LEVEL1_TITLE,"Halden, Outer District","Halden, Distrito Externo"
 ACT1_L1_HINT_MOVE,{move_left} {move_right} to move · {jump} to jump,{move_left} {move_right} para andar · {jump} para pular
 ACT1_L1_HINT_LEDGE,"Jump at a ledge to grab it, then {move_up} to climb up","Pule em direção a uma beirada para se agarrar, depois {move_up} para subir"
-ACT1_L1_HINT_STEALTH,"Soldiers only see what is in front of them. Get behind one and press {interact} for a silent takedown.","Soldados só enxergam o que está à frente. Chegue por trás e pressione {interact} para derrubá-lo em silêncio."
+ACT1_L1_HINT_STEALTH,"Soldiers only see what is in front of them, but they hear you running. Crouch, sneak up behind one and press {interact} for a silent takedown.","Soldados só enxergam o que está à frente, mas ouvem você correndo. Agache, chegue por trás e pressione {interact} para derrubá-lo em silêncio."
 ACT1_L1_HINT_LADDER,{move_up} {move_down} to climb ladders,{move_up} {move_down} para subir e descer escadas
 ACT1_L1_HINT_ALARM,"If a soldier spots you, take him down fast, or he will call for backup.","Se um soldado te vir, derrube-o rápido, ou ele vai chamar reforços."
 ACT1_L1_HINT_SHOOT,"{shoot} to fire. Ammo is scarce, and gunshots draw attention.","{shoot} para atirar. A munição é escassa e o tiro chama atenção."
