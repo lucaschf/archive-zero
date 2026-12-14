@@ -292,6 +292,7 @@ func _try_shoot() -> bool:
 	var origin: Marker2D = muzzle_crouch if crouched else muzzle
 	shot_fired.emit(global_position + Vector2(origin.position.x * facing, origin.position.y), float(facing))
 	Alarm.make_noise(global_position, SHOT_NOISE_RADIUS)
+	Sfx.play_at(Sfx.PISTOL_SHOT, global_position + Vector2(origin.position.x * facing, origin.position.y))
 	_enter(State.SHOOT, &"shoot_crouch" if crouched else &"shoot_stand")
 	return true
 

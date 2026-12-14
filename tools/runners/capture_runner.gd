@@ -12,6 +12,7 @@ extends Node
 ##   captures/kaia_contact_sheet.png   all animation strips stacked
 ##   captures/menu_<locale>.png, captures/settings_<locale>.png
 ##   captures/soldier_patrol.png, soldier_takedown.png, soldier_combat_alarm.png
+##   captures/bullets.png              rounds in flight and impact bursts, a few frames apart
 ## Metrics (flat background pass): feet offset from the floor, figure height, and the
 ## mirror error between facing right and left. Exit code 1 if a check fails.
 
@@ -45,6 +46,7 @@ func _run() -> void:
 
 	await _capture_ui()
 	await _capture_soldier()
+	await _capture_bullets()
 	await _capture_room_and_anims()
 
 	print("")
@@ -106,6 +108,45 @@ func _capture_soldier() -> void:
 	_save(_grab(), "soldier_combat_alarm")
 	room.queue_free()
 	get_tree().root.get_node("Alarm").reset()
+	await _frames(2)
+
+
+## Kaia shoots left while an enemy round dives into the floor in front of her (impact burst).
+func _capture_bullets() -> void:
+	var room: Node2D = (load(ROOM) as PackedScene).instantiate()
+	var enemies: Node2D = room.get_node("Enemies")
+	enemies.process_mode = Node.PROCESS_MODE_DISABLED
+	enemies.visible = false
+	get_tree().root.add_child(room)
+	var kaia: Kaia = room.get_node("Kaia")
+	kaia.input_enabled = false
+	kaia.get_node("Camera").position_smoothing_enabled = false
+	_teleport(kaia, KAIA_POS)
+	await _frames(30)
+	kaia._set_facing(-1)
+	var enemy_round: Node2D = (load("res://scripts/player/bullet.gd") as Script).new()
+	enemy_round.style = &"enemy"
+	enemy_round.collision_mask = 1
+	room.add_child(enemy_round)
+	enemy_round.slope = 0.5  # dives into the floor in front of her: shows the impact burst
+	enemy_round.global_position = kaia.global_position + Vector2(-260.0, -60.0)
+	kaia._try_shoot()
+	var shots: Array[Image] = []
+	for wait: int in [2, 3, 4]:
+		await _frames(wait)
+		shots.append(_grab().get_region(Rect2i(0, 420, 1200, 560)))
+	# Impact bursts of both colours on the crate face, one frame after they spawn.
+	for pair: Array in [[&"kaia", -1.0, Vector2(-170.0, -150.0)], [&"enemy", 1.0, Vector2(-170.0, -60.0)]]:
+		var round_: Node2D = (load("res://scripts/player/bullet.gd") as Script).new()
+		round_.style = pair[0]
+		round_.direction = pair[1]
+		room.add_child(round_)
+		round_._spawn_impact(kaia.global_position + pair[2])
+		round_.queue_free()
+	await _frames(1)
+	shots.append(_grab().get_region(Rect2i(0, 420, 1200, 560)))
+	_save(_stack(shots), "bullets")
+	room.queue_free()
 	await _frames(2)
 
 

@@ -255,6 +255,7 @@ func _fire() -> void:
 	bullet.collision_mask = 1 | 2
 	bullet.damage = BULLET_DAMAGE
 	bullet.color = Color(1.0, 0.35, 0.3)
+	bullet.style = &"enemy"
 	var muzzle: Vector2 = global_position + Vector2(MUZZLE.x * facing, MUZZLE.y)
 	var player: Kaia = _player()
 	if player:
@@ -265,6 +266,7 @@ func _fire() -> void:
 			bullet.slope = clampf((target.y - muzzle.y) / dx, -MAX_AIM_SLOPE, MAX_AIM_SLOPE)
 	get_parent().add_child(bullet)
 	bullet.global_position = muzzle
+	Sfx.play_at(Sfx.PISTOL_SHOT, muzzle, 0.85, -3.0)  # a little deeper than Kaia's pistol
 	bullet.fired_from = global_position + Vector2(0.0, MUZZLE.y)
 
 

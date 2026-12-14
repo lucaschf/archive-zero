@@ -834,5 +834,29 @@
         }
       ]
     }
-  }
+  },
+  "vfx": [
+    {
+      "source": "vfx/bullet_vfx.png",
+      "notes": "ChatGPT: Kaia round (cyan), enemy round (red), cyan and red impact bursts",
+      "items": [
+        {
+          "name": "bullet_kaia",
+          "size": 110
+        },
+        {
+          "name": "bullet_enemy",
+          "size": 110
+        },
+        {
+          "name": "impact_cyan",
+          "size": 96
+        },
+        {
+          "name": "impact_red",
+          "size": 96
+        }
+      ]
+    }
+  ]
 }
