@@ -67,6 +67,14 @@ Naming: `snake_case` for files and folders, `PascalCase` for node names and `cla
 6. Sound effects: raw takes go in `art/source/audio/`, the chosen one in `assets/audio/sfx/`; play them through the `Sfx` autoload (`Sfx.play_at(stream, position, pitch)`).
 7. Sheets with `"status": "redo"` are used as placeholders and listed in the session report.
 
+### Level geometry rule: whole pieces, never tiles
+
+Levels are built from whole hand-painted pieces placed as scenes, **not** from a tile grid. This applies even when a Gemini sheet is named `*_tiles`:
+
+- Every new environment sheet goes in the manifest as `"type": "sprites"` (one PNG per piece, cut by its own mask), never `"type": "tiles"`. Do not slice art into 128 px cells, make it seamless, or add it to a TileSet.
+- Platforms, floors, walls, columns and ladders are placed in the level as instances of `scenes/levels/<env>/<piece>.tscn` (`_solid` for blocking ones). Long floors are several pieces side by side or overlapping, not repeated tiles.
+- The old `ruins_tiles` TileSet (`build_tileset.gd`) is legacy: do not extend it or use it in new levels.
+
 ## Art requests (when something must be regenerated)
 
 Write the prompt in English for Lucas to paste into Gemini. Every prompt ends with this block, unchanged:
