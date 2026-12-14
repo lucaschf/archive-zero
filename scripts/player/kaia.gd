@@ -167,6 +167,7 @@ func _try_ladder(on_floor: bool) -> bool:
 			velocity = Vector2.ZERO
 			_set_world_collision(false)
 			_enter(State.CLIMB)
+			reset_physics_interpolation()
 			return true
 	return false
 
@@ -193,11 +194,13 @@ func _climb() -> void:
 		_enter(State.AIR)
 	elif vertical < 0.0 and global_position.y <= _ladder.position.y:
 		global_position.y = _ladder.position.y - 1.0  # step onto the floor at the top
+		reset_physics_interpolation()
 		velocity = Vector2.ZERO
 		_set_world_collision(true)
 		_enter(State.IDLE)
 	elif vertical > 0.0 and global_position.y >= _ladder.end.y:
 		global_position.y = _ladder.end.y - 1.0
+		reset_physics_interpolation()
 		_set_world_collision(true)
 		_enter(State.IDLE)
 
@@ -217,6 +220,7 @@ func _try_ledge() -> bool:
 				continue  # ledge too low: hanging would put her feet in the floor
 			_ledge = corner
 			global_position = hang
+			reset_physics_interpolation()
 			velocity = Vector2.ZERO
 			_enter(State.LEDGE_HANG)
 			return true
@@ -225,6 +229,7 @@ func _try_ledge() -> bool:
 
 func _finish_ledge_climb() -> void:
 	global_position = _ledge + Vector2(CLIMB_FORWARD * facing, -1.0)
+	reset_physics_interpolation()
 	velocity = Vector2.ZERO
 	_set_world_collision(true)
 	_enter(State.IDLE)
@@ -325,6 +330,7 @@ func takedown_target() -> ConcordSoldier:
 func _start_takedown(target: ConcordSoldier) -> void:
 	var side: float = signf(global_position.x - target.global_position.x)
 	global_position.x = target.global_position.x + side * TAKEDOWN_GAP
+	reset_physics_interpolation()
 	velocity = Vector2.ZERO
 	_set_facing(-int(side))
 	target.knock_out()

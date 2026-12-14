@@ -469,6 +469,10 @@ locale/translations=PackedStringArray("res://locale/strings.en.translation", "re
 2d_physics/layer_2="player"
 2d_physics/layer_3="enemies"
 
+[physics]
+
+common/physics_interpolation=true
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

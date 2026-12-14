@@ -212,8 +212,8 @@ shape = SubResource("Shape_ground")
 offset_left = -6200.0
 offset_top = -20.0
 offset_right = 6200.0
-offset_bottom = 200.0
-color = Color(0.13, 0.08, 0.05, 1)
+offset_bottom = 400.0
+color = Color(0.3, 0.15, 0.08, 1)
 
 [node name="Sprite" type="Sprite2D" parent="Ground"]
 texture_repeat = 2
@@ -490,7 +490,8 @@ position = Vector2(0, -160)
 limit_left = 0
 limit_top = -300
 limit_right = 12000
-limit_bottom = 1100
+limit_bottom = 985
+process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0
 
