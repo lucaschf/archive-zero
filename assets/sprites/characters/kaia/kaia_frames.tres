@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_ledge_climb_v2/kaia_ledge_climb_v2_sheet.png" id="10_2p40k"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_punch/kaia_punch_sheet.png" id="11_c4dfv"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_roll/kaia_roll_sheet.png" id="12_slqto"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_run_v5/kaia_run_v5_sheet.png" id="13_1yjt0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_run_hip/kaia_run_hip_sheet.png" id="13_1yjt0"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_shoot/kaia_shoot_sheet.png" id="14_1f1qp"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_takedown/kaia_takedown_sheet.png" id="15_drmrn"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/kaia/kaia_wall_cover/kaia_wall_cover_sheet.png" id="16_bdc2d"]
@@ -269,25 +269,29 @@ region = Rect2(692, 0, 173, 176)
 atlas = ExtResource("12_slqto")
 region = Rect2(865, 0, 173, 176)
 
-[sub_resource type="AtlasTexture" id="run_run_v5_00"]
+[sub_resource type="AtlasTexture" id="run_run_hip_00"]
 atlas = ExtResource("13_1yjt0")
-region = Rect2(0, 0, 171, 273)
+region = Rect2(0, 0, 239, 275)
 
-[sub_resource type="AtlasTexture" id="run_run_v5_01"]
+[sub_resource type="AtlasTexture" id="run_run_hip_01"]
 atlas = ExtResource("13_1yjt0")
-region = Rect2(2394, 0, 171, 273)
+region = Rect2(239, 0, 239, 275)
 
-[sub_resource type="AtlasTexture" id="run_run_v5_02"]
+[sub_resource type="AtlasTexture" id="run_run_hip_02"]
 atlas = ExtResource("13_1yjt0")
-region = Rect2(342, 0, 171, 273)
+region = Rect2(478, 0, 239, 275)
 
-[sub_resource type="AtlasTexture" id="run_run_v5_03"]
+[sub_resource type="AtlasTexture" id="run_run_hip_03"]
 atlas = ExtResource("13_1yjt0")
-region = Rect2(1368, 0, 171, 273)
+region = Rect2(717, 0, 239, 275)
 
-[sub_resource type="AtlasTexture" id="run_run_v5_04"]
+[sub_resource type="AtlasTexture" id="run_run_hip_04"]
 atlas = ExtResource("13_1yjt0")
-region = Rect2(1539, 0, 171, 273)
+region = Rect2(1912, 0, 239, 275)
+
+[sub_resource type="AtlasTexture" id="run_run_hip_05"]
+atlas = ExtResource("13_1yjt0")
+region = Rect2(2151, 0, 239, 275)
 
 [sub_resource type="AtlasTexture" id="shoot_crouch_shoot_00"]
 atlas = ExtResource("14_1f1qp")
@@ -619,19 +623,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("run_run_v5_00")
+"texture": SubResource("run_run_hip_00")
 }, {
 "duration": 1.0,
-"texture": SubResource("run_run_v5_01")
+"texture": SubResource("run_run_hip_01")
 }, {
 "duration": 1.0,
-"texture": SubResource("run_run_v5_02")
+"texture": SubResource("run_run_hip_02")
 }, {
-"duration": 1.5,
-"texture": SubResource("run_run_v5_03")
+"duration": 1.0,
+"texture": SubResource("run_run_hip_03")
 }, {
-"duration": 1.5,
-"texture": SubResource("run_run_v5_04")
+"duration": 1.0,
+"texture": SubResource("run_run_hip_04")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_run_hip_05")
 }],
 "loop": 1,
 "name": &"run",
@@ -795,9 +802,9 @@ metadata/anim_info = {
 "width": 173.0
 },
 &"run": {
-"offset": Vector2(-94, -265),
+"offset": Vector2(-135, -267),
 "pivot": "feet",
-"width": 171.0
+"width": 239.0
 },
 &"shoot_crouch": {
 "offset": Vector2(-77, -241),

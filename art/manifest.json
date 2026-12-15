@@ -31,42 +31,34 @@
           ]
         },
         {
-          "name": "kaia_run_v5",
-          "source": "kaia_run_v5.jpg",
+          "name": "kaia_run_hip",
+          "source": "kaia_run_hip.jpg",
           "sources": [
-            "kaia_run_v5.jpg",
-            "kaia_run_v5_extra.jpg",
-            "kaia_run_v6.jpg"
+            "kaia_run_hip.jpg",
+            "kaia_run_hip_arms.jpg"
           ],
           "source_scale": {
-            "kaia_run_v5_extra.jpg": 0.79,
-            "kaia_run_v6.jpg": 0.81
+            "kaia_run_hip_arms.jpg": 0.475
           },
-          "expected": 16,
+          "expected": 10,
           "status": "ok",
-          "head_ratio": 4.45,
+          "head_ratio": 4.26,
           "animations": [
             {
               "name": "run",
               "frames": [
                 0,
-                14,
+                1,
                 2,
+                3,
                 8,
                 9
               ],
               "fps": 10,
-              "loop": true,
-              "durations": [
-                1,
-                1,
-                1,
-                1.5,
-                1.5
-              ]
+              "loop": true
             }
           ],
-          "notes": "Run cycle joined from three Gemini images (Gemini puts the holster on the leg that is acting, so each image only gives some of the poses). Cycle: 0 holster-leg contact (v5), 14 holster leg standing with the far leg kicked up behind (v6 frame 5), 2 holster toe-off with the far knee up (v5), 8 far leg standing with the holster leg kicked up behind (v5_extra), 9 far toe-off with the holster knee up (v5_extra). The holster leg has 3 ground frames and the far leg 2, so durations hold the far-leg frames 1.5x: both steps last the same and the planted boot moves about 50 px per tick in both, close to the run speed (52 px per tick at 520 px/s, 10 fps). v5 frame 3 was dropped (holster toe still down, a fourth ground frame that made her limp). source_scale matches each image to the v5 figure height."
+          "notes": "Run with the pistol in a belt holster on the hip, so both legs look the same and Gemini can draw a symmetric cycle (with the holster on the thigh it always put the holster leg in front). kaia_run_hip.jpg frames 0-3: contact, support with the other leg kicked up, knee up, next contact (4-7 are copies, unused). kaia_run_hip_arms.jpg: frames 1 and 2 again with the arms exchanged, for the second step; drawn about 2.1x bigger, so source_scale shrinks it."
         },
         {
           "source": "kaia_jump_v2.png",
