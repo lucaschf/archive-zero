@@ -32,15 +32,8 @@
         },
         {
           "name": "kaia_run_hip",
-          "source": "kaia_run_hip.jpg",
-          "sources": [
-            "kaia_run_hip.jpg",
-            "kaia_run_hip_arms.jpg"
-          ],
-          "source_scale": {
-            "kaia_run_hip_arms.jpg": 0.475
-          },
-          "expected": 10,
+          "source": "kaia_run_hip_edit.jpg",
+          "expected": 8,
           "status": "ok",
           "head_ratio": 4.26,
           "animations": [
@@ -50,15 +43,15 @@
                 0,
                 1,
                 2,
-                3,
-                8,
-                9
+                4,
+                5,
+                6
               ],
               "fps": 10,
               "loop": true
             }
           ],
-          "notes": "Run with the pistol in a belt holster on the hip, so both legs look the same and Gemini can draw a symmetric cycle (with the holster on the thigh it always put the holster leg in front). kaia_run_hip.jpg frames 0-3: contact, support with the other leg kicked up, knee up, next contact (4-7 are copies, unused). kaia_run_hip_arms.jpg: frames 1 and 2 again with the arms exchanged, for the second step; drawn about 2.1x bigger, so source_scale shrinks it."
+          "notes": "Run with the pistol in a belt holster on the hip, so both legs look the same. Gemini drew one step in kaia_run_hip.jpg (frames 0-3, copied as 4-7); kaia_run_hip_edit.jpg is its edit of that same image with only the arms swapped in 4-7. The cycle is contact, support, knee up for each step (0,1,2 then 4,5,6), so the second step is the first one with the other arm forward."
         },
         {
           "source": "kaia_jump_v2.png",
