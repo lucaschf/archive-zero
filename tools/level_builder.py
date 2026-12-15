@@ -20,10 +20,22 @@ BACK_SCALE = 0.85
 BACK_RISE = 14  # back props stand a little up the street surface, as if further away
 WALL_W, WALL_H = 437, 443  # interior wall section
 LADDER_W, LADDER_H = 139, 265  # interior ladder section
-LADDER_TOP_RAIL = 50
+LADDER_TOP_RAIL = 50  # rails stick out this far above the floor they lead to
 STOREY = 660  # floor to floor inside a building: a 372 px slab and 288 px of headroom
-SLAB_DEPTH = 372
-PLUG_H = 425  # interior column art  # rails stick out this far above the floor they lead to
+SLAB_DEPTH = 372  # interior slabs: walkable top to the underside of their steel beam
+PLUG_H = 425  # interior column art
+# Apartment rooms (Level.apartment): one row of wall sections per storey, scaled so each fills
+# the headroom, from just behind the floor to just behind the beam above.
+APT_W, APT_H = 437, 522  # apartment wall section art
+ROOM_TUCK = 16  # wall bottom hidden behind the floor
+ROOM_OVER = 32  # wall top hidden behind the beam above: less than the door frames' 50 px (scaled)
+ROOM_H = STOREY - SLAB_DEPTH + ROOM_TUCK + ROOM_OVER
+ROOM_SCALE = ROOM_H / APT_H  # 0.644: the doorways come out a little taller than Kaia
+PILLAR_W = 70  # concrete pillar between two rooms, over the seam
+ROOM_GAP = 50  # space the pillar takes between rooms (it overlaps each by 10 px)
+# Where the dark opening of each wall with a doorway is, from the section's left edge (art px).
+DOORWAYS = {"door": 40, "kids": 392}
+FLOOR_BAND = "Color(0.85, 0.74, 0.66, 1)"  # concrete between two storeys, behind the slabs
 
 
 def v(x: float, y: float) -> str:
@@ -155,6 +167,66 @@ class Level:
                     self.sprite(node, f"ruins_interior/{tex}", x, y, name, corner=True, flip=(c + r) % 2 == 1)
         edges("Right", x0 + columns * (WALL_W - 4) - 4, False, columns - 1)
 
+    def apartment(self, x0: float, x1: float, floors: list[float], roof: float,
+                  rooms: list[list[list[str]]], modulate: str, name: str = "Interior") -> dict[float, list[float]]:
+        """An apartment block's backdrop from x0 to x1: for each floor in `floors` (whose slab
+        above is one STOREY up), a row of rooms scaled to fill its headroom, with a concrete
+        pillar between rooms so no two wallpapers meet; ruined wall tops above `roof`; concrete
+        behind the slabs; jagged edges on both sides. `rooms[i]` lists floor i's rooms, each a
+        list of apartment wall names (ruins_apartment_interior/apt_wall_<name>), repeated until
+        x1. Returns the x of every dark doorway on each floor, for hiding spots."""
+        self.node(name, type_="Node2D", z_index="-4")
+        tex = lambda n: self.res("Texture2D", TEX.format(n))  # noqa: E731
+        w = APT_W * ROOM_SCALE
+        doors: dict[float, list[float]] = {}
+        # Concrete behind every slab, so holes in a floor show the building, not the sky.
+        for k, slab in enumerate([f - STOREY for f in floors]):
+            band = SLAB_DEPTH - ROOM_OVER + 4
+            x, i = x0, 0
+            while x < x1:
+                self.node(f"Band{k}_{i}", name, "Sprite2D", modulate=FLOOR_BAND, position=v(x, slab),
+                          texture=tex("ruins_interior/interior_wall"), centered="false", region_enabled="true",
+                          region_rect=f"Rect2(0, 0, {WALL_W}, {band:g})")
+                x += WALL_W - 4
+                i += 1
+        for k, floor in enumerate(floors):
+            top = floor + ROOM_TUCK - ROOM_H
+            doors[floor] = []
+            x, r, i = x0, 0, 0
+            while True:
+                room = rooms[k][r % len(rooms[k])]
+                if x + len(room) * w > x1 + 200:  # the right edge hides up to 200 px
+                    break
+                if r:
+                    self.node(f"Pillar{k}_{r}", name, "Sprite2D", modulate=modulate,
+                              position=v(x - ROOM_GAP / 2, top + ROOM_H / 2), texture=tex("ruins_interior/interior_column"),
+                              scale=v(PILLAR_W / 200, ROOM_H / PLUG_H))
+                for wall in room:
+                    self.node(f"Room{k}_{i}", name, "Sprite2D", modulate=modulate, position=v(x, top),
+                              texture=tex("ruins_apartment_interior/apt_wall_" + wall), centered="false",
+                              scale=v(ROOM_SCALE, ROOM_SCALE))
+                    if wall in DOORWAYS:
+                        doors[floor].append(round(x + DOORWAYS[wall] * ROOM_SCALE))
+                    x += w - 2
+                    i += 1
+                x += ROOM_GAP
+                r += 1
+        # The roof is open: broken wall tops stand on it.
+        x, i = x0, 0
+        while x < x1:
+            self.sprite(f"RoofWall{i}", "ruins_interior/interior_wall_broken", x, roof + ROOM_TUCK - 276, name,
+                        corner=True, flip=i % 2 == 1)
+            x += WALL_W - 4
+            i += 1
+        # Jagged edges, floor to roof.
+        for side, ex, flip in (("Left", x0 - 258, True), ("Right", x1 - 4, False)):
+            ys = [GROUND - 444]
+            while ys[-1] > roof + ROOM_TUCK - 276:
+                ys.append(max(ys[-1] - 440, roof + ROOM_TUCK - 276))
+            for k, y in enumerate(ys):
+                self.sprite(f"Edge{side}{k}", "ruins_interior/interior_wall_edge", ex, y, name, corner=True, flip=flip)
+        return doors
+
     def ground(self) -> None:
         end = self.end
         self.node("Ground", type_="StaticBody2D", position=v(end / 2, GROUND + 100))
@@ -234,6 +306,17 @@ class Level:
         for name, x, *floor in spawns:
             self.node(name, "Enemies", "Marker2D", position=v(x, floor[0] if floor else GROUND),
                       groups=["reinforcement_spawn"])
+
+    def hiding_spots(self, items: list[tuple[str, float, float]], width: float = 110) -> None:
+        """Dark niches Kaia can hide in: (name, x of the niche's center, floor y). Place them on
+        the dark openings the walls already have (open doorways, alcoves)."""
+        self.node("HidingSpots", type_="Node2D")
+        script = self.res("Script", "res://scripts/levels/hiding_spot.gd")
+        for name, x, y in items:
+            self.node(name, "HidingSpots", "Area2D", position=v(x, y), collision_layer="0", collision_mask="0",
+                      monitoring="false", monitorable="false", script=script)
+            self.node("Shape", f"HidingSpots/{name}", "CollisionShape2D", position=v(0, -130),
+                      shape=self.rect(f"Shape_{name}", width, 260))
 
     def flow(self) -> None:
         self.node("Flow", type_="Node2D")

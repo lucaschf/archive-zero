@@ -1,6 +1,7 @@
 class_name Kaia
 extends CharacterBody2D
-## Player controller: movement, jump, crouch, melee, pistol, grenades, ladders, ledges, hurt and death.
+## Player controller: movement, jump, crouch, melee, pistol, grenades, ladders, ledges, hiding,
+## hurt and death.
 ## The node origin is Kaia's feet. The sprite uses SpriteFrames built by
 ## tools/build_spriteframes.gd (centered = false, per-animation offset in metadata).
 
@@ -10,9 +11,10 @@ signal shot_fired(origin: Vector2, direction: float)
 signal grenades_changed(grenades: int)
 signal grenade_thrown(origin: Vector2, velocity: Vector2)
 signal died
+signal hiding_changed(hidden: bool)
 
 enum State { IDLE, RUN, JUMP_TAKEOFF, AIR, LAND, CROUCH, CROUCH_WALK, PUNCH, KICK, SHOOT, HURT, DEATH, TAKEDOWN,
-	CLIMB, LEDGE_HANG, LEDGE_CLIMB, CROUCH_DOWN, STAND_UP, ROLL, AIM, THROW }
+	CLIMB, LEDGE_HANG, LEDGE_CLIMB, CROUCH_DOWN, STAND_UP, ROLL, AIM, THROW, HIDE }
 
 const RUN_SPEED: float = 520.0
 const CROUCH_SPEED: float = 220.0
@@ -54,6 +56,10 @@ const CLIMB_FORWARD: float = 60.0  # where the feet land past the corner after l
 const REGRAB_DELAY: float = 0.35
 const LEDGE_MIN_FALL: float = 200.0  # grab only once rising slower than this (px/s)
 ## Roll: a fast dodge along the ground, low (crouch shape) and invulnerable for most of it.
+## Hiding spots: Area2D nodes in group "hiding_spot" (HidingSpot). Up steps into the shadow.
+const HIDE_TINT: Color = Color(0.2, 0.19, 0.24, 1.0)
+const HIDE_FADE: float = 0.2
+
 const ROLL_SPEED: float = 760.0
 const ROLL_TIME: float = 0.5
 const ROLL_INVULNERABLE: float = 0.4
@@ -120,6 +126,9 @@ var _air_speed: float = 0.0  # fall speed just before touching down
 var _squash_tween: Tween
 var _aim_crouched: bool = false
 var _throw_left: float = 0.0
+## Set when a soldier watched her step into the hiding spot: it does not hide her then.
+var _hide_seen: bool = false
+var _tint_tween: Tween
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var stand_shape: CollisionShape2D = $StandShape
@@ -131,6 +140,11 @@ var _throw_left: float = 0.0
 ## True while crouched (standing still or walking), when the body is shorter.
 func is_crouched() -> bool:
 	return state in [State.CROUCH, State.CROUCH_WALK, State.CROUCH_DOWN]
+
+
+## True while she is in a hiding spot no soldier saw her step into: soldiers cannot see her.
+func is_hidden() -> bool:
+	return state == State.HIDE and not _hide_seen
 
 
 ## True while nothing can hurt her (right after a hit, or in the middle of a roll).
@@ -171,6 +185,8 @@ func _physics_process(delta: float) -> void:
 			_ground_move(dir, RUN_SPEED, delta)
 			if _try_ladder(on_floor):
 				pass
+			elif _try_hide(on_floor):
+				pass
 			elif not _try_ground_actions(on_floor):
 				if not on_floor:
 					_enter(State.AIR)
@@ -181,7 +197,9 @@ func _physics_process(delta: float) -> void:
 					_enter(State.RUN if dir != 0.0 else State.IDLE)
 		State.CROUCH, State.CROUCH_WALK, State.CROUCH_DOWN:
 			_ground_move(dir, CROUCH_SPEED, delta)
-			if _pressed(&"roll") and on_floor and _try_roll(dir):
+			if _try_hide(on_floor):
+				pass
+			elif _pressed(&"roll") and on_floor and _try_roll(dir):
 				pass
 			elif _pressed(&"grenade") and on_floor and _start_aim(true):
 				pass
@@ -256,6 +274,8 @@ func _physics_process(delta: float) -> void:
 				_enter(State.CROUCH if _aim_crouched else State.IDLE)
 		State.TAKEDOWN:
 			_ground_move(0.0, RUN_SPEED, delta)
+		State.HIDE:
+			_hide(dir, on_floor, delta)
 		State.HURT:
 			velocity.x = move_toward(velocity.x, 0.0, FRICTION * 0.25 * delta)
 		State.DEATH:
@@ -303,6 +323,52 @@ func _cancel_attack(dir: float, on_floor: bool) -> void:
 		return
 	if dir != 0.0 and on_floor:
 		_enter(State.RUN)
+
+
+# --- Hiding -------------------------------------------------------------------
+
+## Steps into the shadow when up is pressed inside a hiding spot.
+func _try_hide(on_floor: bool) -> bool:
+	if not on_floor or not _pressed(&"move_up"):
+		return false
+	for node: Node in get_tree().get_nodes_in_group(&"hiding_spot"):
+		var rect: Rect2 = (node as HidingSpot).area()
+		if rect.has_point(global_position + Vector2(0.0, -1.0)):
+			# A soldier looking at her right now sees where she went.
+			_hide_seen = false
+			for enemy: Node in get_tree().get_nodes_in_group(&"enemies"):
+				var soldier: ConcordSoldier = enemy as ConcordSoldier
+				if soldier and soldier.is_alive() and soldier.sees_player:
+					_hide_seen = true
+			global_position.x = rect.get_center().x
+			reset_physics_interpolation()
+			velocity.x = 0.0
+			_enter(State.HIDE)
+			return true
+	return false
+
+
+## Keeps still in the shadow; a move, jump, attack or down steps back out. A takedown works
+## straight from the niche, on a soldier who just walked past.
+func _hide(dir: float, on_floor: bool, delta: float) -> void:
+	velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
+	var leave: bool = dir != 0.0 or _jump_buffer > 0.0 or _crouch_held()
+	for action: StringName in [&"interact", &"punch", &"kick", &"shoot", &"roll", &"grenade"]:
+		leave = leave or _pressed(action)
+	if not leave:
+		return
+	_enter(State.IDLE)
+	if not _try_ground_actions(on_floor) and dir != 0.0:
+		_enter(State.RUN)
+
+
+## Fades her into the shadow, or back out of it.
+func _set_shadowed(shadowed: bool) -> void:
+	if _tint_tween:
+		_tint_tween.kill()
+	_tint_tween = create_tween()
+	_tint_tween.tween_property(sprite, ^"modulate", HIDE_TINT if shadowed else Color.WHITE, HIDE_FADE)
+	hiding_changed.emit(shadowed)
 
 
 # --- Ladders and ledges -------------------------------------------------------
@@ -637,6 +703,8 @@ func _crouch_down_from(frame: int) -> void:
 func _enter(new_state: State, anim_override: StringName = &"") -> void:
 	var previous: State = state
 	state = new_state
+	if (new_state == State.HIDE) != (previous == State.HIDE):
+		_set_shadowed(new_state == State.HIDE)
 	var crouched: bool = new_state in [State.CROUCH, State.CROUCH_WALK, State.CROUCH_DOWN, State.ROLL] \
 		or (new_state == State.SHOOT and anim_override == &"shoot_crouch") \
 		or (new_state in [State.AIM, State.THROW] and _aim_crouched)

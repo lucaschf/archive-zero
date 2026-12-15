@@ -64,6 +64,7 @@ DLG_KAIA_SCHOOL_BAG_01,"Echo... there's a school bag in here. Packed. Lunch box 
 DLG_ECHO_SCHOOL_BAG_01,"They told the families to be ready at the gates. The buses never came.","Mandaram as famílias esperar nos portões. Os ônibus nunca vieram."
 DLG_KAIA_SCHOOL_BAG_02,"Every report I read said the evacuation was complete.","Todo relatório que eu li dizia que a evacuação foi completa."
 DLG_ECHO_SCHOOL_BAG_02,"Those reports were written before anyone left. Keep moving.","Esses relatórios foram escritos antes de alguém sair. Continue andando."
+ACT1_L2_HINT_HIDE,"Dark doorways hide you: {move_up} to step into the shadow and keep still. Not if a soldier sees you go in.","Portas escuras te escondem: {move_up} para entrar na sombra e ficar imóvel. Não funciona se um soldado te vir entrando."
 ACT1_LEVEL3_TITLE,"Halden, Freight Yard","Halden, Pátio de Cargas"
 BOSS_HAULER,The Hauler,O Carregador
 ACT1_L3_HINT_CRANE,"Its armour stops bullets. {shoot} a crane's winch to drop its container on it.","A blindagem para as balas. {shoot} no guincho de um guindaste para derrubar o contêiner em cima dele."
