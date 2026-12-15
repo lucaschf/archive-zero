@@ -1,0 +1,100 @@
+{
+  "name": "kaia_run_v5",
+  "source": "archive_zero_kaia_run_v5_joined.png",
+  "frame_size": [
+    168,
+    266
+  ],
+  "frame_count": 10,
+  "pivot": {
+    "x": 92,
+    "y": 258,
+    "note": "y is the feet baseline"
+  },
+  "scale_from_source": 0.34174,
+  "fps": 10,
+  "facing": "right",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 168,
+      "h": 266,
+      "src_bottom": 364.98
+    },
+    {
+      "index": 1,
+      "x": 168,
+      "y": 0,
+      "w": 168,
+      "h": 266,
+      "src_bottom": 366.34
+    },
+    {
+      "index": 2,
+      "x": 336,
+      "y": 0,
+      "w": 168,
+      "h": 266,
+      "src_bottom": 365.66
+    },
+    {
+      "index": 3,
+      "x": 504,
+      "y": 0,
+      "w": 168,
+      "h": 266,
+      "src_bottom": 364.64
+    },
+    {
+      "index": 4,
+      "x": 672,
+      "y": 0,
+      "w": 168,
+      "h": 266,
+      "src_bottom": 364.98
+    },
+    {
+      "index": 5,
+      "x": 840,
+      "y": 0,
+      "w": 168,
+      "h": 266,
+      "src_bottom": 366.34
+    },
+    {
+      "index": 6,
+      "x": 1008,
+      "y": 0,
+      "w": 168,
+      "h": 266,
+      "src_bottom": 365.66
+    },
+    {
+      "index": 7,
+      "x": 1176,
+      "y": 0,
+      "w": 168,
+      "h": 266,
+      "src_bottom": 362.93
+    },
+    {
+      "index": 8,
+      "x": 1344,
+      "y": 0,
+      "w": 168,
+      "h": 266,
+      "src_bottom": 270.32
+    },
+    {
+      "index": 9,
+      "x": 1512,
+      "y": 0,
+      "w": 168,
+      "h": 266,
+      "src_bottom": 267.58
+    }
+  ],
+  "warnings": []
+}

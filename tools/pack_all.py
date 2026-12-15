@@ -29,15 +29,21 @@ from sprite_pack import pack  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def _join_sources(paths: list[Path], cuts: dict | None = None) -> str:
+def _join_sources(paths: list[Path], cuts: dict | None = None, scales: dict | None = None) -> str:
     """Puts several Gemini images of one animation side by side (in memory, never in art/):
-    Gemini draws at most 8 frames per image, so a longer cycle comes in parts."""
+    Gemini draws at most 8 frames per image, so a longer cycle comes in parts.
+    "source_scale": {"<file>": factor} resizes one image first, for a part Gemini drew at
+    another size (the head ruler takes one median for the whole joined sheet)."""
     imgs = [cv2.imread(str(p), cv2.IMREAD_COLOR) for p in paths]
     # "cuts": {"<file>": [x, ...]} paints a thin green column at x (source px) to split two
     # frames Gemini drew touching (a boot tip over the next frame's heel).
     for p, img in zip(paths, imgs):
         for x in (cuts or {}).get(p.name, []):
             img[:, x - 2:x + 2] = (0, 255, 0)
+    for k, p in enumerate(paths):
+        f = (scales or {}).get(p.name, 1.0)
+        if f != 1.0:
+            imgs[k] = cv2.resize(imgs[k], None, fx=f, fy=f, interpolation=cv2.INTER_AREA)
     h = max(i.shape[0] for i in imgs)
     green = (0, 255, 0)
     parts = []
@@ -68,7 +74,7 @@ def main() -> int:
             image = str(ROOT / spec["source_dir"] / sheet["source"])
             if "sources" in sheet:
                 image = _join_sources([ROOT / spec["source_dir"] / s for s in sheet["sources"]],
-                                      sheet.get("cuts", {}))
+                                      sheet.get("cuts", {}), sheet.get("source_scale", {}))
             meta = pack(image, name, str(out),
                         height=opt["height"], scale_by=opt["scale_by"], anchor=opt["anchor"],
                         fps=opt["fps"], expected=sheet.get("expected"),
