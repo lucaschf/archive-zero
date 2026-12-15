@@ -56,7 +56,7 @@ Act I's lesson in hiding: open doorways and alcoves are dark enough to vanish in
 - **Hide:** standing in a niche, press `move_up`: Kaia steps to its center and fades into the shadow. She keeps still; any move, jump, attack or down steps her back out.
 - **Unseen:** no soldier sees her there, even looking straight at the niche, and searching soldiers walk past without feeling her close by. A soldier who walks past and turns his back can be taken down straight from the niche.
 - **Not in plain sight:** if any soldier sees her at the moment she steps in, the niche does not hide her.
-- **Placement:** niches sit on dark openings the wall art already has (`HidingSpot` areas, `Level.hiding_spots` in the level scripts; `Level.apartment` returns its doorways). Act I level 2: four doorways in the apartment block, each where a guard's beat ends or passes (children's room and flat on the first floor, ground floor, second floor), with the tutorial hint at the children's room.
+- **Placement:** niches sit on dark openings the wall art already has (`HidingSpot` areas, `Level.hiding_spots` in the level scripts; `Level.apartment` returns its doorways). Act I level 2: three doorways in the apartment block, one per floor, each where a guard's beat ends or passes, with the tutorial hint at the first floor's.
 
 ## Grenades
 

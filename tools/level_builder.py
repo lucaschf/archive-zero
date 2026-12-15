@@ -33,8 +33,11 @@ ROOM_H = STOREY - SLAB_DEPTH + ROOM_TUCK + ROOM_OVER
 ROOM_SCALE = ROOM_H / APT_H  # 0.644: the doorways come out a little taller than Kaia
 PILLAR_W = 70  # concrete pillar between two rooms, over the seam
 ROOM_GAP = 50  # space the pillar takes between rooms (it overlaps each by 10 px)
-# Where the dark opening of each wall with a doorway is, from the section's left edge (art px).
-DOORWAYS = {"door": 40, "kids": 392}
+# Gemini drew both apartment doorways cut by the edge of their image: the children's room's
+# on its right edge (left jamb only), the flat's on its left edge (door leaf and right jamb).
+# Side by side, "kids" then "door", they make one whole doorway between two rooms; never put
+# either next to a pillar. The doorway's center, from the "door" section's left edge (art px):
+DOORWAYS = {"door": 0}
 FLOOR_BAND = "Color(0.85, 0.74, 0.66, 1)"  # concrete between two storeys, behind the slabs
 
 

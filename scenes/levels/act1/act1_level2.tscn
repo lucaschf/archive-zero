@@ -10,11 +10,11 @@
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_walls/wall_b.png" id="8_wall_b"]
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_walls_2/wall_office.png" id="9_wall_office"]
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_interior/interior_wall.png" id="10_interior_wall"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_apartment_interior/apt_wall_door.png" id="11_apt_wall_door"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_apartment_interior/apt_wall_kitchen.png" id="12_apt_wall_kitchen"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_interior/interior_column.png" id="13_interior_column"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_apartment_interior/apt_wall_window.png" id="14_apt_wall_window"]
-[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_apartment_interior/apt_wall_kids.png" id="15_apt_wall_kids"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_apartment_interior/apt_wall_window.png" id="11_apt_wall_window"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_interior/interior_column.png" id="12_interior_column"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_apartment_interior/apt_wall_kids.png" id="13_apt_wall_kids"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_apartment_interior/apt_wall_door.png" id="14_apt_wall_door"]
+[ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_apartment_interior/apt_wall_kitchen.png" id="15_apt_wall_kitchen"]
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_interior/interior_wall_broken.png" id="16_interior_wall_broken"]
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_interior/interior_wall_edge.png" id="17_interior_wall_edge"]
 [ext_resource type="Texture2D" path="res://assets/environments/ruins/ruins_props/ground_floor.png" id="18_ground_floor"]
@@ -93,10 +93,7 @@ size = Vector2(80, 660)
 [sub_resource type="RectangleShape2D" id="Shape_ladderroof"]
 size = Vector2(80, 660)
 
-[sub_resource type="RectangleShape2D" id="Shape_NicheKidsRoom"]
-size = Vector2(110, 260)
-
-[sub_resource type="RectangleShape2D" id="Shape_NicheFlat"]
+[sub_resource type="RectangleShape2D" id="Shape_NicheUpper"]
 size = Vector2(110, 260)
 
 [sub_resource type="RectangleShape2D" id="Shape_NicheGround"]
@@ -106,7 +103,7 @@ size = Vector2(110, 260)
 size = Vector2(110, 260)
 
 [sub_resource type="RectangleShape2D" id="Shape_HintHide"]
-size = Vector2(240, 700)
+size = Vector2(280, 700)
 
 [sub_resource type="RectangleShape2D" id="Shape_RadioRooftops"]
 size = Vector2(100, 700)
@@ -416,336 +413,287 @@ region_rect = Rect2(0, 0, 437, 344)
 [node name="Room0_0" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
 position = Vector2(6900, 580)
-texture = ExtResource("11_apt_wall_door")
-centered = false
-scale = Vector2(0.643678, 0.643678)
-
-[node name="Room0_1" type="Sprite2D" parent="Interior"]
-modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(7179.29, 580)
-texture = ExtResource("12_apt_wall_kitchen")
+texture = ExtResource("11_apt_wall_window")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
 [node name="Pillar0_1" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(7483.57, 748)
-texture = ExtResource("13_interior_column")
+position = Vector2(7204.29, 748)
+texture = ExtResource("12_interior_column")
 scale = Vector2(0.35, 0.790588)
+
+[node name="Room0_1" type="Sprite2D" parent="Interior"]
+modulate = Color(0.7, 0.6, 0.55, 1)
+position = Vector2(7229.29, 580)
+texture = ExtResource("13_apt_wall_kids")
+centered = false
+scale = Vector2(0.643678, 0.643678)
 
 [node name="Room0_2" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
 position = Vector2(7508.57, 580)
-texture = ExtResource("14_apt_wall_window")
+texture = ExtResource("14_apt_wall_door")
+centered = false
+scale = Vector2(0.643678, 0.643678)
+
+[node name="Room0_3" type="Sprite2D" parent="Interior"]
+modulate = Color(0.7, 0.6, 0.55, 1)
+position = Vector2(7787.86, 580)
+texture = ExtResource("15_apt_wall_kitchen")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
 [node name="Pillar0_2" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(7812.86, 748)
-texture = ExtResource("13_interior_column")
+position = Vector2(8092.15, 748)
+texture = ExtResource("12_interior_column")
 scale = Vector2(0.35, 0.790588)
 
-[node name="Room0_3" type="Sprite2D" parent="Interior"]
+[node name="Room0_4" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(7837.86, 580)
-texture = ExtResource("11_apt_wall_door")
+position = Vector2(8117.15, 580)
+texture = ExtResource("11_apt_wall_window")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
 [node name="Pillar0_3" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8142.15, 748)
-texture = ExtResource("13_interior_column")
-scale = Vector2(0.35, 0.790588)
-
-[node name="Room0_4" type="Sprite2D" parent="Interior"]
-modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8167.15, 580)
-texture = ExtResource("12_apt_wall_kitchen")
-centered = false
-scale = Vector2(0.643678, 0.643678)
-
-[node name="Pillar0_4" type="Sprite2D" parent="Interior"]
-modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8471.44, 748)
-texture = ExtResource("13_interior_column")
+position = Vector2(8421.44, 748)
+texture = ExtResource("12_interior_column")
 scale = Vector2(0.35, 0.790588)
 
 [node name="Room0_5" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8496.44, 580)
-texture = ExtResource("14_apt_wall_window")
+position = Vector2(8446.44, 580)
+texture = ExtResource("13_apt_wall_kids")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
-[node name="Pillar0_5" type="Sprite2D" parent="Interior"]
-modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8800.72, 748)
-texture = ExtResource("13_interior_column")
-scale = Vector2(0.35, 0.790588)
-
 [node name="Room0_6" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8825.72, 580)
-texture = ExtResource("11_apt_wall_door")
+position = Vector2(8725.72, 580)
+texture = ExtResource("14_apt_wall_door")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
 [node name="Room0_7" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(9105.01, 580)
-texture = ExtResource("12_apt_wall_kitchen")
+position = Vector2(9005.01, 580)
+texture = ExtResource("15_apt_wall_kitchen")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
-[node name="Pillar0_6" type="Sprite2D" parent="Interior"]
+[node name="Pillar0_4" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(9409.3, 748)
-texture = ExtResource("13_interior_column")
+position = Vector2(9309.3, 748)
+texture = ExtResource("12_interior_column")
 scale = Vector2(0.35, 0.790588)
 
 [node name="Room0_8" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(9434.3, 580)
-texture = ExtResource("14_apt_wall_window")
+position = Vector2(9334.3, 580)
+texture = ExtResource("15_apt_wall_kitchen")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
-[node name="Pillar0_7" type="Sprite2D" parent="Interior"]
+[node name="Pillar0_5" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(9738.59, 748)
-texture = ExtResource("13_interior_column")
+position = Vector2(9638.59, 748)
+texture = ExtResource("12_interior_column")
 scale = Vector2(0.35, 0.790588)
 
 [node name="Room0_9" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(9763.59, 580)
-texture = ExtResource("11_apt_wall_door")
+position = Vector2(9663.59, 580)
+texture = ExtResource("11_apt_wall_window")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
 [node name="Room1_0" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
 position = Vector2(6900, -80)
-texture = ExtResource("15_apt_wall_kids")
+texture = ExtResource("13_apt_wall_kids")
+centered = false
+scale = Vector2(0.643678, 0.643678)
+
+[node name="Room1_1" type="Sprite2D" parent="Interior"]
+modulate = Color(0.7, 0.6, 0.55, 1)
+position = Vector2(7179.29, -80)
+texture = ExtResource("14_apt_wall_door")
+centered = false
+scale = Vector2(0.643678, 0.643678)
+
+[node name="Room1_2" type="Sprite2D" parent="Interior"]
+modulate = Color(0.7, 0.6, 0.55, 1)
+position = Vector2(7458.57, -80)
+texture = ExtResource("15_apt_wall_kitchen")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
 [node name="Pillar1_1" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(7204.29, 88)
-texture = ExtResource("13_interior_column")
+position = Vector2(7762.86, 88)
+texture = ExtResource("12_interior_column")
 scale = Vector2(0.35, 0.790588)
 
-[node name="Room1_1" type="Sprite2D" parent="Interior"]
+[node name="Room1_3" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(7229.29, -80)
-texture = ExtResource("14_apt_wall_window")
+position = Vector2(7787.86, -80)
+texture = ExtResource("11_apt_wall_window")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
 [node name="Pillar1_2" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(7533.57, 88)
-texture = ExtResource("13_interior_column")
+position = Vector2(8092.15, 88)
+texture = ExtResource("12_interior_column")
 scale = Vector2(0.35, 0.790588)
 
-[node name="Room1_2" type="Sprite2D" parent="Interior"]
+[node name="Room1_4" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(7558.57, -80)
-texture = ExtResource("11_apt_wall_door")
-centered = false
-scale = Vector2(0.643678, 0.643678)
-
-[node name="Room1_3" type="Sprite2D" parent="Interior"]
-modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(7837.86, -80)
-texture = ExtResource("12_apt_wall_kitchen")
+position = Vector2(8117.15, -80)
+texture = ExtResource("15_apt_wall_kitchen")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
 [node name="Pillar1_3" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8142.15, 88)
-texture = ExtResource("13_interior_column")
+position = Vector2(8421.44, 88)
+texture = ExtResource("12_interior_column")
 scale = Vector2(0.35, 0.790588)
 
-[node name="Room1_4" type="Sprite2D" parent="Interior"]
+[node name="Room1_5" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8167.15, -80)
-texture = ExtResource("14_apt_wall_window")
+position = Vector2(8446.44, -80)
+texture = ExtResource("11_apt_wall_window")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
 [node name="Pillar1_4" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8471.44, 88)
-texture = ExtResource("13_interior_column")
-scale = Vector2(0.35, 0.790588)
-
-[node name="Room1_5" type="Sprite2D" parent="Interior"]
-modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8496.44, -80)
-texture = ExtResource("15_apt_wall_kids")
-centered = false
-scale = Vector2(0.643678, 0.643678)
-
-[node name="Pillar1_5" type="Sprite2D" parent="Interior"]
-modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8800.72, 88)
-texture = ExtResource("13_interior_column")
+position = Vector2(8750.72, 88)
+texture = ExtResource("12_interior_column")
 scale = Vector2(0.35, 0.790588)
 
 [node name="Room1_6" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8825.72, -80)
-texture = ExtResource("15_apt_wall_kids")
+position = Vector2(8775.72, -80)
+texture = ExtResource("13_apt_wall_kids")
 centered = false
 scale = Vector2(0.643678, 0.643678)
-
-[node name="Pillar1_6" type="Sprite2D" parent="Interior"]
-modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(9130.01, 88)
-texture = ExtResource("13_interior_column")
-scale = Vector2(0.35, 0.790588)
 
 [node name="Room1_7" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(9155.01, -80)
-texture = ExtResource("14_apt_wall_window")
+position = Vector2(9055.01, -80)
+texture = ExtResource("14_apt_wall_door")
 centered = false
 scale = Vector2(0.643678, 0.643678)
-
-[node name="Pillar1_7" type="Sprite2D" parent="Interior"]
-modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(9459.3, 88)
-texture = ExtResource("13_interior_column")
-scale = Vector2(0.35, 0.790588)
 
 [node name="Room1_8" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(9484.3, -80)
-texture = ExtResource("11_apt_wall_door")
-centered = false
-scale = Vector2(0.643678, 0.643678)
-
-[node name="Room1_9" type="Sprite2D" parent="Interior"]
-modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(9763.59, -80)
-texture = ExtResource("12_apt_wall_kitchen")
+position = Vector2(9334.3, -80)
+texture = ExtResource("15_apt_wall_kitchen")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
 [node name="Room2_0" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
 position = Vector2(6900, -740)
-texture = ExtResource("14_apt_wall_window")
+texture = ExtResource("15_apt_wall_kitchen")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
 [node name="Pillar2_1" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
 position = Vector2(7204.29, -572)
-texture = ExtResource("13_interior_column")
+texture = ExtResource("12_interior_column")
 scale = Vector2(0.35, 0.790588)
 
 [node name="Room2_1" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
 position = Vector2(7229.29, -740)
-texture = ExtResource("11_apt_wall_door")
+texture = ExtResource("13_apt_wall_kids")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
 [node name="Room2_2" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
 position = Vector2(7508.57, -740)
-texture = ExtResource("12_apt_wall_kitchen")
+texture = ExtResource("14_apt_wall_door")
+centered = false
+scale = Vector2(0.643678, 0.643678)
+
+[node name="Room2_3" type="Sprite2D" parent="Interior"]
+modulate = Color(0.7, 0.6, 0.55, 1)
+position = Vector2(7787.86, -740)
+texture = ExtResource("15_apt_wall_kitchen")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
 [node name="Pillar2_2" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(7812.86, -572)
-texture = ExtResource("13_interior_column")
+position = Vector2(8092.15, -572)
+texture = ExtResource("12_interior_column")
 scale = Vector2(0.35, 0.790588)
 
-[node name="Room2_3" type="Sprite2D" parent="Interior"]
+[node name="Room2_4" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(7837.86, -740)
-texture = ExtResource("15_apt_wall_kids")
+position = Vector2(8117.15, -740)
+texture = ExtResource("11_apt_wall_window")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
 [node name="Pillar2_3" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8142.15, -572)
-texture = ExtResource("13_interior_column")
+position = Vector2(8421.44, -572)
+texture = ExtResource("12_interior_column")
 scale = Vector2(0.35, 0.790588)
 
-[node name="Room2_4" type="Sprite2D" parent="Interior"]
+[node name="Room2_5" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8167.15, -740)
-texture = ExtResource("14_apt_wall_window")
+position = Vector2(8446.44, -740)
+texture = ExtResource("13_apt_wall_kids")
+centered = false
+scale = Vector2(0.643678, 0.643678)
+
+[node name="Room2_6" type="Sprite2D" parent="Interior"]
+modulate = Color(0.7, 0.6, 0.55, 1)
+position = Vector2(8725.72, -740)
+texture = ExtResource("14_apt_wall_door")
+centered = false
+scale = Vector2(0.643678, 0.643678)
+
+[node name="Room2_7" type="Sprite2D" parent="Interior"]
+modulate = Color(0.7, 0.6, 0.55, 1)
+position = Vector2(9005.01, -740)
+texture = ExtResource("15_apt_wall_kitchen")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
 [node name="Pillar2_4" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8471.44, -572)
-texture = ExtResource("13_interior_column")
+position = Vector2(9309.3, -572)
+texture = ExtResource("12_interior_column")
 scale = Vector2(0.35, 0.790588)
 
-[node name="Room2_5" type="Sprite2D" parent="Interior"]
+[node name="Room2_8" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8496.44, -740)
-texture = ExtResource("11_apt_wall_door")
+position = Vector2(9334.3, -740)
+texture = ExtResource("11_apt_wall_window")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
 [node name="Pillar2_5" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8800.72, -572)
-texture = ExtResource("13_interior_column")
-scale = Vector2(0.35, 0.790588)
-
-[node name="Room2_6" type="Sprite2D" parent="Interior"]
-modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(8825.72, -740)
-texture = ExtResource("14_apt_wall_window")
-centered = false
-scale = Vector2(0.643678, 0.643678)
-
-[node name="Pillar2_6" type="Sprite2D" parent="Interior"]
-modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(9130.01, -572)
-texture = ExtResource("13_interior_column")
-scale = Vector2(0.35, 0.790588)
-
-[node name="Room2_7" type="Sprite2D" parent="Interior"]
-modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(9155.01, -740)
-texture = ExtResource("11_apt_wall_door")
-centered = false
-scale = Vector2(0.643678, 0.643678)
-
-[node name="Room2_8" type="Sprite2D" parent="Interior"]
-modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(9434.3, -740)
-texture = ExtResource("12_apt_wall_kitchen")
-centered = false
-scale = Vector2(0.643678, 0.643678)
-
-[node name="Pillar2_7" type="Sprite2D" parent="Interior"]
-modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(9738.59, -572)
-texture = ExtResource("13_interior_column")
+position = Vector2(9638.59, -572)
+texture = ExtResource("12_interior_column")
 scale = Vector2(0.35, 0.790588)
 
 [node name="Room2_9" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
-position = Vector2(9763.59, -740)
-texture = ExtResource("15_apt_wall_kids")
+position = Vector2(9663.59, -740)
+texture = ExtResource("15_apt_wall_kitchen")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
@@ -920,7 +868,7 @@ position = Vector2(8120, 900)
 
 [node name="Sprite" type="Sprite2D" parent="Geometry/GroundPlug"]
 position = Vector2(-100.5, -425)
-texture = ExtResource("13_interior_column")
+texture = ExtResource("12_interior_column")
 centered = false
 
 [node name="Shape" type="CollisionShape2D" parent="Geometry/GroundPlug"]
@@ -932,7 +880,7 @@ position = Vector2(8120, 240)
 
 [node name="Sprite" type="Sprite2D" parent="Geometry/UpperPlug"]
 position = Vector2(-100.5, -425)
-texture = ExtResource("13_interior_column")
+texture = ExtResource("12_interior_column")
 centered = false
 
 [node name="Shape" type="CollisionShape2D" parent="Geometry/UpperPlug"]
@@ -944,7 +892,7 @@ position = Vector2(8780, -420)
 
 [node name="Sprite" type="Sprite2D" parent="Geometry/SecondPlug"]
 position = Vector2(-100.5, -425)
-texture = ExtResource("13_interior_column")
+texture = ExtResource("12_interior_column")
 centered = false
 
 [node name="Shape" type="CollisionShape2D" parent="Geometry/SecondPlug"]
@@ -1310,32 +1258,20 @@ position = Vector2(13600, 900)
 
 [node name="HidingSpots" type="Node2D" parent="."]
 
-[node name="NicheKidsRoom" type="Area2D" parent="HidingSpots"]
-position = Vector2(7152, 240)
+[node name="NicheUpper" type="Area2D" parent="HidingSpots"]
+position = Vector2(7179, 240)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false
 script = ExtResource("54_hiding_spot")
 
-[node name="Shape" type="CollisionShape2D" parent="HidingSpots/NicheKidsRoom"]
+[node name="Shape" type="CollisionShape2D" parent="HidingSpots/NicheUpper"]
 position = Vector2(0, -130)
-shape = SubResource("Shape_NicheKidsRoom")
-
-[node name="NicheFlat" type="Area2D" parent="HidingSpots"]
-position = Vector2(7584, 240)
-collision_layer = 0
-collision_mask = 0
-monitoring = false
-monitorable = false
-script = ExtResource("54_hiding_spot")
-
-[node name="Shape" type="CollisionShape2D" parent="HidingSpots/NicheFlat"]
-position = Vector2(0, -130)
-shape = SubResource("Shape_NicheFlat")
+shape = SubResource("Shape_NicheUpper")
 
 [node name="NicheGround" type="Area2D" parent="HidingSpots"]
-position = Vector2(7864, 900)
+position = Vector2(7509, 900)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -1347,7 +1283,7 @@ position = Vector2(0, -130)
 shape = SubResource("Shape_NicheGround")
 
 [node name="NicheSecond" type="Area2D" parent="HidingSpots"]
-position = Vector2(8522, -420)
+position = Vector2(7509, -420)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -1361,7 +1297,7 @@ shape = SubResource("Shape_NicheSecond")
 [node name="Flow" type="Node2D" parent="."]
 
 [node name="HintHide" type="Area2D" parent="Flow"]
-position = Vector2(7140, 240)
+position = Vector2(7160, 240)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("55_hint_area")
