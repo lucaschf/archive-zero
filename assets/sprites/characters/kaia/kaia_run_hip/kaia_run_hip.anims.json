@@ -1,0 +1,39 @@
+{
+  "character": "kaia",
+  "sheet": "kaia_run_hip_sheet.png",
+  "frame_size": [
+    233,
+    271
+  ],
+  "pivot": {
+    "x": 129,
+    "y": 263,
+    "note": "y is the feet baseline"
+  },
+  "src_bottom": [
+    281.12,
+    281.97,
+    280.27,
+    276.03,
+    281.12,
+    282.39,
+    280.27,
+    276.03
+  ],
+  "status": "ok",
+  "animations": [
+    {
+      "name": "run",
+      "frames": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "fps": 10,
+      "loop": true
+    }
+  ]
+}

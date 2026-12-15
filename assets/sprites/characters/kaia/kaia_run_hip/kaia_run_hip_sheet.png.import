@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsduwqneu03ls"
-path="res://.godot/imported/kaia_run_v3_sheet.png-b84802c37251392a4f9ecabb861f4c2d.ctex"
+uid="uid://c1ip2063gk15w"
+path="res://.godot/imported/kaia_run_hip_sheet.png-5f89c62b3d0548a101546f5d167c2862.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/characters/kaia/kaia_run_v3/kaia_run_v3_sheet.png"
-dest_files=["res://.godot/imported/kaia_run_v3_sheet.png-b84802c37251392a4f9ecabb861f4c2d.ctex"]
+source_file="res://assets/sprites/characters/kaia/kaia_run_hip/kaia_run_hip_sheet.png"
+dest_files=["res://.godot/imported/kaia_run_hip_sheet.png-5f89c62b3d0548a101546f5d167c2862.ctex"]
 
 [params]
 

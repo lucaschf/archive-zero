@@ -102,6 +102,9 @@ func _build(character: String) -> bool:
 			var min_x: float = shifts_x.min()
 			var span_x: float = float(shifts_x.max()) - min_x
 
+			# Optional per-frame duration (relative, 1.0 = one tick at "fps"): keeps both steps of a
+			# run cycle equally long when Gemini gave one leg more frames than the other.
+			var durations: Array = anim.get("durations", [])
 			frames.add_animation(anim_name)
 			frames.set_animation_speed(anim_name, float(anim.get("fps", 10)))
 			frames.set_animation_loop(anim_name, bool(anim.get("loop", false)))
@@ -113,7 +116,7 @@ func _build(character: String) -> bool:
 				if span > 0.0 or span_x > 0.0:
 					atlas.margin = Rect2(shifts_x[i] - min_x, shifts[i] - min_shift, span_x, span)
 				atlas.resource_scene_unique_id = "%s_%s_%02d" % [anim_name, sheet_dir.trim_prefix(character + "_"), i]
-				frames.add_frame(anim_name, atlas)
+				frames.add_frame(anim_name, atlas, float(durations[i]) if i < durations.size() else 1.0)
 			info[anim_name] = {
 				"offset": Vector2(-pivot.x + min_x, -pivot.y + min_shift),
 				"width": cell.x + span_x,

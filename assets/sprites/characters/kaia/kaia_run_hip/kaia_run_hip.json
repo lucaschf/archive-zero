@@ -1,0 +1,84 @@
+{
+  "name": "kaia_run_hip",
+  "source": "kaia_run_hip_edit.jpg",
+  "frame_size": [
+    233,
+    271
+  ],
+  "frame_count": 8,
+  "pivot": {
+    "x": 129,
+    "y": 263,
+    "note": "y is the feet baseline"
+  },
+  "scale_from_source": 0.42402,
+  "fps": 10,
+  "facing": "right",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 233,
+      "h": 271,
+      "src_bottom": 281.12
+    },
+    {
+      "index": 1,
+      "x": 233,
+      "y": 0,
+      "w": 233,
+      "h": 271,
+      "src_bottom": 281.97
+    },
+    {
+      "index": 2,
+      "x": 466,
+      "y": 0,
+      "w": 233,
+      "h": 271,
+      "src_bottom": 280.27
+    },
+    {
+      "index": 3,
+      "x": 699,
+      "y": 0,
+      "w": 233,
+      "h": 271,
+      "src_bottom": 276.03
+    },
+    {
+      "index": 4,
+      "x": 932,
+      "y": 0,
+      "w": 233,
+      "h": 271,
+      "src_bottom": 281.12
+    },
+    {
+      "index": 5,
+      "x": 1165,
+      "y": 0,
+      "w": 233,
+      "h": 271,
+      "src_bottom": 282.39
+    },
+    {
+      "index": 6,
+      "x": 1398,
+      "y": 0,
+      "w": 233,
+      "h": 271,
+      "src_bottom": 280.27
+    },
+    {
+      "index": 7,
+      "x": 1631,
+      "y": 0,
+      "w": 233,
+      "h": 271,
+      "src_bottom": 276.03
+    }
+  ],
+  "warnings": []
+}

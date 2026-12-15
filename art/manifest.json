@@ -31,9 +31,11 @@
           ]
         },
         {
-          "source": "kaia_run_v3.png",
+          "name": "kaia_run_hip",
+          "source": "kaia_run_hip_edit.jpg",
           "expected": 8,
           "status": "ok",
+          "head_ratio": 4.26,
           "animations": [
             {
               "name": "run",
@@ -41,38 +43,15 @@
                 0,
                 1,
                 2,
-                3,
                 4,
                 5,
-                6,
-                7
+                6
               ],
-              "fps": 13,
-              "loop": true,
-              "y_adjust": [
-                0,
-                -12,
-                0,
-                -16,
-                0,
-                -13,
-                0,
-                -18
-              ],
-              "x_adjust": [
-                -3,
-                -3,
-                1,
-                3,
-                1,
-                0,
-                -2,
-                3
-              ]
+              "fps": 10,
+              "loop": true
             }
           ],
-          "notes": "ChatGPT redo v3: mechanical left arm stays on the far side, both arms alternate (v2 kept the metal arm in front); y_adjust/x_adjust smooth the head bob and torso sway",
-          "head_ratio": 4.2
+          "notes": "Run with the pistol in a belt holster on the hip, so both legs look the same. Gemini drew one step in kaia_run_hip.jpg (frames 0-3, copied as 4-7); kaia_run_hip_edit.jpg is its edit of that same image with only the arms swapped in 4-7. The cycle is contact, support, knee up for each step (0,1,2 then 4,5,6), so the second step is the first one with the other arm forward."
         },
         {
           "source": "kaia_jump_v2.png",
