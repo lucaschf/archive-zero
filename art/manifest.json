@@ -35,12 +35,14 @@
           "source": "kaia_run_v5.jpg",
           "sources": [
             "kaia_run_v5.jpg",
-            "kaia_run_v5_extra.jpg"
+            "kaia_run_v5_extra.jpg",
+            "kaia_run_v6.jpg"
           ],
           "source_scale": {
-            "kaia_run_v5_extra.jpg": 0.79
+            "kaia_run_v5_extra.jpg": 0.79,
+            "kaia_run_v6.jpg": 0.81
           },
-          "expected": 10,
+          "expected": 16,
           "status": "ok",
           "head_ratio": 4.45,
           "animations": [
@@ -48,7 +50,7 @@
               "name": "run",
               "frames": [
                 0,
-                1,
+                14,
                 2,
                 3,
                 8,
@@ -58,7 +60,7 @@
               "loop": true
             }
           ],
-          "notes": "Gemini: frames 0-3 of kaia_run_v5.jpg are holster-leg contact, holster-leg down, far knee up, far-leg contact (4-7 are near copies, unused). kaia_run_v5_extra.jpg adds the two frames Gemini skipped: holster leg lifted behind (8), holster knee up (9), drawn about 1.27x bigger, so source_scale shrinks it to the main sheet. Mechanical arm stays behind the torso and swings opposite the far leg."
+          "notes": "Run cycle joined from three Gemini images (Gemini puts the holster on the leg that is acting, so each image only gives some of the poses). Cycle: 0 holster-leg contact (v5), 14 holster leg standing with the far leg kicked up behind (v6 frame 5), 2 far knee up (v5), 3 far-leg contact (v5), 8 far leg standing with the holster leg kicked up behind (v5_extra), 9 holster knee up (v5_extra). v5 frame 1 was replaced by v6 frame 5: it was a walking pose and made Kaia limp. The other frames of each image are near copies, unused. source_scale matches each image to the v5 figure height."
         },
         {
           "source": "kaia_jump_v2.png",
