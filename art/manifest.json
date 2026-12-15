@@ -71,8 +71,8 @@
               ]
             }
           ],
-          "notes": "ChatGPT redo v3: mechanical left arm stays on the far side, both arms alternate (v2 kept the metal arm in front); y_adjust/x_adjust smooth the head bob and torso sway",
-          "head_ratio": 4.2
+          "notes": "ChatGPT redo v3: mechanical left arm stays on the far side, both arms alternate (v2 kept the metal arm in front); y_adjust/x_adjust smooth the head bob and torso sway; head_ratio 3.6 (was 4.2, which packed the run about 15% smaller than the idle; the flying ponytail shrinks the measured head)",
+          "head_ratio": 3.6
         },
         {
           "source": "kaia_jump_v2.png",

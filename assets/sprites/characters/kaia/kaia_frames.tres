@@ -271,42 +271,42 @@ region = Rect2(865, 0, 173, 176)
 
 [sub_resource type="AtlasTexture" id="run_run_v3_00"]
 atlas = ExtResource("13_1yjt0")
-region = Rect2(0, 0, 176, 231)
+region = Rect2(0, 0, 203, 266)
 margin = Rect2(0, 18, 6, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v3_01"]
 atlas = ExtResource("13_1yjt0")
-region = Rect2(176, 0, 176, 231)
+region = Rect2(203, 0, 203, 266)
 margin = Rect2(0, 6, 6, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v3_02"]
 atlas = ExtResource("13_1yjt0")
-region = Rect2(352, 0, 176, 231)
+region = Rect2(406, 0, 203, 266)
 margin = Rect2(4, 18, 6, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v3_03"]
 atlas = ExtResource("13_1yjt0")
-region = Rect2(528, 0, 176, 231)
+region = Rect2(609, 0, 203, 266)
 margin = Rect2(6, 2, 6, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v3_04"]
 atlas = ExtResource("13_1yjt0")
-region = Rect2(704, 0, 176, 231)
+region = Rect2(812, 0, 203, 266)
 margin = Rect2(4, 18, 6, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v3_05"]
 atlas = ExtResource("13_1yjt0")
-region = Rect2(880, 0, 176, 231)
+region = Rect2(1015, 0, 203, 266)
 margin = Rect2(3, 5, 6, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v3_06"]
 atlas = ExtResource("13_1yjt0")
-region = Rect2(1056, 0, 176, 231)
+region = Rect2(1218, 0, 203, 266)
 margin = Rect2(1, 18, 6, 18)
 
 [sub_resource type="AtlasTexture" id="run_run_v3_07"]
 atlas = ExtResource("13_1yjt0")
-region = Rect2(1232, 0, 176, 231)
+region = Rect2(1421, 0, 203, 266)
 margin = Rect2(6, 0, 6, 18)
 
 [sub_resource type="AtlasTexture" id="shoot_crouch_shoot_00"]
@@ -824,9 +824,9 @@ metadata/anim_info = {
 "width": 173.0
 },
 &"run": {
-"offset": Vector2(-104, -241),
+"offset": Vector2(-120, -276),
 "pivot": "feet+adjust",
-"width": 182.0
+"width": 209.0
 },
 &"shoot_crouch": {
 "offset": Vector2(-77, -241),
