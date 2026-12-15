@@ -52,15 +52,21 @@
                 0,
                 14,
                 2,
-                3,
                 8,
                 9
               ],
               "fps": 10,
-              "loop": true
+              "loop": true,
+              "durations": [
+                1,
+                1,
+                1,
+                1.5,
+                1.5
+              ]
             }
           ],
-          "notes": "Run cycle joined from three Gemini images (Gemini puts the holster on the leg that is acting, so each image only gives some of the poses). Cycle: 0 holster-leg contact (v5), 14 holster leg standing with the far leg kicked up behind (v6 frame 5), 2 far knee up (v5), 3 far-leg contact (v5), 8 far leg standing with the holster leg kicked up behind (v5_extra), 9 holster knee up (v5_extra). v5 frame 1 was replaced by v6 frame 5: it was a walking pose and made Kaia limp. The other frames of each image are near copies, unused. source_scale matches each image to the v5 figure height."
+          "notes": "Run cycle joined from three Gemini images (Gemini puts the holster on the leg that is acting, so each image only gives some of the poses). Cycle: 0 holster-leg contact (v5), 14 holster leg standing with the far leg kicked up behind (v6 frame 5), 2 holster toe-off with the far knee up (v5), 8 far leg standing with the holster leg kicked up behind (v5_extra), 9 far toe-off with the holster knee up (v5_extra). The holster leg has 3 ground frames and the far leg 2, so durations hold the far-leg frames 1.5x: both steps last the same and the planted boot moves about 50 px per tick in both, close to the run speed (52 px per tick at 520 px/s, 10 fps). v5 frame 3 was dropped (holster toe still down, a fourth ground frame that made her limp). source_scale matches each image to the v5 figure height."
         },
         {
           "source": "kaia_jump_v2.png",

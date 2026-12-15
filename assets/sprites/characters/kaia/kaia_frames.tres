@@ -283,13 +283,9 @@ region = Rect2(342, 0, 171, 273)
 
 [sub_resource type="AtlasTexture" id="run_run_v5_03"]
 atlas = ExtResource("13_1yjt0")
-region = Rect2(513, 0, 171, 273)
-
-[sub_resource type="AtlasTexture" id="run_run_v5_04"]
-atlas = ExtResource("13_1yjt0")
 region = Rect2(1368, 0, 171, 273)
 
-[sub_resource type="AtlasTexture" id="run_run_v5_05"]
+[sub_resource type="AtlasTexture" id="run_run_v5_04"]
 atlas = ExtResource("13_1yjt0")
 region = Rect2(1539, 0, 171, 273)
 
@@ -631,14 +627,11 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("run_run_v5_02")
 }, {
-"duration": 1.0,
+"duration": 1.5,
 "texture": SubResource("run_run_v5_03")
 }, {
-"duration": 1.0,
+"duration": 1.5,
 "texture": SubResource("run_run_v5_04")
-}, {
-"duration": 1.0,
-"texture": SubResource("run_run_v5_05")
 }],
 "loop": 1,
 "name": &"run",
