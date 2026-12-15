@@ -27,6 +27,7 @@ func _run() -> void:
 	await _test_feels_kaia_behind()
 	await _test_melee()
 	await _test_chases_heading()
+	await _test_hiding()
 	print("TESTS %s (%d failed)" % ["PASSED" if _fails == 0 else "FAILED", _fails])
 	get_tree().quit(1 if _fails else 0)
 
@@ -253,6 +254,82 @@ func _test_chases_heading() -> void:
 	await _ticks(150)
 	_check((_soldier.global_position.x - x0) * f > 450.0 + 150.0, "runs on past where he last saw her")
 	_kaia.set(&"input_enabled", true)
+
+
+## Dark niches: hidden Kaia is not seen even in his face, unless he watched her go in.
+func _test_hiding() -> void:
+	print("hiding in a dark niche")
+	await _load_room()
+	var guard: ConcordSoldier = _add_soldier(_soldier.global_position.x, 1)
+	_soldier.queue_free()
+	_soldier = guard
+	var niche_x: float = guard.global_position.x - 200.0  # behind him
+	_add_niche(niche_x)
+	_kaia.health = 99
+	await _ticks(10)
+
+	_place_kaia(niche_x + 30.0)
+	await _ticks(5)
+	await _tap(&"move_up")
+	_check(_kaia.state == Kaia.State.HIDE and _kaia.is_hidden(), "up in a niche: hidden")
+	_check(absf(_kaia.global_position.x - niche_x) < 1.0, "steps to the niche's center")
+	await _ticks(20)
+	_check(_kaia.sprite.modulate.v < 0.4, "fades into the shadow")
+	guard.call(&"_set_facing", niche_x)  # he turns and looks straight at the niche
+	await _ticks(90)
+	_check(not guard.sees_player and guard.state == ConcordSoldier.State.PATROL, "he looks right at her and sees nothing")
+	guard.start_search(_kaia.global_position)
+	await _ticks(60)
+	_check(guard.state == ConcordSoldier.State.SEARCH and not guard.sees_player, "searching close by, he does not feel her either")
+	Input.action_press(&"move_right")
+	await _ticks(3)
+	Input.action_release(&"move_right")
+	_check(_kaia.state != Kaia.State.HIDE and not _kaia.is_hidden(), "a move steps out")
+	await _ticks(60)
+	_check(guard.sees_player, "out of the shadow he sees her")
+	await _ticks(20)
+	_check(_kaia.sprite.modulate.v > 0.9, "back to full light")
+
+	print("hiding in plain sight does not work")
+	await _load_room()
+	var watcher: ConcordSoldier = _add_soldier(_soldier.global_position.x, 1)
+	_soldier.queue_free()
+	_soldier = watcher
+	_add_niche(watcher.global_position.x + 300.0)
+	_kaia.health = 99
+	_place_kaia(watcher.global_position.x + 300.0)
+	await _ticks(20)
+	_check(watcher.sees_player, "he sees her in front of the niche")
+	await _tap(&"move_up")
+	_check(_kaia.state == Kaia.State.HIDE and not _kaia.is_hidden(), "she steps in, but he saw it")
+	await _ticks(60)
+	_check(watcher.sees_player and watcher.state == ConcordSoldier.State.COMBAT, "he still sees her and fights")
+
+	print("takedown straight from the niche")
+	await _load_room()
+	var walker: ConcordSoldier = _add_soldier(_soldier.global_position.x, 1)
+	_soldier.queue_free()
+	_soldier = walker
+	_add_niche(walker.global_position.x - 90.0)
+	_place_kaia(walker.global_position.x - 90.0)
+	await _ticks(5)
+	await _tap(&"move_up")
+	_check(_kaia.is_hidden(), "hidden behind him")
+	await _tap(&"interact")
+	_check(walker.state == ConcordSoldier.State.KNOCKED_OUT and _kaia.state == Kaia.State.TAKEDOWN, "out of the shadow into a takedown")
+
+
+func _add_niche(x: float) -> void:
+	var spot: HidingSpot = HidingSpot.new()
+	var shape := CollisionShape2D.new()
+	shape.name = "Shape"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(120.0, 260.0)
+	shape.shape = rect
+	shape.position = Vector2(0.0, -130.0)
+	spot.add_child(shape)
+	_room.add_child(spot)
+	spot.global_position = Vector2(x, 900.0)
 
 
 func _add_soldier(x: float, facing_dir: int) -> ConcordSoldier:

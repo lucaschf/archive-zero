@@ -44,10 +44,14 @@ lv.facades([(RES + "wall_apartments", -120, 11), ("ruins_walls/wall_a", 400, 49)
             ("ruins_walls/wall_a", 10420 + SHIFT, 49), ("ruins_walls_2/wall_office", 11150 + SHIFT, 84),
             ("ruins_walls/wall_b", 11660 + SHIFT, 49)])
 # The collapsed building is an apartment block: a child's room upstairs, where the teddy bear is.
-APT = "ruins_apartment_interior/apt_wall_"
-lv.interior(BUILD_X0, 7, bricks=(), broken=(2, 5), wall_h=522, modulate="Color(0.7, 0.6, 0.55, 1)", rows=5,
-            walls=([APT + w for w in ("door", "kitchen", "window", "door", "kitchen", "window", "door")],
-                   [APT + w for w in ("kids", "window", "window", "kitchen", "window", "door", "kitchen")]))
+# Each storey is a row of rooms sized to its headroom, a pillar between rooms. The starry
+# children's room and the floral flat share a doorway (their two halves of it, see
+# DOORWAYS); the striped bedroom (window) and the kitchen stand alone.
+FLAT = ["kids", "door", "kitchen"]
+DOORS = lv.apartment(BUILD_X0, BUILD_X0 + 7 * 433, [GROUND, UPPER, SECOND], ROOFTOP, modulate="Color(0.7, 0.6, 0.55, 1)",
+                     rooms=[[["window"], FLAT, ["window"], FLAT, ["kitchen"]],
+                            [FLAT, ["window"], ["kitchen"], ["window"], FLAT],
+                            [["kitchen"], FLAT, ["window"], FLAT, ["window"]]])
 lv.ground()
 
 lv.node("Geometry", type_="Node2D")
@@ -145,7 +149,14 @@ lv.soldiers([("SoldierPairA", 2850, GROUND, 160, 1), ("SoldierPairB", 3400, GROU
             [("ReinforcementsStart", 3000), ("ReinforcementsRoofs", 6600), ("ReinforcementsBuilding", 7369, SECOND),
              ("ReinforcementsGate", 12400 + SHIFT)])
 
+# Dark doorways to hide in, each where a guard's beat ends or passes: the first floor's by
+# the hatch (first one met, with the hint), the ground floor's in the middle of its guard's
+# beat, the second floor's at the end of the ladder up from the first.
+lv.hiding_spots([("NicheUpper", DOORS[UPPER][0], UPPER), ("NicheGround", DOORS[GROUND][0], GROUND),
+                 ("NicheSecond", DOORS[SECOND][0], SECOND)])
+
 lv.flow()
+lv.hints([("HintHide", 7020, 7300, "ACT1_L2_HINT_HIDE", ["move_up"], UPPER)])
 lv.radio("RadioRooftops", 650, "res://scenes/levels/act1/radio/echo_rooftops.tres")
 lv.radio("RadioSchoolBag", 6750, "res://scenes/levels/act1/radio/kaia_school_bag.tres")
 # Holes down the light well: the camera looks down at the floor below before she drops.

@@ -74,6 +74,7 @@ Levels are built from whole hand-painted pieces placed as scenes, **not** from a
 - Every new environment sheet goes in the manifest as `"type": "sprites"` (one PNG per piece, cut by its own mask), never `"type": "tiles"`. Do not slice art into 128 px cells, make it seamless, or add it to a TileSet.
 - Platforms, floors, walls, columns and ladders are placed in the level as instances of `scenes/levels/<env>/<piece>.tscn` (`_solid` for blocking ones). Long floors are several pieces side by side or overlapping, not repeated tiles.
 - The old `ruins_tiles` TileSet (`build_tileset.gd`) is legacy: do not extend it or use it in new levels.
+- Interior slabs are drawn in front of the walls and are 372 px deep, so a storey (`STOREY` = 660) shows only 288 px of wall. Walls with doors or windows go in one row per storey, scaled to that headroom, with a pillar between rooms so different wallpapers never meet: `Level.apartment` (see `tools/levels/act1_level2.py`). Check with `capture_overview.gd`.
 
 ## Art requests (when something must be regenerated)
 
@@ -124,6 +125,7 @@ $G --headless --path . --script res://tools/test_grenade.gd              # grena
 $G --headless --path . --script res://tools/test_boss.gd                 # Act I level 3 and the Hauler fight (cranes, core, phases, win)
 $G --path . --script res://tools/capture.gd --position -4000,0 --resolution 1920x1080   # captures + metrics
 $G --path . --script res://tools/capture_level.gd --position -4000,0 --resolution 1920x1080   # screenshots along Act I levels 1-3 and the Hauler fight (`-- 3` = level 3 only, `-- grenade` = grenade throw)
+$G --path . --script res://tools/capture_overview.gd --position -4000,0 --resolution 1920x1080   # zoomed-out shots of every Act I level, no HUD, to check how the pieces line up (`-- 2` = level 2 only)
 $G --headless --path . --script res://tools/setup_input_map.gd           # rewrite input actions in project.godot
 ```
 
@@ -135,5 +137,6 @@ The capture tool cannot run with `--headless` (the dummy renderer draws nothing)
 ## Game rules already decided
 
 - Ammo-limited pistol; unlimited melee with the mechanical arm; up to 3 grenades (hold to aim, release to throw; see `docs/game_plan.md`).
+- Dark niches (open doorways, alcoves): up hides Kaia from every soldier while she keeps still, unless one sees her step in (see `docs/game_plan.md`).
 - Hybrid stealth: if a soldier sees Kaia he enters combat and, unless taken down within ~5 s, raises the alarm and calls reinforcements. Breaking line of sight -> enemy searches, then returns to patrol. Silent takedown from behind.
 - Story delivered through radio dialogue with portraits, terminals/logs, wall graffiti, and 6 still illustrations between acts. No new animations just for story.

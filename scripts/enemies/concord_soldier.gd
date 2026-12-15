@@ -242,8 +242,9 @@ func _update_suspicion(player: Kaia, delta: float) -> void:
 
 
 ## Cone check plus line of sight against the world (layer 1), to Kaia's chest or head.
+## Kaia hidden in a dark niche is not seen, even right in front of him.
 func _can_see(player: Kaia) -> bool:
-	if not is_alive() or player.state == Kaia.State.DEATH:
+	if not is_alive() or player.state == Kaia.State.DEATH or player.is_hidden():
 		return false
 	for target: Vector2 in _body_points(player):
 		if _sees_point(target):
@@ -273,7 +274,7 @@ func _sees_point(target: Vector2) -> bool:
 
 ## On alert, Kaia close by is noticed in any direction: he turns to her.
 func _feels(player: Kaia) -> bool:
-	if not is_alive() or player.state == Kaia.State.DEATH:
+	if not is_alive() or player.state == Kaia.State.DEATH or player.is_hidden():
 		return false
 	if not (state in [State.COMBAT, State.SEARCH, State.MELEE]):
 		return false

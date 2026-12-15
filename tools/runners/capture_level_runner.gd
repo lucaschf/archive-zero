@@ -20,7 +20,8 @@ const SPOTS3: Array = [
 	["arena_gate", Vector2(6400, 899)],
 ]
 const OUT_DIR: String = "res://captures"
-## Name, Kaia's feet position, and "climb" to show her on the ladder there.
+## Name, Kaia's feet position, and "climb" to show her on the ladder there or "hide" to
+## show her hidden in a niche.
 const SPOTS2: Array = [
 	["start", Vector2(300, 899)],
 	["school", Vector2(1300, 899)],
@@ -31,11 +32,14 @@ const SPOTS2: Array = [
 	["roof_catwalk", Vector2(5450, 429)],
 	["street_under_roofs", Vector2(5300, 899)],
 	["building_entry", Vector2(6600, 899)],
+	["niche_upper", Vector2(7179, 239), "hide"],
 	["teddy_bear", Vector2(7300, 239)],
 	["building_upper", Vector2(7600, 239)],
 	["building_ground_plug", Vector2(7800, 899)],
+	["niche_ground", Vector2(7509, 899), "hide"],
 	["building_ladder_second", Vector2(7720, -100), "climb"],
 	["building_second", Vector2(8300, -421)],
+	["niche_second", Vector2(7509, -421), "hide"],
 	["building_ladder_roof", Vector2(7230, -760), "climb"],
 	["building_roof", Vector2(8300, -1081)],
 	["building_roof_end", Vector2(9350, -1081)],
@@ -147,8 +151,9 @@ func _run() -> void:
 	for i: int in SPOTS2.size():
 		kaia2.global_position = SPOTS2[i][1]
 		kaia2.velocity = Vector2.ZERO
-		kaia2.call(&"_set_world_collision", SPOTS2[i].size() < 3)
-		kaia2.call(&"_enter", Kaia.State.CLIMB if SPOTS2[i].size() > 2 else Kaia.State.IDLE)
+		var pose: String = SPOTS2[i][2] if SPOTS2[i].size() > 2 else ""
+		kaia2.call(&"_set_world_collision", pose != "climb")
+		kaia2.call(&"_enter", Kaia.State.CLIMB if pose == "climb" else Kaia.State.HIDE if pose == "hide" else Kaia.State.IDLE)
 		kaia2.reset_physics_interpolation()
 		for f: int in 3:  # let the camera pick up the new position first
 			await get_tree().physics_frame
