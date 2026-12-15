@@ -430,6 +430,11 @@ texture = ExtResource("13_apt_wall_kids")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
+[node name="Dark0_1" type="Polygon2D" parent="Interior"]
+position = Vector2(7229.29, 580)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(236.874, 65.6552, 283.287, 65.6552, 283.287, 297.379, 236.874, 297.379)
+
 [node name="Room0_2" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
 position = Vector2(7508.57, 580)
@@ -469,6 +474,11 @@ position = Vector2(8446.44, 580)
 texture = ExtResource("13_apt_wall_kids")
 centered = false
 scale = Vector2(0.643678, 0.643678)
+
+[node name="Dark0_5" type="Polygon2D" parent="Interior"]
+position = Vector2(8446.44, 580)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(236.874, 65.6552, 283.287, 65.6552, 283.287, 297.379, 236.874, 297.379)
 
 [node name="Room0_6" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
@@ -516,6 +526,11 @@ position = Vector2(6900, -80)
 texture = ExtResource("13_apt_wall_kids")
 centered = false
 scale = Vector2(0.643678, 0.643678)
+
+[node name="Dark1_0" type="Polygon2D" parent="Interior"]
+position = Vector2(6900, -80)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(236.874, 65.6552, 283.287, 65.6552, 283.287, 297.379, 236.874, 297.379)
 
 [node name="Room1_1" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
@@ -583,6 +598,11 @@ texture = ExtResource("13_apt_wall_kids")
 centered = false
 scale = Vector2(0.643678, 0.643678)
 
+[node name="Dark1_6" type="Polygon2D" parent="Interior"]
+position = Vector2(8775.72, -80)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(236.874, 65.6552, 283.287, 65.6552, 283.287, 297.379, 236.874, 297.379)
+
 [node name="Room1_7" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
 position = Vector2(9055.01, -80)
@@ -616,6 +636,11 @@ position = Vector2(7229.29, -740)
 texture = ExtResource("13_apt_wall_kids")
 centered = false
 scale = Vector2(0.643678, 0.643678)
+
+[node name="Dark2_1" type="Polygon2D" parent="Interior"]
+position = Vector2(7229.29, -740)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(236.874, 65.6552, 283.287, 65.6552, 283.287, 297.379, 236.874, 297.379)
 
 [node name="Room2_2" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)
@@ -656,6 +681,11 @@ position = Vector2(8446.44, -740)
 texture = ExtResource("13_apt_wall_kids")
 centered = false
 scale = Vector2(0.643678, 0.643678)
+
+[node name="Dark2_5" type="Polygon2D" parent="Interior"]
+position = Vector2(8446.44, -740)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(236.874, 65.6552, 283.287, 65.6552, 283.287, 297.379, 236.874, 297.379)
 
 [node name="Room2_6" type="Sprite2D" parent="Interior"]
 modulate = Color(0.7, 0.6, 0.55, 1)

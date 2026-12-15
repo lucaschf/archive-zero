@@ -38,6 +38,10 @@ ROOM_GAP = 50  # space the pillar takes between rooms (it overlaps each by 10 px
 # Side by side, "kids" then "door", they make one whole doorway between two rooms; never put
 # either next to a pillar. The doorway's center, from the "door" section's left edge (art px):
 DOORWAYS = {"door": 0}
+# The children's room's half of that doorway is painted dark brown, the flat's half black:
+# this part of the kids section (x0, y0, x1, y1, art px) is covered in black so the doorway
+# reads as one dark opening.
+KIDS_OPENING = (368, 102, 437, 462)
 FLOOR_BAND = "Color(0.85, 0.74, 0.66, 1)"  # concrete between two storeys, behind the slabs
 
 
@@ -208,6 +212,11 @@ class Level:
                     self.node(f"Room{k}_{i}", name, "Sprite2D", modulate=modulate, position=v(x, top),
                               texture=tex("ruins_apartment_interior/apt_wall_" + wall), centered="false",
                               scale=v(ROOM_SCALE, ROOM_SCALE))
+                    if wall == "kids":
+                        x0_, y0_, x1_, y1_ = (c * ROOM_SCALE for c in KIDS_OPENING)
+                        pts = [(x0_, y0_), (x1_ + 2, y0_), (x1_ + 2, y1_), (x0_, y1_)]
+                        self.node(f"Dark{k}_{i}", name, "Polygon2D", position=v(x, top), color="Color(0, 0, 0, 1)",
+                                  polygon="PackedVector2Array(" + ", ".join(f"{a:g}, {b:g}" for a, b in pts) + ")")
                     if wall in DOORWAYS:
                         doors[floor].append(round(x + DOORWAYS[wall] * ROOM_SCALE))
                     x += w - 2
